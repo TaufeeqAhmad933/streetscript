@@ -49,6 +49,64 @@ def split(sign):
     return out
 
 
+KNOWN = {"en": "English", **LANGS}  # scripts a learner may already read
+
+
+def bridge(text, known):
+    """The same sounds in a script the learner already reads. ట becomes ट for a Hindi reader."""
+    out = []
+    for c in unicodedata.normalize("NFC", text):
+        off, base = offset(c)
+        if off is None or off == NUKTA:
+            continue
+        if known == "hi":  # Hindi has no separate short e and o
+            off = {0x0E: 0x0F, 0x12: 0x13, 0x46: 0x47, 0x4A: 0x4B}.get(off, off)
+        else:  # Telugu and Kannada write the vowel of "ball" as a long a
+            off = {0x11: 0x06, 0x49: 0x3E}.get(off, off)
+        out.append(chr(BASE[known] + off))
+    return "".join(out)
+
+
+def bridge_word(sign, known):
+    word = bridge(sign, known)
+    return word[:-1] if known == "hi" and word and offset(word[-1])[0] == VIRAMA else word
+
+
+def same_vowel(sym, known):
+    """False when the two scripts only come close, such as the o of coffee in Hindi and the aa of Telugu."""
+    marks = [offset(c) for c in unicodedata.normalize("NFC", sym)]
+    for off, base in marks:
+        if off is None or off == NUKTA:
+            continue
+        if ord(bridge(chr(base + off), known)) - BASE[known] != off:
+            return False
+        if off in (0x10, 0x48) and (base == BASE["hi"]) != (known == "hi"):  # ai is "ae" in Hindi
+            return False
+    return True
+
+
+def link(d, sym, known):
+    """Tie a new symbol to one the learner can already read. Every symbol must have this link."""
+    d["from"] = known
+    if known == "en":
+        d["known"], d["knownNow"] = d["sound"], d["sound"]
+        d["knownSays"] = f"as in {d['like']}" if d["like"] else ""
+        return d
+    now = bridge(d.get("now") or sym, known)
+    mark = bool(d.get("now"))
+    d["closest"] = not same_vowel(sym, known)
+    d["known"] = ("\u25cc" if mark else "") + bridge(sym, known)
+    d["knownNow"], d["knownSays"] = now, d.get("nowSays") or friendly(sym)
+    if d["closest"]:
+        d["knownSays"] = friendly(now)
+        d["note"] = f"{now} is the closest you know from {KNOWN[known]}. The new one says \u201c{d['sound']}\u201d" + (f", as in {d['like']}." if d["like"] else ".")
+    elif mark:
+        d["note"] = f"You know that {bridge(d['was'], known)} becomes {now}. In the same way, {d['was']} becomes {d['now']}."
+    else:
+        d["note"] = f"This is how {next(LANGS[k] for k in LANGS if BASE[k] == offset(sym[0])[1])} writes the {now} you know from {KNOWN[known]}."
+    return d
+
+
 def readable(sign, lang):
     """True if fixed rules cover every character, so nothing has to be guessed."""
     known = set(CONSONANTS) | set(VOWELS) | set(SIGNS) | {VIRAMA, ANUSVARA, NUKTA}
@@ -105,11 +163,11 @@ def describe(sym, before=None):
     return d
 
 
-def describe_all(sign, into):
+def describe_all(sign, into, known="en"):
     letter, parts = None, split(sign)
     for s in parts:
         if s not in into:
-            into[s] = describe(s, letter)
+            into[s] = link(describe(s, letter), s, known)
         last = [c for c in s if offset(c)[0] in CONSONANTS]
         if last:
             letter = s if len(s) <= 2 and offset(s[0])[0] in CONSONANTS else last[-1]
@@ -134,17 +192,18 @@ def label(word):
     return word[0].upper() + word[1:]
 
 
-def lesson(lang):
+def lesson(lang, known="en"):
     rounds, symbols = [], {}
     for w in order(lang):
-        parts = describe_all(w[lang], symbols)
+        parts = describe_all(w[lang], symbols, known)
         rng = random.Random(lang + w["id"])
         others = [x["id"] for x in WORDS if x["id"] != w["id"]]
         choices = [w["id"], w["wrong"], *rng.sample(sorted(others, key=lambda o: o[0] != w["id"][0])[:5], 2)]
         rng.shuffle(choices)
         rounds.append({"id": w["id"], "sign": w[lang], "paint": w["paint"], "answer": label(w["id"]),
+                       "known": w[known] if known != "en" else w["id"], "familiar": True,
                        "parts": parts, "choices": [label(c) for c in choices]})
-    return {"lang": lang, "name": LANGS[lang], "rounds": rounds, "symbols": symbols}
+    return {"lang": lang, "from": known, "name": LANGS[lang], "rounds": rounds, "symbols": symbols}
 
 
 def words_in(text, lang, most=8):

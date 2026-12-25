@@ -2,7 +2,9 @@ import array, io, math, random, sys, unittest, wave
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import check_reading, has_voice
-from lessons import LANGS, WORDS, describe_all, lesson, readable, words_in
+from app import same_word
+from lessons import KNOWN, LANGS, bridge_word, WORDS, describe_all, lesson, readable, words_in
+from script_rules import fold
 
 def clip(level, seconds=1.0, noise=0):
     rng = random.Random(1)
@@ -32,6 +34,36 @@ class Lessons(unittest.TestCase):
             for r in lesson(lang)["rounds"]:
                 self.assertEqual(len(set(r["choices"])), 4)
                 self.assertIn(r["answer"], r["choices"])
+    def test_every_symbol_is_taught_from_something_already_known(self):
+        """The whole idea of Streetscript: known to unknown. No symbol may appear without that link."""
+        for lang in LANGS:
+            for known in KNOWN:
+                if known == lang:
+                    continue
+                data = lesson(lang, known)
+                for sym, d in data["symbols"].items():
+                    self.assertTrue(d["known"] and d["knownNow"], (lang, known, sym))
+                    self.assertNotEqual(d["knownNow"], d.get("now") or sym)
+                    if known != "en":
+                        self.assertTrue(readable(d["knownNow"], known), (lang, known, sym, d["knownNow"]))
+                self.assertTrue(all(r["known"] for r in data["rounds"]))
+    def test_bridged_words_keep_their_sound(self):
+        self.assertEqual(bridge_word("టీ", "hi"), "टी")
+        self.assertEqual(bridge_word("బస్", "hi"), "बस")
+        self.assertEqual(bridge_word("ಮೆಟ್ರೋ", "te"), "మెట్రో")
+        for w in WORDS:
+            for a, b in (("te", "hi"), ("kn", "hi"), ("te", "kn"), ("kn", "te")):
+                self.assertEqual(fold(bridge_word(w[a], b)), fold(w[a]), (w["id"], a, b))
+    def test_close_sounds_are_not_called_the_same(self):
+        close = lambda lang, known: {k[-1] for k, d in lesson(lang, known)["symbols"].items() if d["closest"]}
+        self.assertEqual(close("te", "hi"), set("ెొై"))
+        self.assertEqual(close("hi", "te"), set("ऑॉै"))
+        self.assertEqual(close("te", "kn") | close("kn", "te"), set())
+    def test_twin_words_must_sound_alike(self):
+        self.assertTrue(same_word("పుస్తకాలయం", "पुस्तकालय", "hi"))
+        self.assertTrue(same_word("గణేష్", "गणेश", "hi"))
+        self.assertFalse(same_word("పుస్తకాలయం", "किताबघर", "hi"))
+        self.assertFalse(same_word("టీ", "tea", "hi"))
     def test_words_from_a_photo(self):
         text = "<h1>శ్రీ బాలాజీ మెడికల్స్</h1> Open 24 hours ౨౪ బస్\u200cస్టాప్ బస్"
         self.assertEqual(words_in(text, "te"), ["శ్రీ", "బాలాజీ", "మెడికల్స్", "బస్\u200cస్టాప్", "బస్"])

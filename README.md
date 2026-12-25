@@ -1,17 +1,29 @@
 # Streetscript
 
-Learn to read the signs on your own street, in an Indian script you don't know.
+Learn to read an Indian script you don't know, through the words and letters you already do.
 
 Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill.
 
-Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know. Learn two Telugu symbols and you can read టీ, "tea".
+Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know.
+
+If you read Hindi, you already know that ट becomes टी. In Telugu, ట becomes టీ in the same way. Two symbols later you can read a tea stall sign: టీ is टी.
+
+## Known to unknown
+
+- **It starts with "What can you already read?"** English, Hindi, Telugu or Kannada.
+- **Every new symbol comes from one you know.** Hindi readers see ट beside ట. English readers start from the sound, "t, as in tea".
+- **The first signs are words you already say**, such as bus, tea, hotel and metro.
+- **After you read a sign, both words are lined up**, piece by piece: టీ beside टी.
+- **When two scripts only come close, it says so.** Hindi has no short "e", so मे is shown as the closest match for మె, not as the same sound.
+
+A test fails if any symbol is taught without a link to something the learner already knows.
 
 ## What it does
 
 - **Your street starts as bare boards.** Each sign is painted in when you can read it.
 - **Telugu, Kannada and Hindi**, with 15 everyday signs in each. Every sign teaches only the symbols you have not met yet.
 - **Read aloud, then tap the meaning.** The tap decides, because speech recognition can make mistakes. After a wrong reading, the app says what it sounded like.
-- **Photograph a sign you pass every day.** The words on it become your next lessons, starting with the one that needs the fewest new symbols.
+- **Photograph a sign you pass every day.** Words you already know when you hear them come first, then the new ones.
 - Every sign can also be done without a microphone.
 
 ## How it uses Sarvam
@@ -21,13 +33,14 @@ Move to a new city and the shop, bus and clinic signs can be unreadable, even th
 | Saaras v4 | Hears the learner read a sign | `saaras()` |
 | Bulbul v4 Flash | Says each symbol and word. Each clip is made once and stored | `bulbul()` |
 | Document AI | Reads the words in a photo of a sign | `document_ai()` |
-| Sarvam 105B Conversations | Explains what each word on the photo means | `sarvam_105b()` |
+| Sarvam 105B Conversations | Explains what each word on the photo means, and gives the same word in your language if there is one | `sarvam_105b()` |
 
     photo of a sign -> Document AI -> fixed rules split each word into symbols -> lesson
-                                   -> Sarvam 105B gives the meaning
+                                   -> Sarvam 105B gives the meaning and the twin word
+                                      (kept only if fixed rules agree the two words sound alike)
     learner reads aloud -> silence check -> Saaras -> fixed rules compare the sounds
 
-Spellings and sounds come from fixed rules in `script_rules.py` and `lessons.py`, so no model can invent one. If a word has a character the rules do not cover, it is left out.
+Spellings, sounds and links between scripts come from fixed rules in `script_rules.py` and `lessons.py`, so no model can invent one. If a word has a character the rules do not cover, it is left out.
 
 ## Can Saaras hear a wrong reading?
 
@@ -43,7 +56,7 @@ The lesson depends on this, so it was tested first.
 | Script | Right readings accepted | Wrong readings caught | Raw data |
 | --- | --- | --- | --- |
 | Telugu | 15 of 15 | 15 of 15 | [te-verbatim.json](results/te-verbatim.json) |
-| Kannada | 15 of 15 | 15 of 15 | [kn-verbatim.json](results/kn-verbatim.json) |
+| Kannada | 15 of 15 | 15 of 15 | Not published yet |
 
 - Decision: go. Speech can help check a learner.
 - Saaras answered in 0.33 seconds on average (Telugu clips).

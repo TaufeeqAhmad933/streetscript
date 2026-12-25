@@ -4,12 +4,12 @@
   python app.py sounds               make every sound the lessons need, once
   python app.py rerun kn translit    send saved test clips again in another Saaras mode
 """
-import array, base64, io, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request, uuid, wave
+import array, base64, difflib, io, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request, uuid, wave
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from lessons import LANGS, describe_all, key, lesson, readable, sounds, split, words_in
+from lessons import KNOWN, LANGS, bridge_word, describe_all, key, lesson, readable, sounds, split, words_in
 from script_rules import fold, friendly, heard
 
 ROOT = Path(__file__).parent
@@ -95,13 +95,20 @@ def document_ai(jpg, lang, wait=60):
     return "\n".join(b.get("text") or "" for b in sorted(blocks, key=lambda b: b.get("reading_order") or 0))
 
 
-def sarvam_105b(words, text, lang):
-    """What each word on the sign means. Meanings only: spellings and sounds come from fixed rules."""
-    item = {"type": "object", "properties": {k: {"type": "string"} for k in ("sign", "english", "meaning")},
-            "required": ["sign", "english", "meaning"]}
+def same_word(sign, twin, known):
+    """Accept a twin word only if fixed rules agree that the two sound alike, so a wrong one is never shown."""
+    return readable(twin, known) and difflib.SequenceMatcher(None, fold(sign), fold(twin)).ratio() >= 0.6
+
+
+def sarvam_105b(words, text, lang, known):
+    """What each word means, and which word the learner already knows is the same one in their own language."""
+    item = {"type": "object", "properties": {k: {"type": "string"} for k in ("sign", "english", "twin", "meaning")},
+            "required": ["sign", "english", "twin", "meaning"]}
+    own = KNOWN[known if known != "en" else "hi"]
     ask = (f"These {LANGS[lang]} words were read from a photo of a street sign in India. For each word give:\n"
            "sign: the word exactly as written.\n"
            "english: the English word, only if the sign is an English word written in this script. Otherwise empty.\n"
+           f"twin: the {own} word that sounds almost the same and means the same, in {own} script. Names count. Otherwise empty.\n"
            "meaning: what it means in plain English, 4 words at most. For a name, say what it names. If unsure, empty.\n\n"
            f"Words: {json.dumps(words, ensure_ascii=False)}\nWhole sign: {json.dumps(text[:600], ensure_ascii=False)}")
     out = call(API + "/v1/chat/completions", json.dumps({
@@ -111,7 +118,7 @@ def sarvam_105b(words, text, lang):
             "type": "object", "properties": {"words": {"type": "array", "items": item}}, "required": ["words"]}}},
     }).encode(), "application/json")
     clean = lambda v: " ".join(str(v or "").split())[:40]
-    return {w["sign"]: (clean(w["english"]), clean(w["meaning"]))
+    return {w["sign"]: (clean(w["english"]), clean(w["twin"]), clean(w["meaning"]))
             for w in json.loads(out["choices"][0]["message"]["content"])["words"]}
 
 
@@ -182,7 +189,7 @@ def check_reading(lang, sign, also, wav, visitor):
     return {"status": "right" if heard(text, [sign, *known, *also]) else "wrong", "sounds": friendly(text), "seconds": secs}
 
 
-def read_photo(lang, jpg, visitor):
+def read_photo(lang, known, jpg, visitor):
     """A photo becomes a set of small lessons, one for each word on the sign."""
     if not allowed("photo", visitor):
         return {"status": "limit"}
@@ -191,14 +198,17 @@ def read_photo(lang, jpg, visitor):
     if not words:
         return {"status": "none"}
     try:
-        meanings = sarvam_105b(words, text, lang)
+        meanings = sarvam_105b(words, text, lang, known)
     except Exception as e:  # the lesson still works without meanings
         print("Meanings failed:", e, flush=True)
         meanings = {}
     symbols, out = {}, []
     for w in words:
-        english, meaning = meanings.get(w, ("", ""))
-        out.append({"sign": w, "parts": describe_all(w, symbols), "english": english, "meaning": meaning})
+        english, twin, meaning = meanings.get(w, ("", "", ""))
+        twin = twin if known != "en" and same_word(w, twin, known) else ""
+        out.append({"sign": w, "parts": describe_all(w, symbols, known), "english": english, "meaning": meaning,
+                    "familiar": bool(english or twin),  # the learner knows this word already, only the letters are new
+                    "known": twin or (bridge_word(w, known) if english and known != "en" else english)})
     return {"status": "ok", "words": out, "symbols": symbols}
 
 
@@ -251,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
             name, kind = FILES[path]
             return self.send(200, (ROOT / "static" / name).read_bytes(), kind)
         if path == "/lesson" and lang in LANGS:
-            return self.send(200, lesson(lang))
+            return self.send(200, lesson(lang, self.known(lang)))
         if path == "/sound" and lang in LANGS and readable(text, lang) and len(split(text)) <= 12:
             try:
                 return self.send(200, sound(lang, text, self.visitor()), "audio/wav")
@@ -292,6 +302,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(502, {"error": str(e)})
         self.send(200, {"row": row, "summary": summary(lang, "verbatim")})
 
+    def known(self, lang):
+        k = parse_qs(urlparse(self.path).query).get("from", ["en"])[0]
+        return k if k in KNOWN and k != lang else "en"
+
     def visitor(self):
         return self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
 
@@ -318,7 +332,7 @@ class Handler(BaseHTTPRequestHandler):
         if lang not in LANGS or not jpg or jpg[:3] != b"\xff\xd8\xff":
             return self.send(400, {"error": "Send one JPEG photo under 4 MB"})
         try:
-            self.send(200, read_photo(lang, jpg, self.visitor()))
+            self.send(200, read_photo(lang, self.known(lang), jpg, self.visitor()))
         except Exception as e:
             print("Photo failed:", e, flush=True)
             self.send(502, {"error": "The photo could not be read right now"})
