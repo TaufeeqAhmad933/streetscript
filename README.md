@@ -6,7 +6,7 @@ Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill.
 
 ## Status
 
-Day 1. The learning app is not built yet. This repository holds the first experiment: **can Saaras tell a right reading of a sign from a wrong one?** The answer decides how the app checks a learner.
+Day 1. The learning app is next. This repository holds the first experiment: **can Saaras tell a right reading of a sign from a wrong one?** The answer decides how the app checks a learner.
 
 ## The experiment
 
@@ -15,7 +15,16 @@ Day 1. The learning app is not built yet. This repository holds the first experi
 - Fixed rules turn the transcript into sounds and compare it with the sign. No language model decides.
 - Go: at least 13 of 15 right readings accepted and at least 14 of 15 wrong ones caught.
 
-Results: not run yet.
+### Results, 25 December 2026, one speaker
+
+| Script | Right readings accepted | Wrong readings caught | Raw data |
+| --- | --- | --- | --- |
+| Telugu | 15 of 15 | 15 of 15 | [te-verbatim.json](results/te-verbatim.json) |
+| Kannada | 15 of 15 | 15 of 15 | [kn-verbatim.json](results/kn-verbatim.json) |
+
+- Decision: go. Speech can help check a learner.
+- Saaras answered in 0.33 seconds on average (Telugu clips).
+- Both silent Telugu clips came back as "ఆ", so silence has to be detected separately.
 
 ## Run it
 
@@ -35,10 +44,3 @@ Recordings stay in `clips/`, which git ignores. Transcripts and scores go to `re
 
 - The Kannada and Telugu spellings still need checking by a fluent reader.
 - 30 clips from one speaker is a small test, not a measure of accuracy.
-
-
-## Results, 25 December 2026, one speaker:
-
-- Telugu: 15 of 15 right readings accepted, 15 of 15 wrong readings caught
-- Kannada: 15 of 15 accepted, 15 of 15 caught
-- Silence was transcribed as "ఆ" in both silent Telugu clips, so silence has to be detected separately.
