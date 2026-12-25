@@ -1,0 +1,8 @@
+[
+ {"id": "sale", "te": "సేల్", "kn": "ಸೇಲ್", "hi": "सेल", "others": ["Soap", "Mail", "Cell"], "paint": "red"},
+ {"id": "gas", "te": "గ్యాస్", "kn": "ಗ್ಯಾಸ್", "hi": "गैस", "others": ["Glass", "Bag", "Gate"], "paint": "blue"},
+ {"id": "bag", "te": "బ్యాగ్", "kn": "ಬ್ಯಾಗ್", "hi": "बैग", "others": ["Bus", "Gas", "Bank"], "paint": "yellow"},
+ {"id": "toll", "te": "టోల్", "kn": "ಟೋಲ್", "hi": "टोल", "others": ["Tool", "Ball", "Toast"], "paint": "blue"},
+ {"id": "game", "te": "గేమ్", "kn": "ಗೇಮ್", "hi": "गेम", "others": ["Gate", "Name", "Gum"], "paint": "red"},
+ {"id": "boat", "te": "బోట్", "kn": "ಬೋಟ್", "hi": "बोट", "others": ["Bat", "Goat", "Book"], "paint": "yellow"}
+]

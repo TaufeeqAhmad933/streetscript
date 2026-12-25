@@ -84,9 +84,9 @@ svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:
 </style></head><body><div id="app"></div>
 <script>
 const app=document.getElementById("app"),KEY="streetscript-3",NAMES={te:"Telugu",kn:"Kannada",hi:"Hindi"},READS={en:"English",...NAMES},SAMPLE={hi:"टी",te:"టీ",kn:"ಟೀ"},lessons={},player=new Audio();
-let L,lang="te",from=null,done={},round,todo=[],tries,said,busy=false,found=null;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&NAMES[s.lang]&&READS[s.from]){lang=s.lang;from=s.from;done=s.done||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done}))}catch(e){}};
+let L,lang="te",from=null,done={},checks={},round,todo=[],tries,said,busy=false,found=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&NAMES[s.lang]&&READS[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done,checks}))}catch(e){}};
 const mine=()=>done[lang]||(done[lang]={});
 const known=()=>new Set(Object.entries(mine()).flatMap(([id,d])=>d.photo?d.photo.parts:(L.rounds.find(r=>r.id==id)||{parts:[]}).parts));
 const fresh=r=>{const k=known();return[...new Set(r.parts)].filter(p=>!k.has(p))};
@@ -117,7 +117,32 @@ function ask(){
   draw([el("h1",{textContent:"What can you already read?"}),el("p",{textContent:"Streetscript uses the words and letters you know to teach you a new script."})],
     [el("div",{className:"two"},...Object.entries(READS).map(([k,v])=>{const b=btn("pick",v,async()=>{if(await load(k=="te"?"kn":"te",k))home()});if(SAMPLE[k])b.append(el("small",{lang:k,textContent:{hi:"हिन्दी",te:"తెలుగు",kn:"ಕನ್ನಡ"}[k]}));return b})),msg()],false)}
 const inKnown=(tag,text,props={})=>el(tag,{...props,className:[props.className,from=="en"?"latin":"known"].filter(Boolean).join(" "),textContent:text,lang:from});
+/* Six signs that are never taught. The learner tries them at the start and again once every symbol in them has been met. */
+const TESTING=new URLSearchParams(location.search).has("test"),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const ready=()=>!(checks[lang]||{}).after&&L.rounds.slice(0,L.unseen.after).every(r=>mine()[r.id]);
+function preview(){
+  draw([el("h1",{textContent:`Can you read these ${L.name} signs?`}),el("div",{className:"street"},...L.unseen.signs.map(r=>sign(r,"bare"))),
+    el("p",{textContent:`Streetscript will never teach you these six. Learn ${L.unseen.after} other signs, then come back and read them.`})],
+    TESTING?[btn("go","Try them now",()=>quiz("before")),msg()]:[btn("go","Not yet, teach me",()=>{checks[lang]={before:{right:[],said:true,at:Date.now()}};save();home()}),btn("alt","Let me try them",()=>quiz("before")),msg()],false)}
+function quiz(when){
+  const list=mix(L.unseen.signs),right=[],began=Date.now();
+  const step=i=>{if(i==list.length){checks[lang]={...checks[lang],[when]:{right,at:when=="after"?began:Date.now()}};save();return when=="after"?result():started()}
+    const r=list[i],pick=c=>{if(c==r.answer)right.push(r.id);step(i+1)};round=r;
+    draw([sign(r,"bare"),el("p",{textContent:`Sign ${i+1} of ${list.length}. What does it say?`})],[el("div",{className:"two"},...mix(r.choices).map(c=>btn("pick",c,()=>pick(c)))),btn("alt","I can't read this",()=>pick(null))]);
+    document.activeElement&&document.activeElement.blur()};
+  step(0)}
+function started(){const n=checks[lang].before.right.length;
+  draw([el("h1",{textContent:`You read ${n} of ${L.unseen.signs.length}`}),el("p",{textContent:`Now learn ${L.unseen.after} other signs. Then you will try these again.`})],[btn("go","Teach me",home)],false)}
+function result(){round=null;const {before:b,after:a}=checks[lang],all=L.unseen.signs,n=a.right.length,mins=b?Math.max(1,Math.round((a.at-b.at)/60000)):0;
+  const start=!b?"":b.said?" At the start you said you could not read them.":` At the start you read ${b.right.length}.`;
+  const missed=all.filter(r=>!a.right.includes(r.id)).map(r=>r.answer);
+  const text=`Streetscript, ${READS[from]} to ${L.name}. Signs it never taught me: ${b?(b.said?"could not read them":`read ${b.right.length} of ${all.length}`)+" before, ":""}read ${n} of ${all.length} after ${L.unseen.after} lessons${b?` (${count(mins,"minute")})`:""}.${missed.length?` Missed: ${missed.join(", ")}.`:""}`;
+  draw([el("h1",{textContent:`You read ${n} of ${all.length} signs nobody taught you`}),
+    el("div",{className:"street"},...all.map(r=>{const ok=a.right.includes(r.id),t=el("button",{type:"button",className:ok?"done":"",onclick:()=>{hear(r.sign);tell(r.answer)}},sign(r,ok?"done":"bare"));t.setAttribute("aria-label",`${r.answer}, hear it`);return t})),
+    el("p",{textContent:(n?"You worked them out from the symbols you know.":"These are hard at first. A few more signs will help.")+start+" Tap a sign to hear it."})],
+    [btn("go","Keep learning",home),btn("alt","Copy my result",async()=>{try{await navigator.clipboard.writeText(text);tell("Copied")}catch(e){tell(text)}}),msg()])}
 function home(){round=null;found=null;player.pause();
+  if(!checks[lang]&&!Object.keys(mine()).length)return preview();
   const got=Object.keys(mine()).length,next=L.rounds.find(r=>!mine()[r.id]),need=next?fresh(next).length:0;
   const own=Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>({id,...d.photo,known:d.photo.from==from?d.photo.known:""}));
   const tile=r=>{const ok=mine()[r.id],first=!got&&r==L.rounds[0];const b=el("button",{type:"button",className:ok?"done":"",onclick:()=>ok?(hear(r.sign),tell(from!="en"&&r.known?`${r.answer}, ${r.known}`:r.answer||"You read this one")):open(r)},sign(r,ok||first?"done":"bare"));
@@ -127,10 +152,10 @@ function home(){round=null;found=null;player.pause();
   draw([el("h1",{textContent:got?`You can read ${count(got,"sign")}`:"Read the signs on your street"}),
     el("p",{textContent:got?`${known().size} ${L.name} symbols did all of this. Tap a painted sign to hear it.`:`They are full of words you already know. ${from=="en"?"Learn two symbols and you can read the red one.":`You learn each new letter from its ${READS[from]} twin.`}`}),
     el("div",{className:"street"},...own.map(tile),...L.rounds.map(tile))],
-    [pick,next?btn("go",need?`Learn ${count(need,"symbol")}, read a sign`:"Read the next sign",()=>open(next)):null,
+    [pick,ready()?btn("go","Read six signs nobody taught you",()=>quiz("after")):next?btn("go",need?`Learn ${count(need,"symbol")}, read a sign`:"Read the next sign",()=>open(next)):null,
      btn("alt","Use a photo of a sign",photo,"camera"),
      msg()],false)}
-function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};save();home()}else{b.dataset.sure=1;b.textContent="Tap again to clear"}}
+function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};delete checks[lang];save();ask()}else{b.dataset.sure=1;b.textContent="Tap again to clear"}}
 function open(r){round=r;todo=fresh(r);tries=0;said=null;next()}
 function next(){todo.length?symbol(L.symbols[todo.shift()]):read()}
 function symbol(s){
@@ -152,7 +177,7 @@ function mean(text,wrong=[]){
 function finish(){
   const aloud=said=="right",r=round;mine()[r.id]={aloud,first:!tries,...(r.photo?{photo:r.photo}:{})};save();hear(r.sign);
   const left=L.rounds.filter(x=>!mine()[x.id]),n=Object.keys(mine()).length,rest=found&&found.some(w=>!mine()[w.id]);
-  const go=rest?btn("go","Back to your photo",results):left.length&&n%5?btn("go","Next sign",()=>open(left[0])):btn("go","See your street",home);
+  const go=rest?btn("go","Back to your photo",results):ready()?btn("go","Read six signs nobody taught you",()=>quiz("after")):left.length&&n%5?btn("go","Next sign",()=>open(left[0])):btn("go","See your street",home);
   draw([sign(r,"fresh"),el("h1",{textContent:r.answer||"You read it"}),r.known&&from!="en"?el("div",{className:"same"},"You know it as ",inKnown("b",r.known)):null,parts(),el("p",{textContent:aloud?r.choices?"You read it aloud and knew what it meant.":"You read it aloud.":said=="wrong"?"You worked it out. Hear it once, then say it again.":r.choices?"You knew what it meant.":"Hear it, then try reading it aloud."})],
     [go,el("div",{className:"two"},btn("alt","Hear it",()=>hear(r.sign),"sound"),btn("alt","Read it aloud",()=>{round=r;tries=0;said=null;read()},"mic")),msg()])}
 

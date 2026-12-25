@@ -10,6 +10,7 @@ from pathlib import Path
 from script_rules import ANUSVARA, BLOCKS, CONSONANTS, SIGNS, VIRAMA, VOWELS, friendly
 
 WORDS = json.loads((Path(__file__).parent / "words.json").read_text(encoding="utf-8"))
+UNSEEN = json.loads((Path(__file__).parent / "unseen.json").read_text(encoding="utf-8"))  # never taught, only used to check that the learner can really read
 LANGS = {"te": "Telugu", "kn": "Kannada", "hi": "Hindi"}
 BASE = {"hi": 0x0900, "te": 0x0C00, "kn": 0x0C80}
 RA, NUKTA, ZWNJ = 0x30, 0x3C, "\u200c"
@@ -203,7 +204,20 @@ def lesson(lang, known="en"):
         rounds.append({"id": w["id"], "sign": w[lang], "paint": w["paint"], "answer": label(w["id"]),
                        "known": w[known] if known != "en" else w["id"], "familiar": True,
                        "parts": parts, "choices": [label(c) for c in choices]})
-    return {"lang": lang, "from": known, "name": LANGS[lang], "rounds": rounds, "symbols": symbols}
+    return {"lang": lang, "from": known, "name": LANGS[lang], "rounds": rounds, "symbols": symbols,
+            "unseen": {"after": unseen_after(lang), "signs": [
+                {"id": w["id"], "sign": w[lang], "parts": split(w[lang]), "paint": w["paint"],
+                 "answer": label(w["id"]), "choices": [label(w["id"]), *w["others"]]} for w in UNSEEN]}}
+
+
+def unseen_after(lang):
+    """How many signs to learn before every symbol of the never-taught signs has been met."""
+    need = {p for w in UNSEEN for p in split(w[lang])}
+    for n, w in enumerate(order(lang), 1):
+        need -= set(split(w[lang]))
+        if not need:
+            return n
+    raise ValueError(f"No lesson teaches {need} in {LANGS[lang]}")
 
 
 def words_in(text, lang, most=8):
@@ -222,4 +236,4 @@ def sounds(lang):
     """Every clip the built-in lesson plays."""
     data = lesson(lang)
     return list(dict.fromkeys([s["speak"] for s in data["symbols"].values() if s["speak"]] +
-                              [r["sign"] for r in data["rounds"]]))
+                              [r["sign"] for r in data["rounds"] + data["unseen"]["signs"]]))

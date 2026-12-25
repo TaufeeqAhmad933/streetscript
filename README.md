@@ -2,7 +2,9 @@
 
 Learn to read an Indian script you don't know, through the words and letters you already do.
 
-Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill.
+**Try it: https://streetscript-oaji.onrender.com** (works best on a phone)
+
+Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 3.0.
 
 Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know.
 
@@ -17,6 +19,16 @@ If you read Hindi, you already know that ट becomes टी. In Telugu, ట beco
 - **When two scripts only come close, it says so.** Hindi has no short "e", so मे is shown as the closest match for మె, not as the same sound.
 
 A test fails if any symbol is taught without a link to something the learner already knows.
+
+## Can you really read it?
+
+Knowing 15 signs by heart is not reading. So six signs, such as సేల్ (sale) and బోట్ (boat), are never taught.
+
+- The learner sees them at the start.
+- After at most seven lessons, every symbol in them has been met inside other signs. The learner then tries to read all six.
+- Wrong choices sound close, such as "gate" for "game". No answers are shown before the end.
+
+Add `/?test` to the address to make the learner try all six at the start too. A test checks that these signs never appear in a lesson and use only symbols already taught.
 
 ## What it does
 
@@ -61,6 +73,12 @@ The lesson depends on this, so it was tested first.
 - Decision: go. Speech can help check a learner.
 - Saaras answered in 0.33 seconds on average (Telugu clips).
 - Both silent Telugu clips came back as "ఆ", so silence has to be detected separately.
+
+## Versions
+
+- **3.0** Checks reading with six signs the app never teaches, before and after the lessons.
+- **2.0** Teaches every symbol through a script or sound the learner already knows.
+- **1.0** Lessons in Telugu, Kannada and Hindi, reading aloud, and photos of signs.
 
 ## Run it
 

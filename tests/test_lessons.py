@@ -59,6 +59,16 @@ class Lessons(unittest.TestCase):
         self.assertEqual(close("te", "hi"), set("ెొై"))
         self.assertEqual(close("hi", "te"), set("ऑॉै"))
         self.assertEqual(close("te", "kn") | close("kn", "te"), set())
+    def test_unseen_signs_are_never_taught_but_can_be_read(self):
+        for lang in LANGS:
+            data = lesson(lang)
+            taught = {r["sign"] for r in data["rounds"]}
+            met = {p for r in data["rounds"][:data["unseen"]["after"]] for p in r["parts"]}
+            self.assertLessEqual(data["unseen"]["after"], 7)
+            for r in data["unseen"]["signs"]:
+                self.assertNotIn(r["sign"], taught)
+                self.assertLessEqual(set(r["parts"]), met, r["sign"])
+                self.assertEqual(len(set(r["choices"])), 4)
     def test_twin_words_must_sound_alike(self):
         self.assertTrue(same_word("పుస్తకాలయం", "पुस्तकालय", "hi"))
         self.assertTrue(same_word("గణేష్", "गणेश", "hi"))
