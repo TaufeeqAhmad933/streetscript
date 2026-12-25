@@ -1,0 +1,79 @@
+"""Turn Indian-script text into plain sounds with fixed rules, and compare two words.
+
+Rules cannot invent a spelling, which a transliteration model can.
+Devanagari, Telugu and Kannada share one Unicode layout, so one table covers all three.
+"""
+import re
+
+BLOCKS = (0x0900, 0x0C00, 0x0C80)  # Devanagari, Telugu, Kannada
+
+VOWELS = {0x05: "a", 0x06: "aa", 0x07: "i", 0x08: "ii", 0x09: "u", 0x0A: "uu", 0x0B: "ru",
+          0x0E: "e", 0x0F: "ee", 0x10: "ai", 0x11: "o", 0x12: "o", 0x13: "oo", 0x14: "au"}
+SIGNS = {0x3E: "aa", 0x3F: "i", 0x40: "ii", 0x41: "u", 0x42: "uu", 0x43: "ru", 0x45: "e",
+         0x46: "e", 0x47: "ee", 0x48: "ai", 0x49: "o", 0x4A: "o", 0x4B: "oo", 0x4C: "au"}
+CONSONANTS = {0x15: "k", 0x16: "kh", 0x17: "g", 0x18: "gh", 0x19: "n", 0x1A: "c", 0x1B: "ch",
+              0x1C: "j", 0x1D: "jh", 0x1E: "n", 0x1F: "t", 0x20: "th", 0x21: "d", 0x22: "dh",
+              0x23: "n", 0x24: "t", 0x25: "th", 0x26: "d", 0x27: "dh", 0x28: "n", 0x2A: "p",
+              0x2B: "ph", 0x2C: "b", 0x2D: "bh", 0x2E: "m", 0x2F: "y", 0x30: "r", 0x31: "r",
+              0x32: "l", 0x33: "l", 0x35: "v", 0x36: "sh", 0x37: "sh", 0x38: "s", 0x39: "h"}
+VIRAMA, ANUSVARA = 0x4D, 0x02
+
+
+def romanise(text):
+    out, pending = [], False  # pending = a consonant still waiting for its vowel
+    for ch in text:
+        base = next((b for b in BLOCKS if b <= ord(ch) < b + 0x80), None)
+        off = ord(ch) - base if base is not None else None
+        if off in SIGNS:
+            out.append(SIGNS[off]); pending = False
+        elif off == VIRAMA:
+            pending = False
+        elif ch in "\u200c\u200d" or off == 0x3C:  # joiners, nukta
+            continue
+        else:
+            if pending:
+                out.append("a")
+            pending = off in CONSONANTS
+            if off in CONSONANTS:
+                out.append(CONSONANTS[off])
+            elif off in VOWELS:
+                out.append(VOWELS[off])
+            elif off == ANUSVARA:
+                out.append("n")
+            elif base is None:
+                out.append(ch)
+    if pending:
+        out.append("a")
+    return "".join(out)
+
+
+def fold(text):
+    """Ignore differences that are only spelling: vowel length, doubled letters, a final -u."""
+    s = re.sub(r"[^a-z]", "", romanise(text).lower())
+    s = s.replace("ph", "f").replace("w", "v")
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return re.sub(r"(?<=[^aeiou])u$", "", s)
+
+
+def distance(a, b):
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
+
+
+def heard(transcript, accepted):
+    """True if the transcript is one of the accepted spellings of the sign.
+
+    Short words must match exactly after folding. Five letters or more may differ by one.
+    """
+    targets = {fold(a) for a in accepted}
+
+    def ok(word):
+        w = fold(word)
+        return bool(w) and any(distance(w, t) <= (len(t) >= 5) for t in targets)
+
+    parts = [p for p in re.split(r"[\s,.!?|\u0964]+", transcript) if fold(p)]
+    return bool(parts) and (ok("".join(parts)) or all(ok(p) for p in parts))

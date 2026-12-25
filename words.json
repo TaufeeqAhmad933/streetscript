@@ -1,0 +1,17 @@
+[
+ {"id":"bus","kn":"ಬಸ್","te":"బస్","also":["bus"],"wrong":"bar"},
+ {"id":"bank","kn":"ಬ್ಯಾಂಕ್","te":"బ్యాంక్","also":["bank"],"wrong":"bike"},
+ {"id":"tea","kn":"ಟೀ","te":"టీ","also":["tea","tee","t"],"wrong":"TV"},
+ {"id":"auto","kn":"ಆಟೋ","te":"ఆటో","also":["auto"],"wrong":"photo"},
+ {"id":"coffee","kn":"ಕಾಫಿ","te":"కాఫీ","also":["coffee"],"wrong":"copy"},
+ {"id":"metro","kn":"ಮೆಟ್ರೋ","te":"మెట్రో","also":["metro"],"wrong":"meter"},
+ {"id":"hotel","kn":"ಹೋಟೆಲ್","te":"హోటల్","also":["hotel"],"wrong":"hospital"},
+ {"id":"mall","kn":"ಮಾಲ್","te":"మాల్","also":["mall"],"wrong":"mill"},
+ {"id":"park","kn":"ಪಾರ್ಕ್","te":"పార్క్","also":["park"],"wrong":"pack"},
+ {"id":"lab","kn":"ಲ್ಯಾಬ್","te":"ల్యాబ్","also":["lab"],"wrong":"lamp"},
+ {"id":"gate","kn":"ಗೇಟ್","te":"గేట్","also":["gate"],"wrong":"game"},
+ {"id":"ticket","kn":"ಟಿಕೆಟ್","te":"టికెట్","also":["ticket"],"wrong":"biscuit"},
+ {"id":"doctor","kn":"ಡಾಕ್ಟರ್","te":"డాక్టర్","also":["doctor"],"wrong":"tractor"},
+ {"id":"college","kn":"ಕಾಲೇಜ್","te":"కాలేజ్","also":["college"],"wrong":"collar"},
+ {"id":"mobile","kn":"ಮೊಬೈಲ್","te":"మొబైల్","also":["mobile"],"wrong":"model"}
+]

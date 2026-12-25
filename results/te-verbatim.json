@@ -1,0 +1,290 @@
+{
+ "mobile-right": {
+  "id": "mobile-right",
+  "kind": "right",
+  "sign": "మొబైల్",
+  "say": "mobile",
+  "transcript": "మొబైల్",
+  "accepted": true,
+  "seconds": 0.45
+ },
+ "coffee-wrong": {
+  "id": "coffee-wrong",
+  "kind": "wrong",
+  "sign": "కాఫీ",
+  "say": "copy",
+  "transcript": "కాపీ",
+  "accepted": false,
+  "seconds": 0.3
+ },
+ "lab-wrong": {
+  "id": "lab-wrong",
+  "kind": "wrong",
+  "sign": "ల్యాబ్",
+  "say": "lamp",
+  "transcript": "లామ్",
+  "accepted": false,
+  "seconds": 0.33
+ },
+ "metro-right": {
+  "id": "metro-right",
+  "kind": "right",
+  "sign": "మెట్రో",
+  "say": "metro",
+  "transcript": "మెట్రో",
+  "accepted": true,
+  "seconds": 0.28
+ },
+ "mobile-wrong": {
+  "id": "mobile-wrong",
+  "kind": "wrong",
+  "sign": "మొబైల్",
+  "say": "model",
+  "transcript": "మోడల్",
+  "accepted": false,
+  "seconds": 0.37
+ },
+ "tea-wrong": {
+  "id": "tea-wrong",
+  "kind": "wrong",
+  "sign": "టీ",
+  "say": "TV",
+  "transcript": "టీవీ",
+  "accepted": false,
+  "seconds": 0.27
+ },
+ "auto-wrong": {
+  "id": "auto-wrong",
+  "kind": "wrong",
+  "sign": "ఆటో",
+  "say": "photo",
+  "transcript": "ఫోటో",
+  "accepted": false,
+  "seconds": 0.27
+ },
+ "ticket-right": {
+  "id": "ticket-right",
+  "kind": "right",
+  "sign": "టికెట్",
+  "say": "ticket",
+  "transcript": "టికెట్",
+  "accepted": true,
+  "seconds": 0.3
+ },
+ "bus-right": {
+  "id": "bus-right",
+  "kind": "right",
+  "sign": "బస్",
+  "say": "bus",
+  "transcript": "బస్",
+  "accepted": true,
+  "seconds": 0.29
+ },
+ "mall-right": {
+  "id": "mall-right",
+  "kind": "right",
+  "sign": "మాల్",
+  "say": "mall",
+  "transcript": "మాల్",
+  "accepted": true,
+  "seconds": 0.3
+ },
+ "coffee-right": {
+  "id": "coffee-right",
+  "kind": "right",
+  "sign": "కాఫీ",
+  "say": "coffee",
+  "transcript": "కాఫీ",
+  "accepted": true,
+  "seconds": 0.29
+ },
+ "mall-wrong": {
+  "id": "mall-wrong",
+  "kind": "wrong",
+  "sign": "మాల్",
+  "say": "mill",
+  "transcript": "మిల్",
+  "accepted": false,
+  "seconds": 0.25
+ },
+ "ticket-wrong": {
+  "id": "ticket-wrong",
+  "kind": "wrong",
+  "sign": "టికెట్",
+  "say": "biscuit",
+  "transcript": "బిస్కెట్",
+  "accepted": false,
+  "seconds": 0.29
+ },
+ "doctor-right": {
+  "id": "doctor-right",
+  "kind": "right",
+  "sign": "డాక్టర్",
+  "say": "doctor",
+  "transcript": "డాక్టర్",
+  "accepted": true,
+  "seconds": 0.32
+ },
+ "gate-wrong": {
+  "id": "gate-wrong",
+  "kind": "wrong",
+  "sign": "గేట్",
+  "say": "game",
+  "transcript": "గేమ్",
+  "accepted": false,
+  "seconds": 0.27
+ },
+ "hotel-wrong": {
+  "id": "hotel-wrong",
+  "kind": "wrong",
+  "sign": "హోటల్",
+  "say": "hospital",
+  "transcript": "హోస్పిటల్",
+  "accepted": false,
+  "seconds": 0.25
+ },
+ "doctor-wrong": {
+  "id": "doctor-wrong",
+  "kind": "wrong",
+  "sign": "డాక్టర్",
+  "say": "tractor",
+  "transcript": "ట్రాక్టర్",
+  "accepted": false,
+  "seconds": 0.35
+ },
+ "college-wrong": {
+  "id": "college-wrong",
+  "kind": "wrong",
+  "sign": "కాలేజ్",
+  "say": "collar",
+  "transcript": "కాలర్",
+  "accepted": false,
+  "seconds": 0.32
+ },
+ "auto-right": {
+  "id": "auto-right",
+  "kind": "right",
+  "sign": "ఆటో",
+  "say": "auto",
+  "transcript": "ఆటో",
+  "accepted": true,
+  "seconds": 0.29
+ },
+ "park-right": {
+  "id": "park-right",
+  "kind": "right",
+  "sign": "పార్క్",
+  "say": "park",
+  "transcript": "పార్క్",
+  "accepted": true,
+  "seconds": 0.28
+ },
+ "college-right": {
+  "id": "college-right",
+  "kind": "right",
+  "sign": "కాలేజ్",
+  "say": "college",
+  "transcript": "కాలేజ్",
+  "accepted": true,
+  "seconds": 0.27
+ },
+ "lab-right": {
+  "id": "lab-right",
+  "kind": "right",
+  "sign": "ల్యాబ్",
+  "say": "lab",
+  "transcript": "లాబ్",
+  "accepted": true,
+  "seconds": 0.29
+ },
+ "metro-wrong": {
+  "id": "metro-wrong",
+  "kind": "wrong",
+  "sign": "మెట్రో",
+  "say": "meter",
+  "transcript": "మీటర్",
+  "accepted": false,
+  "seconds": 0.3
+ },
+ "bank-wrong": {
+  "id": "bank-wrong",
+  "kind": "wrong",
+  "sign": "బ్యాంక్",
+  "say": "bike",
+  "transcript": "బైక్",
+  "accepted": false,
+  "seconds": 0.36
+ },
+ "park-wrong": {
+  "id": "park-wrong",
+  "kind": "wrong",
+  "sign": "పార్క్",
+  "say": "pack",
+  "transcript": "బ్యాక్",
+  "accepted": false,
+  "seconds": 0.24
+ },
+ "bank-right": {
+  "id": "bank-right",
+  "kind": "right",
+  "sign": "బ్యాంక్",
+  "say": "bank",
+  "transcript": "బ్యాంక్",
+  "accepted": true,
+  "seconds": 0.36
+ },
+ "bus-wrong": {
+  "id": "bus-wrong",
+  "kind": "wrong",
+  "sign": "బస్",
+  "say": "bar",
+  "transcript": "బార్",
+  "accepted": false,
+  "seconds": 1.37
+ },
+ "silence-2": {
+  "id": "silence-2",
+  "kind": "silence",
+  "sign": "బ్యాంక్",
+  "say": "(stay silent)",
+  "transcript": "ఆ",
+  "accepted": false,
+  "seconds": 0.28
+ },
+ "hotel-right": {
+  "id": "hotel-right",
+  "kind": "right",
+  "sign": "హోటల్",
+  "say": "hotel",
+  "transcript": "హోటల్",
+  "accepted": true,
+  "seconds": 0.23
+ },
+ "tea-right": {
+  "id": "tea-right",
+  "kind": "right",
+  "sign": "టీ",
+  "say": "tea",
+  "transcript": "టీ",
+  "accepted": true,
+  "seconds": 0.29
+ },
+ "silence-1": {
+  "id": "silence-1",
+  "kind": "silence",
+  "sign": "బస్",
+  "say": "(stay silent)",
+  "transcript": "ఆ",
+  "accepted": false,
+  "seconds": 0.3
+ },
+ "gate-right": {
+  "id": "gate-right",
+  "kind": "right",
+  "sign": "గేట్",
+  "say": "gate",
+  "transcript": "గేట్",
+  "accepted": true,
+  "seconds": 0.29
+ }
+}
