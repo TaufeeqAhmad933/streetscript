@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streetscript: read the signs on your street</title>
+<meta name="description" content="Learn to read street signs in Telugu, Kannada or Hindi, starting with words you already know.">
+<meta name="theme-color" content="#e6eee4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23b7241d'/><path d='M7 11h18M7 17h18M7 23h11' stroke='%23ffe25a' stroke-width='3'/></svg>">
+<style>
+@font-face{font-family:SignTe;src:url(/fonts/sign-te.woff2);font-weight:700}
+@font-face{font-family:SignKn;src:url(/fonts/sign-kn.woff2);font-weight:700}
+@font-face{font-family:SignHi;src:url(/fonts/sign-hi.woff2);font-weight:700}
+@font-face{font-family:UI;src:url(/fonts/ui.woff2);font-weight:100 800;font-display:swap}
+:lang(te){--script:SignTe}:lang(kn){--script:SignKn}:lang(hi){--script:SignHi}
+:root{--lime:#e6eee4;--board:#cdd8cb;--pencil:#4e6059;--dado:#1f6660;--dado-deep:#174f4a;--stripe:#7d2b24;--ink:#17302e;--yellow:#f7c51e;color-scheme:light;accent-color:var(--dado)}
+*{box-sizing:border-box}html,body{height:100%}::selection{background:var(--yellow);color:var(--ink)}
+body{margin:0;color:var(--ink);background:var(--lime);font:500 18px/1.45 UI,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,label{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dado :focus-visible,.dado input:focus-visible+*{outline:3px solid #fff;outline-offset:3px}
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:6px 20px;max-width:980px;width:100%;margin:0 auto}
+header b{font-size:20px;font-weight:750;letter-spacing:-.01em}
+header button{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0;min-height:44px}
+.wall{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;padding:8px 20px 32px;gap:20px;width:100%;max-width:980px;margin:0 auto}
+h1{font-size:clamp(34px,8.6vw,64px);line-height:1.02;font-weight:780;letter-spacing:-.025em;margin:0;max-width:14ch;text-wrap:balance}
+.wall p{margin:0;max-width:36ch;text-wrap:pretty}
+
+/* Signs. A bare board is one you cannot read yet. Paint is the reward. */
+.sign{position:relative;display:grid;font:700 clamp(76px,24vw,150px)/1.2 var(--script),"Noto Sans Telugu","Noto Sans Kannada","Noto Sans Devanagari",sans-serif;white-space:nowrap;filter:drop-shadow(0 7px 8px rgb(23 48 46/.24))}
+.sign:lang(hi){line-height:1.35}
+.coat{grid-area:1/1;padding:.66em .42em 0;border:.045em solid transparent;border-radius:.055em;min-width:1.7em;text-align:center}
+.sign:lang(kn) .coat{padding:.5em .42em .16em}.sign:lang(hi) .coat{padding:.42em .42em .1em}
+.bare{background:var(--board);color:var(--pencil);border-color:#b3c1b1}
+.blue{background:#14479b;color:#fff;border-color:#fff;outline:.025em solid #14479b}
+.yellow{background:#f7c51e;color:#161616;border-color:#161616}
+.red{background:#b7241d;color:#ffe25a;border-color:#ffe25a;text-shadow:.03em .03em 0 #5c0d0a}
+.maroon{background:#5f1830;color:#fff;border:.045em double #f3cf7a}
+.green{background:#0f6a3d;color:#fff;border-color:#fff;outline:.025em solid #0f6a3d}
+.white{background:#fff;color:#17479b;border-color:#c4281f}
+.long{font-size:clamp(54px,16vw,116px)}
+.fresh .coat:last-child{animation:paint .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes paint{from{clip-path:polygon(-5% -5%,-5% -5%,-22% 105%,-5% 105%)}to{clip-path:polygon(-5% -5%,122% -5%,105% 105%,-5% 105%)}}
+
+.street{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 12px;max-width:760px}
+.street button{border:0;background:none;padding:0;color:inherit;border-radius:4px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.street button:active{transform:scale(.96)}
+.street .sign{font-size:clamp(27px,7.6vw,46px);filter:none}.street .done .sign{filter:drop-shadow(0 4px 4px rgb(23 48 46/.24))}
+
+.symbol{font:700 clamp(130px,38vw,210px)/1.35 var(--script),"Noto Sans Telugu","Noto Sans Kannada","Noto Sans Devanagari",sans-serif;color:var(--stripe)}
+.says{font-size:30px;font-weight:700;line-height:1.2}
+.change{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,44px)}.change .symbol{font-size:clamp(66px,20vw,140px)}
+.change>div:first-child .symbol{color:#17302e8c}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.parts button{background:var(--board);border:0;border-radius:4px;min-width:58px;min-height:74px;padding:4px 10px 8px;color:inherit;line-height:1.2}
+.parts span{display:block;font:700 34px/1.9 var(--script),"Noto Sans Telugu","Noto Sans Kannada","Noto Sans Devanagari",sans-serif;color:var(--stripe)}
+
+/* The darker lower wall holds every control. */
+.dado{position:sticky;bottom:0;z-index:2;background:var(--dado);color:#fff;border-top:9px solid var(--stripe);padding:20px 20px max(26px,env(safe-area-inset-bottom))}
+.dado>div{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.go{background:var(--yellow);color:#161616;border:0;border-radius:6px;min-height:60px;padding:10px 18px;font-weight:750;font-size:20px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.go:hover{background:#ffd541}.go:active{background:#e4b313}.go:disabled{background:#d9c479;cursor:default}
+.alt{background:none;color:#fff;border:2px solid #ffffff8c;border-radius:6px;min-height:52px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.alt:hover{border-color:#fff;background:var(--dado-deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{margin:0;text-align:center;font-size:18px;min-height:1.45em;text-wrap:pretty}
+.msg:empty{min-height:0;margin-top:-12px}
+.pick{background:#fff;color:var(--ink);border:0;border-radius:6px;min-height:60px;padding:6px 10px;font-weight:700;font-size:19px;line-height:1.2}
+.pick:hover{background:#fff6d3}.pick:disabled{background:#ffffff80;text-decoration:line-through;cursor:default}
+.level{height:10px;background:var(--dado-deep);border-radius:5px;overflow:hidden}.level i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--dado-deep);border-radius:6px;padding:4px}
+fieldset label{cursor:pointer}fieldset input,.file input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset span{display:grid;place-items:center;min-height:46px;border-radius:4px;font-weight:650}
+fieldset input:checked+span{background:#fff;color:var(--ink)}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.photo{max-width:min(100%,520px);max-height:36vh;border-radius:4px;border:8px solid #fff;filter:drop-shadow(0 7px 8px rgb(23 48 46/.24))}
+.found{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.found button{border:0;background:none;color:inherit;padding:0;border-radius:4px}
+.found .sign{font-size:40px}.found small{display:block;margin-top:8px;font-size:16px}
+.busy{animation:busy 1.2s ease-in-out infinite alternate}@keyframes busy{to{opacity:.45}}
+@media(min-width:760px){h1{max-width:24ch;font-size:56px}.wall{gap:24px}.street{gap:14px;max-width:820px}.street .sign{font-size:36px}}
+@media(max-height:700px){.sign{font-size:clamp(60px,18vw,120px)}.wall{gap:14px;padding-bottom:20px}.symbol{font-size:clamp(96px,28vw,150px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+const app=document.getElementById("app"),KEY="streetscript-2",NAMES={te:"Telugu",kn:"Kannada",hi:"Hindi"},lessons={},player=new Audio();
+let L,lang="te",done={},round,todo=[],tries,said,busy=false,found=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&NAMES[s.lang]){lang=s.lang;done=s.done||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,done}))}catch(e){}};
+const mine=()=>done[lang]||(done[lang]={});
+const known=()=>new Set(Object.entries(mine()).flatMap(([id,d])=>d.photo?d.photo.parts:(L.rounds.find(r=>r.id==id)||{parts:[]}).parts));
+const fresh=r=>{const k=known();return[...new Set(r.parts)].filter(p=>!k.has(p))};
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
+const ICONS={mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v11H3V8Z"/><circle cx="12" cy="13" r="3.5"/>'};
+const icon=n=>{const s=document.createElement("span");s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;return s.firstChild};
+const btn=(cls,text,fn,pic)=>el("button",{className:cls,onclick:fn,type:"button"},pic?icon(pic):null,el("span",{textContent:text}));
+const count=(n,one)=>`${n} ${one}${n==1?"":"s"}`;
+/* look: "bare" = cannot read it yet, "done" = painted, "fresh" = being painted now */
+function sign(r,look){const n=el("div",{className:`sign${r.parts.length>5?" long":""}${look=="fresh"?" fresh":""}`,lang});
+  if(look!="done")n.append(el("span",{className:"coat bare",textContent:r.sign}));
+  if(look!="bare"){const c=el("span",{className:"coat "+r.paint,textContent:r.sign});if(look=="fresh")c.setAttribute("aria-hidden","true");n.append(c)}return n}
+function draw(wall,dado,inside=true){
+  app.replaceChildren(el("header",{},el("b",{textContent:"Streetscript"}),inside?btn("","My street",home):Object.keys(mine()).length?btn("","Clear my signs",clear):null),
+    el("main",{className:"wall"},...wall.filter(Boolean)),el("section",{className:"dado"},el("div",{},...dado.filter(Boolean))));
+  app.querySelector(".dado").setAttribute("aria-label","Controls");fit();scrollTo(0,0);if(inside){const f=app.querySelector(".go,.pick");f&&f.focus({preventScroll:true})}}
+function fit(){const s=app.querySelector(".wall>.sign");if(!s)return;s.style.fontSize="";const room=app.querySelector(".wall").clientWidth-56,w=s.offsetWidth;
+  if(w>room)s.style.fontSize=Math.floor(parseFloat(getComputedStyle(s).fontSize)*room/w*.98)+"px"}
+addEventListener("resize",fit);document.fonts&&document.fonts.addEventListener("loadingdone",fit);
+const msg=t=>el("p",{className:"msg",id:"msg",role:"status",textContent:t||""});
+const tell=t=>{const m=document.getElementById("msg");if(m)m.textContent=t};
+async function hear(text){player.src=`/sound?lang=${lang}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell("Sound is unavailable. You can still carry on.")}}
+async function load(l){try{if(!lessons[l]){const r=await fetch("/lesson?lang="+l);if(!r.ok)throw 0;lessons[l]=await r.json()}lang=l;L=lessons[l];
+    for(const d of Object.values(mine()))if(d.photo)for(const[k,v]of Object.entries(d.photo.symbols||{}))L.symbols[k]??=v;save();return true}catch(e){tell("The lesson did not load. Check your connection and try again.");return false}}
+
+function home(){round=null;found=null;player.pause();
+  const got=Object.keys(mine()).length,next=L.rounds.find(r=>!mine()[r.id]),need=next?fresh(next).length:0;
+  const own=Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>({id,...d.photo}));
+  const tile=r=>{const ok=mine()[r.id],first=!got&&r==L.rounds[0];const b=el("button",{type:"button",className:ok?"done":"",onclick:()=>ok?(hear(r.sign),tell(r.answer)):open(r)},sign(r,ok||first?"done":"bare"));
+    b.setAttribute("aria-label",ok?`${r.answer}, hear it`:`A ${L.name} sign you can learn to read`);return b};
+  const pick=el("fieldset",{},...Object.entries(NAMES).map(([k,v])=>el("label",{},el("input",{type:"radio",name:"script",checked:k==lang,onchange:async()=>{if(await load(k)){home();app.querySelector("input:checked").focus()}}}),el("span",{textContent:v}))));
+  pick.setAttribute("aria-label","Script to learn");
+  draw([el("h1",{textContent:got?`You can read ${count(got,"sign")}`:"Read the signs on your street"}),
+    el("p",{textContent:got?`${known().size} ${L.name} symbols did all of this. Tap a painted sign to hear it.`:"They are full of words you already know. The red one needs just two symbols."}),
+    el("div",{className:"street"},...own.map(tile),...L.rounds.map(tile))],
+    [pick,next?btn("go",need?`Learn ${count(need,"symbol")}, read a sign`:"Read the next sign",()=>open(next)):null,
+     btn("alt","Use a photo of a sign",photo,"camera"),
+     msg()],false)}
+function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};save();home()}else{b.dataset.sure=1;b.textContent="Tap again to clear"}}
+function open(r){round=r;todo=fresh(r);tries=0;said=null;next()}
+function next(){todo.length?symbol(L.symbols[todo.shift()]):read()}
+function symbol(s){
+  const big=(t,says)=>el("div",{},el("div",{className:"symbol",textContent:t,lang}),el("div",{className:"says",textContent:says}));
+  draw(s.was?[el("div",{className:"change"},big(s.was,s.wasSays),el("span",{textContent:"becomes"}),big(s.now,s.nowSays)),el("p",{textContent:s.note})]:
+    [big(s.show,s.like?`${s.sound}, as in ${s.like}`:s.sound),el("p",{textContent:s.note})],
+    [btn("go",todo.length?"Next symbol":"Now read the sign",next),s.speak?btn("alt","Hear it",()=>hear(s.speak),"sound"):null,msg()]);
+  if(s.speak)hear(s.speak)}
+const parts=()=>el("div",{className:"parts"},...round.parts.map(p=>{const s=L.symbols[p],b=el("button",{type:"button",onclick:()=>s.speak&&hear(s.speak)},el("span",{textContent:s.show,lang}),s.sound);return b}));
+function read(note,help){
+  draw([sign(round,"bare"),help?parts():el("p",{textContent:"Sound out each symbol, then say the whole word."})],
+    [btn("go","Read it aloud",listen,"mic"),el("div",{className:"level",hidden:true},el("i")),
+     el("div",{className:"two"},help?btn("alt","Learn them again",()=>{todo=[...new Set(round.parts)];next()}):btn("alt","Show the parts",()=>read(note,true)),btn("alt","I can't talk now",()=>mean("What does it say?"))),msg(note)])}
+function mean(text,wrong=[]){
+  if(!round.choices)return finish();
+  draw([sign(round,"bare"),wrong.length?parts():null],[msg(text),el("div",{className:"two"},...round.choices.map(c=>{
+    const b=btn("pick",c,()=>{if(c==round.answer)return finish();tries++;mean(`Not ${c}. Sound out the parts and try again.`,[...wrong,c])});b.disabled=wrong.includes(c);return b}))])}
+function finish(){
+  const aloud=said=="right",r=round;mine()[r.id]={aloud,first:!tries,...(r.photo?{photo:r.photo}:{})};save();hear(r.sign);
+  const left=L.rounds.filter(x=>!mine()[x.id]),n=Object.keys(mine()).length,rest=found&&found.some(w=>!mine()[w.id]);
+  const go=rest?btn("go","Back to your photo",results):left.length&&n%5?btn("go","Next sign",()=>open(left[0])):btn("go","See your street",home);
+  draw([sign(r,"fresh"),el("h1",{textContent:r.answer||"You read it"}),el("p",{textContent:aloud?r.choices?"You read it aloud and knew what it meant.":"You read it aloud.":said=="wrong"?"You worked it out. Hear it once, then say it again.":r.choices?"You knew what it meant.":"Hear it, then try reading it aloud."})],
+    [go,el("div",{className:"two"},btn("alt","Hear it",()=>hear(r.sign),"sound"),btn("alt","Read it aloud",()=>{round=r;tries=0;said=null;read()},"mic")),msg()])}
+
+/* A sign from the learner's own street becomes a lesson. */
+function photo(note){
+  const file=el("input",{type:"file",accept:"image/*",onchange:e=>e.target.files[0]&&scan(e.target.files[0])});
+  draw([el("h1",{textContent:"Learn a sign you pass every day"}),el("p",{textContent:`Take a clear, straight photo of a ${L.name} sign. Streetscript finds the words and teaches you the symbols in them.`})],
+    [el("div",{className:"file"},file,el("label",{className:"go"},icon("camera"),el("span",{textContent:"Take or choose a photo"}))),
+     btn("alt","Try our sample sign",async()=>{try{scan(await(await fetch(`/sample-${lang}.jpg`)).blob())}catch(e){tell("The sample did not load. Try again.")}}),
+     msg(typeof note=="string"?note:"Your photo goes to Sarvam to be read. Streetscript does not keep it.")]);
+  file.id="file";app.querySelector("label.go").htmlFor="file"}
+let shot;
+async function scan(blob){
+  let jpg;try{const im=await createImageBitmap(blob,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(im.width,im.height)),c=el("canvas",{width:Math.round(im.width*k),height:Math.round(im.height*k)});
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);jpg=await new Promise(r=>c.toBlob(r,"image/jpeg",.86))}catch(e){return photo("That file could not be opened. Choose a JPEG or PNG photo.")}
+  if(shot)URL.revokeObjectURL(shot);shot=URL.createObjectURL(jpg);const was=lang,view={};round=view;
+  draw([el("img",{className:"photo busy",src:shot,alt:"Your photo"}),el("p",{textContent:"Reading the sign. This can take up to a minute."})],[btn("alt","Cancel",()=>photo()),msg()]);
+  try{const r=await fetch("/photo?lang="+lang,{method:"POST",body:jpg}),j=await r.json();if(round!=view||lang!=was)return;
+    if(!r.ok)return photo("The photo could not be read right now. Try again in a minute.");
+    if(j.status=="limit")return photo("Today's photo limit is used up. The street still has signs to learn.");
+    if(j.status=="none")return photo(`No ${L.name} words were found. Fill the frame with the sign, or switch script on your street.`);
+    for(const[k,v]of Object.entries(j.symbols))L.symbols[k]??=v;
+    const PAINT=["blue","green","maroon","yellow","red"],name=w=>w.english||w.meaning,cap=t=>t&&t[0].toUpperCase()+t.slice(1);
+    const pool=[...new Set([...j.words.map(name).filter(Boolean),"School","Medicine","Temple","Market","Water","Clothes"].map(cap))];
+    found=j.words.map((w,i)=>{const own=L.rounds.find(r=>r.sign==w.sign);if(own)return own;
+      const answer=cap(name(w)),others=pool.filter(x=>x!=answer).slice(i%2,i%2+3),choices=answer?[...others,answer].sort((a,b)=>(a.length*7+a.charCodeAt(0)*3)%11-(b.length*7+b.charCodeAt(0)*3)%11):null;
+      const r={id:"photo:"+w.sign,sign:w.sign,parts:w.parts,answer,choices,english:w.english,paint:PAINT[i%5]};
+      r.photo={sign:r.sign,parts:r.parts,answer,choices,english:r.english,paint:r.paint,symbols:Object.fromEntries(w.parts.map(p=>[p,j.symbols[p]]))};return r});
+    results()}catch(e){if(round==view)photo("The photo could not be read. Check your connection and try again.")}}
+function results(){round=null;
+  const list=[...found].sort((a,b)=>!!mine()[a.id]-!!mine()[b.id]||fresh(a).length-fresh(b).length),first=list.find(r=>!mine()[r.id]);
+  draw([el("img",{className:"photo",src:shot,alt:"Your photo"}),el("p",{textContent:`Found ${count(found.length,"word")}. Start with the one that needs the fewest new symbols.`}),
+    el("div",{className:"found"},...list.map(r=>{const ok=mine()[r.id],n=fresh(r).length;return el("button",{type:"button",onclick:()=>open(r)},sign(r,ok?"done":"bare"),el("small",{textContent:ok?r.answer||"Read":n?count(n,"new symbol"):"You know these symbols"}))}))],
+    [first?btn("go",fresh(first).length?`Learn ${count(fresh(first).length,"symbol")}, read a word`:"Read the first word",()=>open(first)):btn("go","See your street",home),btn("alt","Use another photo",()=>photo(),"camera"),msg()])}
+
+/* Records until the reader stops, so slow sounding out is fine. 6 seconds at most. */
+async function listen(){
+  if(busy)return;busy=true;player.pause();const go=app.querySelector(".go"),word=go.lastChild,level=app.querySelector(".level"),bar=level.firstChild,here=round;let stream,ac;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){busy=false;return tell("Allow the microphone for this page, or choose \u201cI can't talk now\u201d.")}
+  try{
+    go.disabled=true;word.textContent="Listening";level.hidden=false;tell("Read the sign");
+    ac=new AudioContext();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);
+    const rec=new MediaRecorder(stream),bits=[];rec.ondataavailable=e=>bits.push(e.data);const stopped=new Promise(r=>rec.onstop=r);rec.start();
+    const t0=performance.now(),buf=new Float32Array(1024);let spoke=0,last=t0;
+    await new Promise(ok=>{const tick=()=>{an.getFloatTimeDomainData(buf);const v=Math.sqrt(buf.reduce((a,x)=>a+x*x,0)/1024),now=performance.now();
+      bar.style.transform=`scaleX(${Math.min(1,v*8)})`;if(v>.02){spoke++;last=now}
+      if(now-t0>6000||(spoke>3&&now-last>1100)||(now-t0>4000&&spoke<4))return ok();setTimeout(tick,40)};tick()});
+    rec.stop();await stopped;word.textContent="Checking";
+    const raw=await ac.decodeAudioData(await new Blob(bits).arrayBuffer()),off=new OfflineAudioContext(1,Math.ceil(raw.duration*16000),16000),src=off.createBufferSource();
+    src.buffer=raw;src.connect(off.destination);src.start();const pcm=(await off.startRendering()).getChannelData(0);
+    const r=await fetch(`/check?lang=${lang}&sign=${encodeURIComponent(here.sign)}&also=${encodeURIComponent(here.english||"")}`,{method:"POST",body:wav(pcm)}),j=await r.json();if(round!=here)return;
+    if(!r.ok)return mean("Listening is unavailable right now. What does the sign say?");
+    if(j.status=="quiet")return read("No word was heard. Hold the phone closer and try again.");
+    if(j.status=="limit")return mean("Today's listening limit is used up. What does the sign say?");
+    said=j.status;
+    if(said=="right")return mean("That matches the sign. What does it mean?");
+    if(++tries<2||!here.choices)return read(`That sounded like \u201c${j.sounds}\u201d. Look at each part again.`,true);
+    mean(`That sounded like \u201c${j.sounds}\u201d. What do you think the sign means?`)
+  }catch(e){if(round==here)mean("Listening is unavailable right now. What does the sign say?")}
+  finally{busy=false;stream.getTracks().forEach(t=>t.stop());ac&&ac.close()}}
+function wav(p){const d=new DataView(new ArrayBuffer(44+p.length*2)),w=(o,s)=>[...s].forEach((c,k)=>d.setUint8(o+k,c.charCodeAt(0)));
+  w(0,"RIFF");d.setUint32(4,36+p.length*2,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+  d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,"data");d.setUint32(40,p.length*2,true);
+  p.forEach((v,k)=>d.setInt16(44+k*2,Math.max(-1,Math.min(1,v))*32767,true));return new Blob([d],{type:"audio/wav"})}
+async function begin(){if(await load(lang))home();else app.replaceChildren(el("main",{className:"wall"},el("h1",{textContent:"Streetscript did not load"}),el("p",{textContent:"Check your connection, then try again."}),btn("go","Try again",begin)))}
+begin();
+</script></body></html>

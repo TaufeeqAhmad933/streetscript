@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: streetscript
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python app.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SARVAM_API_KEY
+        sync: false

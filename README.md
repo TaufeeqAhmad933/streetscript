@@ -4,11 +4,34 @@ Learn to read the signs on your own street, in an Indian script you don't know.
 
 Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill.
 
-## Status
+Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know. Learn two Telugu symbols and you can read టీ, "tea".
 
-Day 1. The learning app is next. This repository holds the first experiment: **can Saaras tell a right reading of a sign from a wrong one?** The answer decides how the app checks a learner.
+## What it does
 
-## The experiment
+- **Your street starts as bare boards.** Each sign is painted in when you can read it.
+- **Telugu, Kannada and Hindi**, with 15 everyday signs in each. Every sign teaches only the symbols you have not met yet.
+- **Read aloud, then tap the meaning.** The tap decides, because speech recognition can make mistakes. After a wrong reading, the app says what it sounded like.
+- **Photograph a sign you pass every day.** The words on it become your next lessons, starting with the one that needs the fewest new symbols.
+- Every sign can also be done without a microphone.
+
+## How it uses Sarvam
+
+| Product | Job | Where in `app.py` |
+| --- | --- | --- |
+| Saaras v4 | Hears the learner read a sign | `saaras()` |
+| Bulbul v4 Flash | Says each symbol and word. Each clip is made once and stored | `bulbul()` |
+| Document AI | Reads the words in a photo of a sign | `document_ai()` |
+| Sarvam 105B Conversations | Explains what each word on the photo means | `sarvam_105b()` |
+
+    photo of a sign -> Document AI -> fixed rules split each word into symbols -> lesson
+                                   -> Sarvam 105B gives the meaning
+    learner reads aloud -> silence check -> Saaras -> fixed rules compare the sounds
+
+Spellings and sounds come from fixed rules in `script_rules.py` and `lessons.py`, so no model can invent one. If a word has a character the rules do not cover, it is left out.
+
+## Can Saaras hear a wrong reading?
+
+The lesson depends on this, so it was tested first.
 
 - 15 signs read correctly, 15 read as a similar wrong word (such as "bar" for "bus"), and 2 silent clips.
 - Saaras v4 transcribes each clip in verbatim mode. It is never told the expected word.
@@ -31,16 +54,23 @@ Day 1. The learning app is next. This repository holds the first experiment: **c
 Needs Python 3.9 or newer and a [Sarvam API key](https://docs.sarvam.ai). There is nothing to install.
 
     cp .env.example .env        # paste your key after SARVAM_API_KEY=
+    python app.py sounds        # make the sounds, once
     python app.py               # open http://localhost:8000
     python -m unittest discover tests
 
-To try the same recordings in another Saaras mode:
+The listening test is at http://localhost:8000/test. Its recordings stay in `clips/`, which git ignores.
 
-    python app.py rerun kn translit
+To put it online, `render.yaml` describes the service for Render. Set `SARVAM_API_KEY` there. Online, daily limits per visitor and for everyone stop a public link from spending all the credits.
 
-Recordings stay in `clips/`, which git ignores. Transcripts and scores go to `results/`.
+## Privacy
+
+Recordings and photos are sent to Sarvam to be read. The app does not store them. Progress stays in the learner's browser.
 
 ## Limits
 
-- The Kannada and Telugu spellings still need checking by a fluent reader.
-- 30 clips from one speaker is a small test, not a measure of accuracy.
+- The spellings still need checking by a fluent reader of each script.
+- The speech test had one speaker reading clear words. Slow sounding out has not been measured.
+- Meanings of words in a photo come from a language model and can be wrong.
+- Nobody new to a script has tried the lessons yet.
+
+Fonts by Ek Type, under the SIL Open Font License (`static/fonts/LICENSE.txt`).

@@ -1,5 +1,5 @@
 .env
+.venv/
 clips/
 __pycache__/
 *.pyc
-.venv/

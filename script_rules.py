@@ -47,9 +47,21 @@ def romanise(text):
     return "".join(out)
 
 
+def friendly(text):
+    """The same sounds, spelled the way an English reader would say them."""
+    say = {"ii": "ee", "uu": "oo", "ee": "ay", "oo": "oh", "ph": "f", "c": "ch"}
+    s = romanise(text)
+    if any(0x0900 <= ord(c) < 0x0980 for c in text):  # Hindi: "ai" sounds as in "bank", and a last "a" is dropped
+        s = s.replace("ai", "ae")
+        s = re.sub(r"(?<=[aeiou])([^aeiou\s]+)a(?=\s|$)", r"\1", s)
+    return re.sub(r"ii|uu|ee|oo|ph|ch|c", lambda m: say.get(m[0], m[0]), s)
+
+
 def fold(text):
     """Ignore differences that are only spelling: vowel length, doubled letters, a final -u."""
     s = re.sub(r"[^a-z]", "", romanise(text).lower())
+    if any(0x0900 <= ord(c) < 0x0980 for c in text):
+        s = re.sub(r"(?<=[^aeiou])a$", "", s)  # Hindi drops the last "a": बस is "bas"
     s = s.replace("ph", "f").replace("w", "v")
     s = re.sub(r"(.)\1+", r"\1", s)
     return re.sub(r"(?<=[^aeiou])u$", "", s)
@@ -64,16 +76,21 @@ def distance(a, b):
     return row[-1]
 
 
+def frame(s):
+    return re.sub(r"[aeiou]", "", s)
+
+
 def heard(transcript, accepted):
     """True if the transcript is one of the accepted spellings of the sign.
 
-    Short words must match exactly after folding. Five letters or more may differ by one.
+    Short words must match exactly after folding. Five letters or more may differ by one vowel.
     """
     targets = {fold(a) for a in accepted}
 
     def ok(word):
         w = fold(word)
-        return bool(w) and any(distance(w, t) <= (len(t) >= 5) for t in targets)
+        return bool(w) and any(w == t or (len(t) >= 5 and distance(w, t) == 1 and frame(w) == frame(t))
+                               for t in targets)
 
     parts = [p for p in re.split(r"[\s,.!?|\u0964]+", transcript) if fold(p)]
     return bool(parts) and (ok("".join(parts)) or all(ok(p) for p in parts))
