@@ -1,4 +1,4 @@
-﻿# Streetscript
+# Streetscript
 
 Learn to read an Indian script you don't know, through the words and letters you already do.
 
@@ -18,7 +18,7 @@ Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 
 ## See it in 60 seconds
 
 1. Open **[the live app](https://streetscript-oaji.onrender.com)** and choose something you can read, such as English or Hindi.
-2. Tap **Not yet, teach me**, then the yellow button. Two symbols later you can read à°Ÿà±€, a tea stall sign, and the shop opens.
+2. Tap **Not yet, teach me**, then the yellow button. Two symbols later you can read టీ, a tea stall sign, and the shop opens.
 3. Read it aloud, or tap **I can't talk now**.
 4. Go to **My street**, tap **Say a word** and say your name. It becomes a sign you can learn to read.
 5. Tap **Take a photo**, then **Try our sample sign**, to see a whole signboard turned into lessons.
@@ -27,24 +27,24 @@ Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 
 
 Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know.
 
-If you read Hindi, you already know that à¤Ÿ becomes à¤Ÿà¥€. In Telugu, à°Ÿ becomes à°Ÿà±€ in the same way. Two symbols later you can read a tea stall sign: à°Ÿà±€ is à¤Ÿà¥€.
+If you read Hindi, you already know that ट becomes टी. In Telugu, ట becomes టీ in the same way. Two symbols later you can read a tea stall sign: టీ is टी.
 
 ## Known to unknown
 
 ![A Hindi reader's lesson: the Telugu letter turning over from its Hindi twin, the tea shop open with the Hindi word inside, and a street where the read shops are open](docs/hindi.png)
 
 - **It starts with "What can you already read?"** English, Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam or Odia.
-- **Every new symbol comes from one you know.** Hindi readers see à¤Ÿ beside à°Ÿ. English readers start from the sound, "t, as in tea".
+- **Every new symbol comes from one you know.** Hindi readers see ट beside ట. English readers start from the sound, "t, as in tea".
 - **The first signs are words you already say**, such as bus, tea, hotel and metro.
 - **The lesson is in the language you read.** The instructions, the hints and the answers are all in it.
-- **After you read a sign, both words are lined up**, piece by piece: à°Ÿà±€ beside à¤Ÿà¥€.
-- **When two scripts only come close, it says so.** Hindi has no short "e", so à¤®à¥‡ is shown as the closest match for à°®à±†, not as the same sound.
+- **After you read a sign, both words are lined up**, piece by piece: టీ beside टी.
+- **When two scripts only come close, it says so.** Hindi has no short "e", so मे is shown as the closest match for మె, not as the same sound.
 
 A test fails if any symbol is taught without a link to something the learner already knows.
 
 ## It remembers what you missed
 
-- **It shows the letter that slipped.** Read à°—à±‡à°Ÿà± (gate) as "kayt" and à°— is marked on the sign, because that is the one you heard wrong.
+- **It shows the letter that slipped.** Read గేట్ (gate) as "kayt" and గ is marked on the sign, because that is the one you heard wrong.
 - **It only blames a letter when it is sure.** One or two letters can be marked, and only if another one was read correctly. Otherwise it says what it heard and marks nothing.
 - **The letter comes back on another sign.** That way you practise the letter, not the picture of one word. If no other sign you can read has it, the same one is used again.
 - **A letter heard wrong has to be read correctly twice** before it leaves the list. After a wrong guess, once is enough.
@@ -54,7 +54,7 @@ All of this stays in your browser. There is no account and no database.
 
 ## Can you really read it?
 
-Knowing 25 signs by heart is not reading. So six signs, such as à°¸à±‡à°²à± (sale) and à°¬à±‹à°Ÿà± (boat), are never taught.
+Knowing 25 signs by heart is not reading. So six signs, such as సేల్ (sale) and బోట్ (boat), are never taught.
 
 - The learner sees them at the start.
 - After at most seven lessons, every symbol in them has been met inside other signs. The learner then tries to read all six.
@@ -114,7 +114,7 @@ The lesson depends on this, so it was tested first.
 
 - Decision: go. Speech can help check a learner.
 - Saaras answered in 0.33 seconds on average (Telugu clips).
-- Both silent Telugu clips came back as "à°†", so silence has to be detected separately.
+- Both silent Telugu clips came back as "ఆ", so silence has to be detected separately.
 
 ## Versions
 
