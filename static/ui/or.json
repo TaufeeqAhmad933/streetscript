@@ -1,0 +1,610 @@
+{
+"name_en": [
+"English",
+"ଓଡ଼ିଆ"
+],
+"name_te": [
+"Telugu",
+"ତେଲୁଗୁ"
+],
+"name_kn": [
+"Kannada",
+"କନ୍ନଡ଼"
+],
+"name_hi": [
+"Hindi",
+"ହିନ୍ଦୀ"
+],
+"name_mr": [
+"Marathi",
+"ମରାଠୀ"
+],
+"name_gu": [
+"Gujarati",
+"ଗୁଜରାଟୀ"
+],
+"name_bn": [
+"Bengali",
+"ବଙ୍ଗାଳୀ"
+],
+"name_ml": [
+"Malayalam",
+"ମାଲାୟାଲମ୍"
+],
+"name_or": [
+"Odia",
+"ଓଡ଼ିଆ"
+],
+"back": [
+"Back",
+"ପଛକୁ"
+],
+"my_street": [
+"My street",
+"ମୋର ରାସ୍ତା"
+],
+"clear": [
+"Clear my signs",
+"ମୋର ସାଇନ୍ସଗୁଡ଼ିକୁ ସଫା କର"
+],
+"clear_sure": [
+"Tap again to clear",
+"ସଫା କରିବାକୁ ପୁଣି ଥରେ ଟ୍ୟାପ୍ କର"
+],
+"ask_h": [
+"What can you already read?",
+"ତୁମେ ଆଗରୁ କ’ଣ ପଢ଼ିପାରୁଛ?"
+],
+"ask_p": [
+"Streetscript uses the words and letters you know to teach you a new script.",
+"ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ତୁମକୁ ଏକ ନୂଆ ଲିପି ଶିଖାଇବା ପାଇଁ ତୁମେ ଜାଣିଥିବା ଶବ୍ଦ ଏବଂ ଅକ୍ଷର ବ୍ୟବହାର କରେ |"
+],
+"pre_h": [
+"Can you read these {lang} signs?",
+"ତୁମେ ଏହି {lang} ସାଇନ୍ସଗୁଡ଼ିକୁ ପଢ଼ିପାରୁଛ କି?"
+],
+"pre_p": [
+"Streetscript will never teach you these six. Learn {n} other signs, then come back and read them.",
+"ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ତୁମକୁ ଏହି ଛଅଟି କେବେବି ଶିଖାଇବ ନାହିଁ | ଅନ୍ୟ {n} ସାଇନ୍ସ ଶିଖ, ତା’ପରେ ଫେରି ଆସ ଏବଂ ସେଗୁଡ଼ିକୁ ପଢ଼ |"
+],
+"try_now": [
+"Try them now",
+"ଏବେ ଚେଷ୍ଟା କର"
+],
+"not_yet": [
+"Not yet, teach me",
+"ଏବେ ନୁହେଁ, ମୋତେ ଶିଖାଅ"
+],
+"let_me": [
+"Let me try them",
+"ମୋତେ ଚେଷ୍ଟା କରିବାକୁ ଦିଅ"
+],
+"quiz_p": [
+"Sign {n} of {all}. What does it say?",
+"{all} ର {n} ସାଇନ୍ସ | ଏହା କ’ଣ କହୁଛି?"
+],
+"cant": [
+"I can't read this",
+"ମୁଁ ଏହା ପଢ଼ିପାରୁନାହିଁ"
+],
+"started_h": [
+"You read {n} of {all}",
+"ତୁମେ {all} ର {n} ପଢ଼ |"
+],
+"started_p": [
+"Now learn {n} other signs. Then you will try these again.",
+"ବର୍ତ୍ତମାନ ଅନ୍ୟ {n} ସାଇନ୍ସ ଶିଖ | ତା’ପରେ ତୁମେ ଏଗୁଡ଼ିକୁ ପୁଣି ଚେଷ୍ଟା କରିବ |"
+],
+"teach": [
+"Teach me",
+"ମୋତେ ଶିଖାଅ"
+],
+"res_h": [
+"You read {n} of {all} signs nobody taught you",
+"ତୁମେ {all} ସାଇନ୍ସର {n} ପଢ଼ିଲ ଯାହା ତୁମକୁ କେହି ଶିଖାଇ ନାହାଁନ୍ତି |"
+],
+"res_good": [
+"You worked them out from the symbols you know.",
+"ତୁମେ ତୁମେ ଜାଣିଥିବା ସଙ୍କେତଗୁଡ଼ିକରୁ ସେଗୁଡ଼ିକୁ ସମାଧାନ କଲ |"
+],
+"res_low": [
+"These are hard at first. A few more signs will help.",
+"ଏଗୁଡ଼ିକ ପ୍ରଥମେ କଷ୍ଟକର | ଆଉ କିଛି ସାଇନ୍ସ ସାହାଯ୍ୟ କରିବ |"
+],
+"res_said": [
+"At the start you said you could not read them.",
+"ଆରମ୍ଭରେ ତୁମେ କହିଥିଲ ଯେ ତୁମେ ସେଗୁଡ଼ିକୁ ପଢ଼ିପାରିବ ନାହିଁ |"
+],
+"res_before": [
+"At the start you read {n}.",
+"ଆରମ୍ଭରେ ତୁମେ {n} ପଢ଼ିଲ |"
+],
+"tap_hear": [
+"Tap a sign to hear it.",
+"ଶୁଣିବା ପାଇଁ ଏକ ସାଇନ୍ସ ଉପରେ ଟ୍ୟାପ୍ କର |"
+],
+"keep": [
+"Keep learning",
+"ଶିଖିବା ଜାରି ରଖ"
+],
+"copy": [
+"Copy my result",
+"ମୋର ଫଳାଫଳ କପି କର"
+],
+"copied": [
+"Copied",
+"କପି ହେଲା"
+],
+"real_sign": [
+"Now try a real sign",
+"ବର୍ତ୍ତମାନ ଏକ ପ୍ରକୃତ ସାଇନ୍ସ ଚେଷ୍ଟା କର"
+],
+"h_one": [
+"You can read 1 sign",
+"ତୁମେ 1 ଟି ସାଇନ୍ସ ପଢ଼ିପାରିବ"
+],
+"h_many": [
+"You can read {n} signs",
+"ତୁମେ {n} ଟି ସାଇନ୍ସ ପଢ଼ିପାରିବ"
+],
+"h_start": [
+"Read the signs on your street",
+"ନିଜ ଗଳିରେ ଥିବା ସାଇନ୍ ବୋର୍ଡଗୁଡ଼ିକ ପଢ଼ନ୍ତୁ |"
+],
+"home_got": [
+"{n} {lang} symbols did all of this. Tap a painted sign to hear it.",
+"{n} {lang} ସମସ୍ତଙ୍କୁ ଏହି ସବୁ କରିଛି | ଶୁଣିବା ପାଇଁ ଏକ ରଙ୍ଗୀନ ସାଇନ୍ ବୋର୍ଡ ଉପରେ ଟାପ୍ କରନ୍ତୁ |"
+],
+"start_en": [
+"They are full of words you already know. Learn two symbols and you can read the red one.",
+"ସେଗୁଡ଼ିକ ଆପଣ ଜାଣିଥିବା ଶବ୍ଦରେ ପରିପୂର୍ଣ୍ଣ | ଦୁଇଟି ସାଇନ୍ ବୋର୍ଡ ଶିଖନ୍ତୁ ଏବଂ ଆପଣ ଲାଲ୍ ରଙ୍ଗର ସାଇନ୍ ବୋର୍ଡ ପଢ଼ିପାରିବେ |"
+],
+"start_own": [
+"They are full of words you already know. You learn each new letter from its {from} twin.",
+"ସେଗୁଡ଼ିକ ଆପଣ ଜାଣିଥିବା ଶବ୍ଦରେ ପରିପୂର୍ଣ୍ଣ | ଆପଣ ପ୍ରତ୍ୟେକ ନୂଆ ଅକ୍ଷରକୁ ଏହାର {from} ଯାଆଁଳାଠାରୁ ଶିଖନ୍ତି |"
+],
+"left_one": [
+"1 more sign until your challenge",
+"ଆପଣଙ୍କ ଚ୍ୟାଲେଞ୍ଜ ପର୍ଯ୍ୟନ୍ତ ଆଉ 1ଟି ସାଇନ୍ ବୋର୍ଡ |"
+],
+"left_many": [
+"{n} more signs until your challenge",
+"ଆପଣଙ୍କ ଚ୍ୟାଲେଞ୍ଜ ପର୍ଯ୍ୟନ୍ତ {n} ଅଧିକ ସାଇନ୍ ବୋର୍ଡ |"
+],
+"challenge": [
+"Read six signs nobody taught you",
+"ଆପଣଙ୍କୁ କେହି ନ ଶିଖାଇଥିବା ଛଅଟି ସାଇନ୍ ବୋର୍ଡ ପଢ଼ନ୍ତୁ |"
+],
+"can_read": [
+"I can read",
+"ମୁଁ ପଢ଼ିପାରେ |"
+],
+"learn_one": [
+"Learn 1 symbol, read a sign",
+"1ଟି ସାଇନ୍ ବୋର୍ଡ ଶିଖନ୍ତୁ, ଏକ ସାଇନ୍ ବୋର୍ଡ ପଢ଼ନ୍ତୁ |"
+],
+"learn_many": [
+"Learn {n} symbols, read a sign",
+"{n} ସାଇନ୍ ବୋର୍ଡ ଶିଖନ୍ତୁ, ଏକ ସାଇନ୍ ବୋର୍ଡ ପଢ଼ନ୍ତୁ |"
+],
+"read_next": [
+"Read the next sign",
+"ପରବର୍ତ୍ତୀ ସାଇନ୍ ବୋର୍ଡ ପଢ଼ନ୍ତୁ |"
+],
+"cam": [
+"Take a photo",
+"ଏକ ଫଟୋ ନିଅନ୍ତୁ |"
+],
+"say": [
+"Say a word",
+"ଗୋଟିଏ ଶବ୍ଦ କୁହନ୍ତୁ |"
+],
+"read_this": [
+"You read this one",
+"ଆପଣ ଏହାକୁ ପଢ଼ନ୍ତୁ |"
+],
+"is_written": [
+"is written",
+"ଲେଖାଯାଇଛି"
+],
+"becomes": [
+"becomes",
+"ହୋଇଯାଏ"
+],
+"before": [
+"before",
+"ପୂର୍ବରୁ"
+],
+"in_lang": [
+"in {lang}",
+"{lang} ରେ"
+],
+"closest_in": [
+"closest in {lang}",
+"{lang} ରେ ସବୁଠାରୁ ନିକଟତମ"
+],
+"sound_know": [
+"a sound you know",
+"ଏକ ଶବ୍ଦ ଯାହା ଆପଣ ଜାଣନ୍ତି |"
+],
+"next_symbol": [
+"Next symbol",
+"ପରବର୍ତ୍ତୀ ସାଇନ୍ ବୋର୍ଡ"
+],
+"now_read": [
+"Now read the sign",
+"ବର୍ତ୍ତମାନ ସାଇନ୍ ବୋର୍ଡ ପଢ଼ନ୍ତୁ |"
+],
+"prev": [
+"Previous",
+"ପୂର୍ବରୁ"
+],
+"hear": [
+"Hear it",
+"ଏହାକୁ ଶୁଣନ୍ତୁ |"
+],
+"read_p": [
+"Sound out each symbol, then say the whole word.",
+"ପ୍ରତ୍ୟେକ ସାଇନ୍ ବୋର୍ଡର ଶବ୍ଦ ବାହାର କରନ୍ତୁ, ତାପରେ ସମ୍ପୂର୍ଣ୍ଣ ଶବ୍ଦ କୁହନ୍ତୁ |"
+],
+"aloud": [
+"Read it aloud",
+"ଏହାକୁ ଉଚ୍ଚ ସ୍ୱରରେ ପଢ଼ନ୍ତୁ |"
+],
+"show_parts": [
+"Show the parts",
+"ଅଂଶଗୁଡ଼ିକ ଦେଖାନ୍ତୁ |"
+],
+"learn_again": [
+"Learn them again",
+"ସେଗୁଡ଼ିକୁ ପୁନର୍ବାର ଶିଖନ୍ତୁ |"
+],
+"no_talk": [
+"I can't talk now",
+"ମୁଁ ବର୍ତ୍ତମାନ କଥାବାର୍ତ୍ତା କରିପାରିବି ନାହିଁ |"
+],
+"what": [
+"What does it say?",
+"ଏହା କ’ଣ କହୁଛି?"
+],
+"not_this": [
+"Not {word}. Sound out the parts and try again.",
+"{word} ନୁହେଁ | ଅଂଶଗୁଡ଼ିକର ଶବ୍ଦ ବାହାର କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ |"
+],
+"done_h": [
+"You read it",
+"ଆପଣ ଏହାକୁ ପଢ଼ନ୍ତୁ |"
+],
+"in_english": [
+"In English: {word}",
+"ଇଂରାଜୀରେ: {word}"
+],
+"f_aloud_knew": [
+"You read it aloud and knew what it meant.",
+"ଆପଣ ଏହାକୁ ପଢ଼ି ଶୁଣିଲେ ଏବଂ ଏହାର ଅର୍ଥ କ’ଣ ଜାଣିଲେ |"
+],
+"f_aloud": [
+"You read it aloud.",
+"ଆପଣ ଏହାକୁ ପଢ଼ି ଶୁଣିଲେ |"
+],
+"f_wrong": [
+"You worked it out. Hear it once, then say it again.",
+"ଆପଣ ଏହାକୁ ବୁଝିଲେ | ଥରେ ଶୁଣନ୍ତୁ, ତା’ପରେ ପୁଣି କୁହନ୍ତୁ |"
+],
+"f_knew": [
+"You knew what it meant.",
+"ଆପଣ ଏହାର ଅର୍ଥ ଜାଣିଥିଲେ |"
+],
+"f_new": [
+"Hear it, then try reading it aloud.",
+"ଶୁଣନ୍ତୁ, ତା’ପରେ ପଢ଼ିବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ |"
+],
+"back_photo": [
+"Back to your photo",
+"ଆପଣଙ୍କ ଫଟୋକୁ ଫେରନ୍ତୁ |"
+],
+"back_words": [
+"Back to your words",
+"ଆପଣଙ୍କ ଶବ୍ଦକୁ ଫେରନ୍ତୁ |"
+],
+"next_sign": [
+"Next sign",
+"ପରବର୍ତ୍ତୀ ସଙ୍କେତ |"
+],
+"see_street": [
+"See your street",
+"ଆପଣଙ୍କ ଗଳି ଦେଖନ୍ତୁ |"
+],
+"ph_h": [
+"Learn a sign you pass every day",
+"ଆପଣ ପ୍ରତିଦିନ ଯାଉଥିବା ଏକ ସଙ୍କେତ ଶିଖନ୍ତୁ |"
+],
+"ph_p": [
+"Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
+"ଏକ {lang} ସଙ୍କେତର ସ୍ପଷ୍ଟ, ସିଧା ଫଟୋ ନିଅନ୍ତୁ | ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ଶବ୍ଦଗୁଡ଼ିକୁ ଖୋଜି ବାହାର କରେ ଏବଂ ସେଥିରେ ଥିବା ସଙ୍କେତଗୁଡ଼ିକ ଆପଣଙ୍କୁ ଶିଖାଇଥାଏ |"
+],
+"ph_take": [
+"Take or choose a photo",
+"ଏକ ଫଟୋ ନିଅନ୍ତୁ କିମ୍ବା ବାଛନ୍ତୁ |"
+],
+"ph_sample": [
+"Try our sample sign",
+"ଆମର ନମୁନା ସଙ୍କେତ ଚେଷ୍ଟା କରନ୍ତୁ |"
+],
+"ph_priv": [
+"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
+"ଆପଣଙ୍କ ଫଟୋ ପଢ଼ିବା ପାଇଁ ସର୍ବମଙ୍କ ପାଖକୁ ଯାଏ | ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ଏହାକୁ ରଖେ ନାହିଁ |"
+],
+"ph_file": [
+"That file could not be opened. Choose a JPEG or PNG photo.",
+"ସେହି ଫାଇଲ୍ ଖୋଲାଯାଇପାରିଲା ନାହିଁ | ଏକ JPEG କିମ୍ବା PNG ଫଟୋ ବାଛନ୍ତୁ |"
+],
+"ph_sample_fail": [
+"The sample did not load. Try again.",
+"ନମୁନା ଲୋଡ୍ ହେଲା ନାହିଁ | ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |"
+],
+"ph_reading": [
+"Reading the sign. This can take up to a minute.",
+"ସଙ୍କେତ ପଢ଼ାଯାଉଛି | ଏଥିରେ ଏକ ମିନିଟ୍ ପର୍ଯ୍ୟନ୍ତ ସମୟ ଲାଗିପାରେ |"
+],
+"cancel": [
+"Cancel",
+"ବାତିଲ୍ କରନ୍ତୁ |"
+],
+"ph_fail": [
+"The photo could not be read right now. Try again in a minute.",
+"ଫଟୋଟି ବର୍ତ୍ତମାନ ପଢ଼ାଯାଇପାରିଲା ନାହିଁ | ଏକ ମିନିଟ୍ ମଧ୍ୟରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |"
+],
+"ph_limit": [
+"Today's photo limit is used up. The street still has signs to learn.",
+"ଆଜିର ଫଟୋ ସୀମା ଶେଷ ହୋଇଗଲା | ଗଳିରେ ଶିଖିବା ପାଇଁ ସଙ୍କେତ ଅଛି |"
+],
+"ph_none": [
+"No {lang} words were found. Fill the frame with the sign, or choose another script on your street.",
+"କୌଣସି {lang} ଶବ୍ଦ ମିଳିଲା ନାହିଁ | ସଙ୍କେତ ସହିତ ଫ୍ରେମ୍ ପୂରଣ କରନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ ଗଳିରେ ଅନ୍ୟ ଏକ ସ୍କ୍ରିପ୍ଟ ବାଛନ୍ତୁ |"
+],
+"ph_net": [
+"The photo could not be read. Check your connection and try again.",
+"ଫଟୋଟି ପଢ଼ାଯାଇପାରିଲା ନାହିଁ। ତୁମର ସଂଯୋଗ ଯାଞ୍ଚ କର ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର।"
+],
+"why_dark": [
+"The photo looks too dark. Try again in better light.",
+"ଫଟୋଟି ଅତ୍ୟଧିକ ଅନ୍ଧାର ଦେଖାଯାଉଛି। ଭଲ ଆଲୋକରେ ପୁନର୍ବାର ଚେଷ୍ଟା କର।"
+],
+"why_blurry": [
+"The photo looks blurred. Hold the phone still and try again.",
+"ଫଟୋଟି ଅସ୍ପଷ୍ଟ ଦେଖାଯାଉଛି। ଫୋନ୍‌ଟିକୁ ସ୍ଥିର ରଖ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର।"
+],
+"why_far": [
+"The sign looks too small. Move closer and try again.",
+"ସାଇନ୍‌ଟି ଅତି ଛୋଟ ଦେଖାଯାଉଛି। ପାଖକୁ ଯାଅ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର।"
+],
+"why_tilted": [
+"The sign is at an angle. Stand straight in front of it and try again.",
+"ସାଇନ୍‌ଟି ଏକ କୋଣରେ ଅଛି। ଏହା ସାମ୍ନାରେ ସିଧା ଠିଆ ହୁଅ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କର।"
+],
+"why_script": [
+"This sign seems to be in another script. Choose that script on your street, or try another sign.",
+"ଏହି ସାଇନ୍‌ଟି ଅନ୍ୟ ଏକ ଲିପିରେ ଥିବା ପରି ମନେହେଉଛି। ତୁମର ରାସ୍ତାରେ ଥିବା ସେହି ଲିପିକୁ ବାଛ, କିମ୍ବା ଅନ୍ୟ ଏକ ସାଇନ୍‌ ଚେଷ୍ଟା କର।"
+],
+"why_no_sign": [
+"No sign was seen in this photo. Fill the frame with the sign.",
+"ଏହି ଫଟୋରେ କୌଣସି ସାଇନ୍ ଦେଖାଗଲା ନାହିଁ। ସାଇନ୍‌ ସହିତ ଫ୍ରେମ୍‌ଟି ପୂରଣ କର।"
+],
+"why_fancy": [
+"The letters on this sign are drawn in an unusual way. Try a plainer sign.",
+"ଏହି ସାଇନ୍‌ରେ ଥିବା ଅକ୍ଷରଗୁଡ଼ିକ ଅସାଧାରଣ ଭାବରେ ଅଙ୍କାଯାଇଛି। ଏକ ସରଳ ସାଇନ୍ ଚେଷ୍ଟା କର।"
+],
+"your_photo": [
+"Your photo",
+"ତୁମର ଫଟୋ"
+],
+"old_one": [
+"1 word you already know when you hear it",
+"1ଟି ଶବ୍ଦ ଯାହା ତୁମେ ଶୁଣିବା ମାତ୍ରେ ଜାଣିଛ"
+],
+"old_many": [
+"{n} words you already know when you hear them",
+"{n} ଶବ୍ଦ ଯାହା ତୁମେ ଶୁଣିବା ମାତ୍ରେ ଜାଣିଛ"
+],
+"found_one": [
+"Found 1 word.",
+"1ଟି ଶବ୍ଦ ମିଳିଲା।"
+],
+"found_many": [
+"Found {n} words.",
+"{n} ଶବ୍ଦ ମିଳିଲା।"
+],
+"new_one": [
+"1 new word",
+"1ଟି ନୂଆ ଶବ୍ଦ"
+],
+"new_many": [
+"{n} new words",
+"{n} ନୂଆ ଶବ୍ଦ"
+],
+"sym_one": [
+"1 new symbol",
+"1ଟି ନୂଆ ସଙ୍କେତ"
+],
+"sym_many": [
+"{n} new symbols",
+"{n} ନୂଆ ସଙ୍କେତ"
+],
+"sym_none": [
+"You know these symbols",
+"ତୁମେ ଏହି ସଙ୍କେତଗୁଡ଼ିକ ଜାଣିଛ"
+],
+"read_done": [
+"Read",
+"ପଢ଼"
+],
+"word_one": [
+"Learn 1 symbol, read a word",
+"1ଟି ସଙ୍କେତ ଶିଖ, ଗୋଟିଏ ଶବ୍ଦ ପଢ଼"
+],
+"word_many": [
+"Learn {n} symbols, read a word",
+"{n} ସଙ୍କେତ ଶିଖ, ଗୋଟିଏ ଶବ୍ଦ ପଢ଼"
+],
+"first_word": [
+"Read the word",
+"ଶବ୍ଦଟି ପଢ଼"
+],
+"another": [
+"Use another photo",
+"ଅନ୍ୟ ଏକ ଫଟୋ ବ୍ୟବହାର କର"
+],
+"say_h": [
+"Say your name or any word",
+"ତୁମର ନାମ କିମ୍ବା ଯେକୌଣସି ଶବ୍ଦ କୁହ"
+],
+"say_p": [
+"Say it the way you always do. Then learn to read it in {lang} letters.",
+"ତୁମେ ସବୁବେଳେ ଯେମିତି କୁହ ସେମିତି କୁହ। ତା’ପରେ {lang} ଅକ୍ଷରରେ ପଢ଼ିବା ଶିଖ।"
+],
+"say_go": [
+"Say it",
+"କୁହ"
+],
+"say_priv": [
+"Your voice goes to Sarvam to be written down. Streetscript does not keep it.",
+"ତୁମର ସ୍ୱର ସର୍ବମକୁ ଲେଖିବା ପାଇଁ ଯାଏ। ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ଏହାକୁ ରଖେ ନାହିଁ।"
+],
+"say_got": [
+"Here it is in {lang} letters",
+"ଏହା {lang} ଅକ୍ଷରରେ ଏଠାରେ ଅଛି"
+],
+"say_note": [
+"This is your own word, spelled by its sound. {lang} may have a different word for it.",
+"ଏହା ତୁମର ନିଜସ୍ୱ ଶବ୍ଦ, ଏହାର ଧ୍ୱନି ଦ୍ୱାରା ବନାନ କରାଯାଇଛି। {lang} ପାଖରେ ଏଥିପାଇଁ ଏକ ଭିନ୍ନ ଶବ୍ଦ ଥାଇପାରେ।"
+],
+"say_again": [
+"Say another word",
+"ଅନ୍ୟ ଏକ ଶବ୍ଦ କୁହ"
+],
+"say_none": [
+"No word was understood. Say one word, slowly.",
+"କୌଣସି ଶବ୍ଦ ବୁଝାଗଲା ନାହିଁ। ଧୀରେ ଧୀରେ ଗୋଟିଏ ଶବ୍ଦ କୁହ।"
+],
+"say_limit": [
+"Today's limit for spoken words is used up. The street still has signs to learn.",
+"ଆଜି କଥାବାର୍ତ୍ତା ପାଇଁ ସୀମା ଶେଷ ହୋଇଗଲା। ରାସ୍ତାରେ ଶିଖିବା ପାଇଁ ସଙ୍କେତ ଅଛି।"
+],
+"say_fail": [
+"Your word could not be written down right now. Try again in a minute.",
+"ତୁମର ଶବ୍ଦ ଏବେ ଲେଖାଯାଇପାରିବ ନାହିଁ। ଏକ ମିନିଟ୍‌ରେ ପୁଣି ଚେଷ୍ଟା କର।"
+],
+"mic": [
+"Allow the microphone for this page, or choose “I can't talk now”.",
+"ଏହି ପୃଷ୍ଠା ପାଇଁ ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ଦିଅ, କିମ୍ବା \"ମୁଁ ବର୍ତ୍ତମାନ କଥାବାର୍ତ୍ତା କରିପାରିବି ନାହିଁ\" ବାଛ।"
+],
+"mic_say": [
+"Allow the microphone for this page, then try again.",
+"ଏହି ପୃଷ୍ଠା ପାଇଁ ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ଦିଅ, ତା’ପରେ ପୁଣି ଚେଷ୍ଟା କର।"
+],
+"listening": [
+"Listening",
+"ଶୁଣିବା"
+],
+"checking": [
+"Checking",
+"ଯାଞ୍ଚ କରିବା"
+],
+"speak_sign": [
+"Read the sign",
+"ସଙ୍କେତ ପଢ଼"
+],
+"speak_word": [
+"Say one word",
+"ଗୋଟିଏ ଶବ୍ଦ କୁହ"
+],
+"quiet": [
+"No word was heard. Hold the phone closer and try again.",
+"କୌଣସି ଶବ୍ଦ ଶୁଣାଗଲା ନାହିଁ। ଫୋନ୍‌କୁ ଆହୁରି ପାଖରେ ରଖ ଏବଂ ପୁଣି ଚେଷ୍ଟା କର।"
+],
+"l_fail": [
+"Listening is unavailable right now. What does the sign say?",
+"ଶୁଣିବା ଏବେ ଉପଲବ୍ଧ ନାହିଁ। ସଙ୍କେତଟି କ’ଣ କହୁଛି?"
+],
+"l_limit": [
+"Today's listening limit is used up. What does the sign say?",
+"ଆଜିର ଶୁଣିବା ସୀମା ଶେଷ ହୋଇଗଲା। ସଙ୍କେତଟି କ’ଣ କହୁଛି?"
+],
+"l_right": [
+"That matches the sign. What does it mean?",
+"ସେହି ସଙ୍କେତ ସହିତ ମେଳ ଖାଉଛି। ଏହାର ଅର୍ଥ କ’ଣ?"
+],
+"l_wrong": [
+"That sounded like “{word}”. Look at each part again.",
+"ସେଇଟା ଶୁଣିବାକୁ \"{word}\" ପରି ଲାଗୁଥିଲା। ପ୍ରତ୍ୟେକ ଅଂଶକୁ ପୁଣି ଥରେ ଦେଖନ୍ତୁ।"
+],
+"l_wrong2": [
+"That sounded like “{word}”. What do you think the sign means?",
+"ସେଇଟା ଶୁଣିବାକୁ \"{word}\" ପରି ଲାଗୁଥିଲା। ଆପଣ ଭାବୁଛନ୍ତି ଏହି ସଙ୍କେତର ଅର୍ଥ କ’ଣ?"
+],
+"no_sound": [
+"Sound is unavailable. You can still carry on.",
+"ଶବ୍ଦ ଉପଲବ୍ଧ ନାହିଁ। ତଥାପି ଆପଣ ଜାରି ରଖିପାରିବେ।"
+],
+"no_load": [
+"The lesson did not load. Check your connection and try again.",
+"ପାଠ ଲୋଡ୍ ହୋଇନାହିଁ। ଆପଣଙ୍କର ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ।"
+],
+"sign_learn": [
+"A {lang} sign you can learn to read",
+"ଏକ {lang} ସଙ୍କେତ ଯାହାକୁ ଆପଣ ପଢିବାକୁ ଶିଖିପାରିବେ"
+],
+"hear_word": [
+"{word}, hear it",
+"{word}, ଏହାକୁ ଶୁଣନ୍ତୁ"
+],
+"controls": [
+"Controls",
+"ନିୟନ୍ତ୍ରଣ"
+],
+"pool_1": [
+"School",
+"ବିଦ୍ୟାଳୟ"
+],
+"pool_2": [
+"Medicine",
+"ମେଡିସିନ୍"
+],
+"pool_3": [
+"Temple",
+"ମନ୍ଦିର"
+],
+"pool_4": [
+"Market",
+"ବଜାର"
+],
+"pool_5": [
+"Water",
+"ପାଣି"
+],
+"pool_6": [
+"Clothes",
+"ପୋଷାକ"
+],
+"tip_letter": [
+"This is how {lang} writes the {now} you know from {from}.",
+"{lang} ଏହିପରି {now} ଲେଖେ, ଆପଣ {from} ରୁ ଜାଣିଛନ୍ତି।"
+],
+"tip_mark": [
+"You know that {a} becomes {b}. In the same way, {c} becomes {d}.",
+"ଆପଣ ଜାଣନ୍ତି ଯେ {a} ହେଉଛି {b}। ସେହିଭଳି, {c} ହେଉଛି {d}।"
+],
+"tip_closest": [
+"{now} is the closest you know from {from}. The new one is the sound in {word}.",
+"{now} ହେଉଛି ଆପଣଙ୍କର ନିକଟତମ {from} ରୁ ଜାଣିଥିବା ଶବ୍ଦ। ନୂଆଟି ହେଉଛି {word} ରେ ଥିବା ଶବ୍ଦ।"
+],
+"tip_near": [
+"{now} is the closest you know from {from}.",
+"{now} ହେଉଛି ଆପଣଙ୍କର ନିକଟତମ {from} ରୁ ଜାଣିଥିବା ଶବ୍ଦ।"
+],
+"tip_vowel": [
+"This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
+"{lang} ଏହିପରି {now} ଲେଖେ, ଆପଣଙ୍କର ନିକଟତମ {from} ରୁ ଜାଣିଥିବା ଶବ୍ଦ। କିଛି ଯୋଡି ନକରି, ଏହା ଏକ ସଂକ୍ଷିପ୍ତ {b} ବହନ କରେ, {a} ନୁହେଁ।"
+]
+}

@@ -1,0 +1,610 @@
+{
+"name_en": [
+"English",
+"ഇംഗ്ലീഷ്"
+],
+"name_te": [
+"Telugu",
+"തെലുങ്ക്"
+],
+"name_kn": [
+"Kannada",
+"കന്നഡ"
+],
+"name_hi": [
+"Hindi",
+"ഹിന്ദി"
+],
+"name_mr": [
+"Marathi",
+"മറാത്തി"
+],
+"name_gu": [
+"Gujarati",
+"ഗുജറാത്തി"
+],
+"name_bn": [
+"Bengali",
+"ബംഗാളി"
+],
+"name_ml": [
+"Malayalam",
+"മലയാളം"
+],
+"name_or": [
+"Odia",
+"ഒഡിയ"
+],
+"back": [
+"Back",
+"പുറകിലേക്ക്"
+],
+"my_street": [
+"My street",
+"എൻ്റെ തെരുവ്"
+],
+"clear": [
+"Clear my signs",
+"എൻ്റെ അടയാളങ്ങൾ മായ്ക്കുക"
+],
+"clear_sure": [
+"Tap again to clear",
+"മായ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക"
+],
+"ask_h": [
+"What can you already read?",
+"നിങ്ങൾക്ക് ഇതിനകം എന്തൊക്കെ വായിക്കാൻ കഴിയും?"
+],
+"ask_p": [
+"Streetscript uses the words and letters you know to teach you a new script.",
+"ഒരു പുതിയ ലിപി പഠിപ്പിക്കാൻ നിങ്ങൾക്കറിയാവുന്ന വാക്കുകളും അക്ഷരങ്ങളും Streetscript ഉപയോഗിക്കുന്നു."
+],
+"pre_h": [
+"Can you read these {lang} signs?",
+"നിങ്ങൾക്ക് ഈ {lang} അടയാളങ്ങൾ വായിക്കാൻ കഴിയുമോ?"
+],
+"pre_p": [
+"Streetscript will never teach you these six. Learn {n} other signs, then come back and read them.",
+"Streetscript ഈ ആറെണ്ണം നിങ്ങളെ പഠിപ്പിക്കില്ല. {n} മറ്റ് അടയാളങ്ങൾ പഠിക്കുക, എന്നിട്ട് തിരികെ വന്ന് അവ വായിക്കുക."
+],
+"try_now": [
+"Try them now",
+"ഇപ്പോൾ ശ്രമിക്കൂ"
+],
+"not_yet": [
+"Not yet, teach me",
+"ഇതുവരെ ഇല്ല, എന്നെ പഠിപ്പിക്കൂ"
+],
+"let_me": [
+"Let me try them",
+"ഞാനൊന്ന് ശ്രമിക്കട്ടെ"
+],
+"quiz_p": [
+"Sign {n} of {all}. What does it say?",
+"{all} ൽ {n} അടയാളം. എന്താണ് പറയുന്നത്?"
+],
+"cant": [
+"I can't read this",
+"എനിക്കിത് വായിക്കാൻ കഴിയില്ല"
+],
+"started_h": [
+"You read {n} of {all}",
+"നിങ്ങൾ {all} ൽ {n} വായിച്ചു"
+],
+"started_p": [
+"Now learn {n} other signs. Then you will try these again.",
+"ഇനി {n} മറ്റ് അടയാളങ്ങൾ പഠിക്കുക. അപ്പോൾ നിങ്ങൾ ഇത് വീണ്ടും ശ്രമിക്കും."
+],
+"teach": [
+"Teach me",
+"എന്നെ പഠിപ്പിക്കൂ"
+],
+"res_h": [
+"You read {n} of {all} signs nobody taught you",
+"നിങ്ങൾ {all} അടയാളങ്ങളിൽ {n} ആരും പഠിപ്പിക്കാത്തവ വായിച്ചു"
+],
+"res_good": [
+"You worked them out from the symbols you know.",
+"നിങ്ങൾക്കറിയാവുന്ന ചിഹ്നങ്ങളിൽ നിന്ന് നിങ്ങൾ അത് കണ്ടെത്തി."
+],
+"res_low": [
+"These are hard at first. A few more signs will help.",
+"ഇവ ആദ്യം ബുദ്ധിമുട്ടാണ്. കുറച്ച് അടയാളങ്ങൾ കൂടി സഹായിക്കും."
+],
+"res_said": [
+"At the start you said you could not read them.",
+"തുടക്കത്തിൽ നിങ്ങൾക്ക് അവ വായിക്കാൻ കഴിയില്ലെന്ന് നിങ്ങൾ പറഞ്ഞു."
+],
+"res_before": [
+"At the start you read {n}.",
+"തുടക്കത്തിൽ നിങ്ങൾ {n} വായിച്ചു."
+],
+"tap_hear": [
+"Tap a sign to hear it.",
+"കേൾക്കാൻ ഒരു അടയാളത്തിൽ ടാപ്പ് ചെയ്യുക."
+],
+"keep": [
+"Keep learning",
+"പഠനം തുടരുക"
+],
+"copy": [
+"Copy my result",
+"എൻ്റെ ഫലം പകർത്തുക"
+],
+"copied": [
+"Copied",
+"പകർത്തി"
+],
+"real_sign": [
+"Now try a real sign",
+"ഇനി ഒരു യഥാർത്ഥ അടയാളം പരീക്ഷിക്കൂ"
+],
+"h_one": [
+"You can read 1 sign",
+"നിങ്ങൾക്ക് 1 അടയാളം വായിക്കാൻ കഴിയും"
+],
+"h_many": [
+"You can read {n} signs",
+"നിങ്ങൾക്ക് {n} അടയാളങ്ങൾ വായിക്കാൻ കഴിയും"
+],
+"h_start": [
+"Read the signs on your street",
+"നിങ്ങളുടെ തെരുവിലെ അടയാളങ്ങൾ വായിക്കുക"
+],
+"home_got": [
+"{n} {lang} symbols did all of this. Tap a painted sign to hear it.",
+"{n} {lang} ചിഹ്നങ്ങൾ ഇതെല്ലാം ചെയ്തു. കേൾക്കാൻ ഒരു പെയിന്റ് ചെയ്ത അടയാളത്തിൽ ടാപ്പ് ചെയ്യുക."
+],
+"start_en": [
+"They are full of words you already know. Learn two symbols and you can read the red one.",
+"അവയിൽ നിങ്ങൾക്കറിയാവുന്ന വാക്കുകൾ ധാരാളമുണ്ട്. രണ്ട് ചിഹ്നങ്ങൾ പഠിച്ചാൽ നിങ്ങൾക്ക് ചുവന്നത് വായിക്കാൻ കഴിയും."
+],
+"start_own": [
+"They are full of words you already know. You learn each new letter from its {from} twin.",
+"അവയിൽ നിങ്ങൾക്കറിയാവുന്ന വാക്കുകൾ ധാരാളമുണ്ട്. ഓരോ പുതിയ അക്ഷരവും അതിന്റെ {from} ഇരട്ടയിൽ നിന്ന് പഠിക്കുന്നു."
+],
+"left_one": [
+"1 more sign until your challenge",
+"നിങ്ങളുടെ വെല്ലുവിളി വരെ 1 അടയാളം കൂടി"
+],
+"left_many": [
+"{n} more signs until your challenge",
+"{n} നിങ്ങളുടെ വെല്ലുവിളി വരെ കൂടുതൽ അടയാളങ്ങൾ"
+],
+"challenge": [
+"Read six signs nobody taught you",
+"ആരും പഠിപ്പിക്കാത്ത ആറ് അടയാളങ്ങൾ വായിക്കുക"
+],
+"can_read": [
+"I can read",
+"എനിക്ക് വായിക്കാൻ കഴിയും"
+],
+"learn_one": [
+"Learn 1 symbol, read a sign",
+"1 ചിഹ്നം പഠിക്കുക, ഒരു അടയാളം വായിക്കുക"
+],
+"learn_many": [
+"Learn {n} symbols, read a sign",
+"{n} ചിഹ്നങ്ങൾ പഠിക്കുക, ഒരു അടയാളം വായിക്കുക"
+],
+"read_next": [
+"Read the next sign",
+"അടുത്ത അടയാളം വായിക്കുക"
+],
+"cam": [
+"Take a photo",
+"ഒരു ഫോട്ടോ എടുക്കുക"
+],
+"say": [
+"Say a word",
+"ഒരു വാക്ക് പറയുക"
+],
+"read_this": [
+"You read this one",
+"നിങ്ങളിത് വായിക്കുക"
+],
+"is_written": [
+"is written",
+"എഴുതിയിരിക്കുന്നു"
+],
+"becomes": [
+"becomes",
+"ആകുന്നു"
+],
+"before": [
+"before",
+"മുമ്പ്"
+],
+"in_lang": [
+"in {lang}",
+"{lang} ൽ"
+],
+"closest_in": [
+"closest in {lang}",
+"ഏറ്റവും അടുത്തത് {lang} ൽ"
+],
+"sound_know": [
+"a sound you know",
+"നിങ്ങൾക്ക് അറിയാവുന്ന ഒരു ശബ്ദം"
+],
+"next_symbol": [
+"Next symbol",
+"അടുത്ത ചിഹ്നം"
+],
+"now_read": [
+"Now read the sign",
+"ഇപ്പോൾ അടയാളം വായിക്കുക"
+],
+"prev": [
+"Previous",
+"മുമ്പത്തെ"
+],
+"hear": [
+"Hear it",
+"കേൾക്കുക"
+],
+"read_p": [
+"Sound out each symbol, then say the whole word.",
+"ഓരോ ചിഹ്നവും ഉച്ചരിച്ച്, എന്നിട്ട് മുഴുവൻ വാക്കും പറയുക."
+],
+"aloud": [
+"Read it aloud",
+"ഉറക്കെ വായിക്കുക"
+],
+"show_parts": [
+"Show the parts",
+"ഭാഗങ്ങൾ കാണിക്കുക"
+],
+"learn_again": [
+"Learn them again",
+"അവ വീണ്ടും പഠിക്കുക"
+],
+"no_talk": [
+"I can't talk now",
+"എനിക്ക് ഇപ്പോൾ സംസാരിക്കാൻ കഴിയില്ല"
+],
+"what": [
+"What does it say?",
+"ഇത് എന്താണ് പറയുന്നത്?"
+],
+"not_this": [
+"Not {word}. Sound out the parts and try again.",
+"{word} അല്ല. ഭാഗങ്ങൾ ഉച്ചരിച്ച് വീണ്ടും ശ്രമിക്കുക."
+],
+"done_h": [
+"You read it",
+"നിങ്ങളിത് വായിക്കുക"
+],
+"in_english": [
+"In English: {word}",
+"ഇംഗ്ലീഷിൽ: {word}"
+],
+"f_aloud_knew": [
+"You read it aloud and knew what it meant.",
+"നിങ്ങളത് ഉറക്കെ വായിച്ചു, അതിന്റെ അർത്ഥം നിങ്ങൾക്കറിയാമായിരുന്നു."
+],
+"f_aloud": [
+"You read it aloud.",
+"നിങ്ങളത് ഉറക്കെ വായിച്ചു."
+],
+"f_wrong": [
+"You worked it out. Hear it once, then say it again.",
+"നിങ്ങളത് കണ്ടെത്തി. ഒന്നു കേൾക്കൂ, എന്നിട്ട് വീണ്ടും പറയൂ."
+],
+"f_knew": [
+"You knew what it meant.",
+"അതിന്റെ അർത്ഥം നിങ്ങൾക്കറിയാമായിരുന്നു."
+],
+"f_new": [
+"Hear it, then try reading it aloud.",
+"കേൾക്കൂ, എന്നിട്ട് ഉറക്കെ വായിക്കാൻ ശ്രമിക്കൂ."
+],
+"back_photo": [
+"Back to your photo",
+"നിങ്ങളുടെ ഫോട്ടോയിലേക്ക് മടങ്ങുക"
+],
+"back_words": [
+"Back to your words",
+"നിങ്ങളുടെ വാക്കുകളിലേക്ക് മടങ്ങുക"
+],
+"next_sign": [
+"Next sign",
+"അടുത്ത ചിഹ്നം"
+],
+"see_street": [
+"See your street",
+"നിങ്ങളുടെ തെരുവ് കാണുക"
+],
+"ph_h": [
+"Learn a sign you pass every day",
+"നിങ്ങൾ ദിവസവും കടന്നുപോകുന്ന ഒരു ചിഹ്നം പഠിക്കൂ"
+],
+"ph_p": [
+"Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
+"{lang} ചിഹ്നത്തിന്റെ വ്യക്തവും നേരായതുമായ ഒരു ഫോട്ടോ എടുക്കുക. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് വാക്കുകൾ കണ്ടെത്തുകയും അതിലെ ചിഹ്നങ്ങൾ നിങ്ങളെ പഠിപ്പിക്കുകയും ചെയ്യുന്നു."
+],
+"ph_take": [
+"Take or choose a photo",
+"ഒരു ഫോട്ടോ എടുക്കുക അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കുക"
+],
+"ph_sample": [
+"Try our sample sign",
+"ഞങ്ങളുടെ സാമ്പിൾ ചിഹ്നം പരീക്ഷിച്ചുനോക്കൂ"
+],
+"ph_priv": [
+"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
+"നിങ്ങളുടെ ഫോട്ടോ വായിക്കാൻ സർവത്തിലേക്ക് പോകുന്നു. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് അത് സൂക്ഷിക്കുന്നില്ല."
+],
+"ph_file": [
+"That file could not be opened. Choose a JPEG or PNG photo.",
+"ആ ഫയൽ തുറക്കാൻ കഴിഞ്ഞില്ല. ഒരു JPEG അല്ലെങ്കിൽ PNG ഫോട്ടോ തിരഞ്ഞെടുക്കുക."
+],
+"ph_sample_fail": [
+"The sample did not load. Try again.",
+"സാമ്പിൾ ലോഡ് ആയില്ല. വീണ്ടും ശ്രമിക്കൂ."
+],
+"ph_reading": [
+"Reading the sign. This can take up to a minute.",
+"ചിഹ്നം വായിക്കുന്നു. ഇതിന് ഒരു മിനിറ്റ് വരെ എടുത്തേക്കാം."
+],
+"cancel": [
+"Cancel",
+"റദ്ദാക്കുക"
+],
+"ph_fail": [
+"The photo could not be read right now. Try again in a minute.",
+"ഫോട്ടോ ഇപ്പോൾ വായിക്കാൻ കഴിഞ്ഞില്ല. ഒരു മിനിറ്റിനുള്ളിൽ വീണ്ടും ശ്രമിക്കൂ."
+],
+"ph_limit": [
+"Today's photo limit is used up. The street still has signs to learn.",
+"ഇന്നത്തെ ഫോട്ടോ പരിധി ഉപയോഗിച്ചുതീർന്നു. തെരുവിന് ഇനിയും പഠിക്കാൻ അടയാളങ്ങളുണ്ട്."
+],
+"ph_none": [
+"No {lang} words were found. Fill the frame with the sign, or choose another script on your street.",
+"{lang} വാക്കുകളൊന്നും കണ്ടെത്തിയില്ല. ഫ്രെയിം അടയാളം കൊണ്ട് നിറയ്ക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടെ തെരുവിൽ മറ്റൊരു ലിപി തിരഞ്ഞെടുക്കുക."
+],
+"ph_net": [
+"The photo could not be read. Check your connection and try again.",
+"ചിത്രം വായിക്കാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക."
+],
+"why_dark": [
+"The photo looks too dark. Try again in better light.",
+"ചിത്രം വളരെ ഇരുണ്ടതായി തോന്നുന്നു. നല്ല വെളിച്ചത്തിൽ വീണ്ടും ശ്രമിക്കുക."
+],
+"why_blurry": [
+"The photo looks blurred. Hold the phone still and try again.",
+"ചിത്രം മങ്ങിയതായി തോന്നുന്നു. ഫോൺ അനക്കാതെ പിടിക്കുക, വീണ്ടും ശ്രമിക്കുക."
+],
+"why_far": [
+"The sign looks too small. Move closer and try again.",
+"ചിഹ്നം വളരെ ചെറുതായി തോന്നുന്നു. അടുത്തേക്ക് നീങ്ങി വീണ്ടും ശ്രമിക്കുക."
+],
+"why_tilted": [
+"The sign is at an angle. Stand straight in front of it and try again.",
+"ചിഹ്നം ഒരു കോണിലാണ്. അതിന്റെ മുന്നിൽ നേരെ നിന്ന് വീണ്ടും ശ്രമിക്കുക."
+],
+"why_script": [
+"This sign seems to be in another script. Choose that script on your street, or try another sign.",
+"ഈ ചിഹ്നം മറ്റൊരു ലിപിയിലാണെന്ന് തോന്നുന്നു. നിങ്ങളുടെ തെരുവിലെ ആ ലിപി തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ചിഹ്നം പരീക്ഷിക്കുക."
+],
+"why_no_sign": [
+"No sign was seen in this photo. Fill the frame with the sign.",
+"ഈ ചിത്രത്തിൽ ഒരു ചിഹ്നവും കണ്ടില്ല. ചിഹ്നം ഉപയോഗിച്ച് ഫ്രെയിം പൂരിപ്പിക്കുക."
+],
+"why_fancy": [
+"The letters on this sign are drawn in an unusual way. Try a plainer sign.",
+"ഈ ചിഹ്നത്തിലെ അക്ഷരങ്ങൾ അസാധാരണമായ രീതിയിലാണ് വരച്ചിരിക്കുന്നത്. ലളിതമായ ഒരു ചിഹ്നം പരീക്ഷിക്കുക."
+],
+"your_photo": [
+"Your photo",
+"നിങ്ങളുടെ ഫോട്ടോ"
+],
+"old_one": [
+"1 word you already know when you hear it",
+"1 വാക്ക് കേട്ടപ്പോൾ തന്നെ നിങ്ങൾക്കറിയാം"
+],
+"old_many": [
+"{n} words you already know when you hear them",
+"{n} വാക്കുകൾ കേട്ടപ്പോൾ തന്നെ നിങ്ങൾക്കറിയാം"
+],
+"found_one": [
+"Found 1 word.",
+"1 വാക്ക് കണ്ടെത്തി."
+],
+"found_many": [
+"Found {n} words.",
+"{n} വാക്കുകൾ കണ്ടെത്തി."
+],
+"new_one": [
+"1 new word",
+"1 പുതിയ വാക്ക്"
+],
+"new_many": [
+"{n} new words",
+"{n} പുതിയ വാക്കുകൾ"
+],
+"sym_one": [
+"1 new symbol",
+"1 പുതിയ ചിഹ്നം"
+],
+"sym_many": [
+"{n} new symbols",
+"{n} പുതിയ ചിഹ്നങ്ങൾ"
+],
+"sym_none": [
+"You know these symbols",
+"നിങ്ങൾക്ക് ഈ ചിഹ്നങ്ങൾ അറിയാം"
+],
+"read_done": [
+"Read",
+"വായിക്കുക"
+],
+"word_one": [
+"Learn 1 symbol, read a word",
+"1 ചിഹ്നം പഠിക്കുക, ഒരു വാക്ക് വായിക്കുക"
+],
+"word_many": [
+"Learn {n} symbols, read a word",
+"{n} ചിഹ്നങ്ങൾ പഠിക്കുക, ഒരു വാക്ക് വായിക്കുക"
+],
+"first_word": [
+"Read the word",
+"വാക്ക് വായിക്കുക"
+],
+"another": [
+"Use another photo",
+"മറ്റൊരു ഫോട്ടോ ഉപയോഗിക്കുക"
+],
+"say_h": [
+"Say your name or any word",
+"നിങ്ങളുടെ പേരോ ഏതെങ്കിലും വാക്കോ പറയുക"
+],
+"say_p": [
+"Say it the way you always do. Then learn to read it in {lang} letters.",
+"നിങ്ങൾ എപ്പോഴും ചെയ്യുന്നതുപോലെ പറയുക. എന്നിട്ട് {lang} അക്ഷരങ്ങളിൽ വായിക്കാൻ പഠിക്കുക."
+],
+"say_go": [
+"Say it",
+"പറയുക"
+],
+"say_priv": [
+"Your voice goes to Sarvam to be written down. Streetscript does not keep it.",
+"നിങ്ങളുടെ ശബ്ദം എഴുതിയെടുക്കാൻ സർവത്തിലേക്ക് പോകുന്നു. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് അത് സൂക്ഷിക്കുന്നില്ല."
+],
+"say_got": [
+"Here it is in {lang} letters",
+"ഇതാ {lang} അക്ഷരങ്ങളിൽ"
+],
+"say_note": [
+"This is your own word, spelled by its sound. {lang} may have a different word for it.",
+"ഇത് നിങ്ങളുടെ സ്വന്തം വാക്കാണ്, അതിന്റെ ശബ്ദത്തിൽ എഴുതുന്നത്. {lang}-ൽ ഇതിന് മറ്റൊരു വാക്കുണ്ടാകാം."
+],
+"say_again": [
+"Say another word",
+"മറ്റൊരു വാക്ക് പറയുക"
+],
+"say_none": [
+"No word was understood. Say one word, slowly.",
+"ഒരു വാക്കും മനസ്സിലായില്ല. ഒരു വാക്ക് പതുക്കെ പറയുക."
+],
+"say_limit": [
+"Today's limit for spoken words is used up. The street still has signs to learn.",
+"സംസാരിക്കുന്ന വാക്കുകൾക്കുള്ള ഇന്നത്തെ പരിധി കഴിഞ്ഞു. തെരുവിന് ഇനിയും പഠിക്കാനുണ്ട്."
+],
+"say_fail": [
+"Your word could not be written down right now. Try again in a minute.",
+"നിങ്ങളുടെ വാക്ക് ഇപ്പോൾ എഴുതാൻ കഴിയില്ല. ഒരു മിനിറ്റിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക."
+],
+"mic": [
+"Allow the microphone for this page, or choose “I can't talk now”.",
+"ഈ പേജിലേക്ക് മൈക്രോഫോൺ അനുവദിക്കുക, അല്ലെങ്കിൽ \"എനിക്ക് ഇപ്പോൾ സംസാരിക്കാൻ കഴിയില്ല\" തിരഞ്ഞെടുക്കുക."
+],
+"mic_say": [
+"Allow the microphone for this page, then try again.",
+"ഈ പേജിലേക്ക് മൈക്രോഫോൺ അനുവദിക്കുക, എന്നിട്ട് വീണ്ടും ശ്രമിക്കുക."
+],
+"listening": [
+"Listening",
+"കേൾക്കുന്നു"
+],
+"checking": [
+"Checking",
+"പരിശോധിക്കുന്നു"
+],
+"speak_sign": [
+"Read the sign",
+"സൈൻ വായിക്കുക"
+],
+"speak_word": [
+"Say one word",
+"ഒരു വാക്ക് പറയുക"
+],
+"quiet": [
+"No word was heard. Hold the phone closer and try again.",
+"ഒരു വാക്കും കേട്ടില്ല. ഫോൺ കൂടുതൽ അടുത്ത് പിടിച്ച് വീണ്ടും ശ്രമിക്കുക."
+],
+"l_fail": [
+"Listening is unavailable right now. What does the sign say?",
+"കേൾക്കുന്നത് ഇപ്പോൾ ലഭ്യമല്ല. സൈൻ എന്താണ് പറയുന്നത്?"
+],
+"l_limit": [
+"Today's listening limit is used up. What does the sign say?",
+"ഇന്നത്തെ ശ്രവണ പരിധി കഴിഞ്ഞു. സൈൻ എന്താണ് പറയുന്നത്?"
+],
+"l_right": [
+"That matches the sign. What does it mean?",
+"അത് സൈനുമായി പൊരുത്തപ്പെടുന്നു. അതിനർത്ഥം എന്താണ്?"
+],
+"l_wrong": [
+"That sounded like “{word}”. Look at each part again.",
+"അത് \"{word}\" പോലെ തോന്നി. ഓരോ ഭാഗവും വീണ്ടും ശ്രദ്ധിക്കൂ."
+],
+"l_wrong2": [
+"That sounded like “{word}”. What do you think the sign means?",
+"അത് \"{word}\" പോലെ തോന്നി. ഈ ചിഹ്നം എന്താണ് അർത്ഥമാക്കുന്നതെന്ന് നിങ്ങൾ കരുതുന്നു?"
+],
+"no_sound": [
+"Sound is unavailable. You can still carry on.",
+"ശബ്ദം ലഭ്യമല്ല. നിങ്ങൾക്ക് തുടർന്ന് വായിക്കാം."
+],
+"no_load": [
+"The lesson did not load. Check your connection and try again.",
+"പാഠം ലോഡ് ആയില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക."
+],
+"sign_learn": [
+"A {lang} sign you can learn to read",
+"{lang} ഭാഷയിൽ വായിക്കാൻ പഠിക്കാൻ കഴിയുന്ന ഒരു ചിഹ്നം."
+],
+"hear_word": [
+"{word}, hear it",
+"{word}, കേൾക്കുക"
+],
+"controls": [
+"Controls",
+"നിയന്ത്രണങ്ങൾ"
+],
+"pool_1": [
+"School",
+"സ്കൂൾ"
+],
+"pool_2": [
+"Medicine",
+"മെഡിസിൻ"
+],
+"pool_3": [
+"Temple",
+"ക്ഷേത്രം"
+],
+"pool_4": [
+"Market",
+"മാർക്കറ്റ്"
+],
+"pool_5": [
+"Water",
+"വെള്ളം"
+],
+"pool_6": [
+"Clothes",
+"വസ്ത്രം"
+],
+"tip_letter": [
+"This is how {lang} writes the {now} you know from {from}.",
+"{lang} എങ്ങനെയാണ് {now} എഴുതുന്നത് എന്ന് {from} ൽ നിന്ന് നിങ്ങൾക്ക് അറിയാം."
+],
+"tip_mark": [
+"You know that {a} becomes {b}. In the same way, {c} becomes {d}.",
+"{a} എന്നത് {b} ആകുന്നു എന്ന് നിങ്ങൾക്കറിയാം. അതുപോലെ, {c} എന്നത് {d} ആകുന്നു."
+],
+"tip_closest": [
+"{now} is the closest you know from {from}. The new one is the sound in {word}.",
+"{now} ആണ് {from} എന്നതിൽ നിന്ന് നിങ്ങൾക്ക് അറിയാവുന്ന ഏറ്റവും അടുത്തത്. പുതിയത് {word} എന്നതിലെ ശബ്ദമാണ്."
+],
+"tip_near": [
+"{now} is the closest you know from {from}.",
+"{now} ആണ് {from} എന്നതിൽ നിന്ന് നിങ്ങൾക്ക് അറിയാവുന്ന ഏറ്റവും അടുത്തത്."
+],
+"tip_vowel": [
+"This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
+"{lang} എങ്ങനെയാണ് {now} എഴുതുന്നത് എന്ന് {from} ൽ നിന്ന് നിങ്ങൾക്ക് അറിയാമല്ലോ. ഇതിൽ കൂടുതലായി ഒന്നും ചേർത്തിട്ടില്ലെങ്കിൽ, ഇതിന് {a} അല്ല, ഒരു ചെറിയ {b} ആണ് ഉള്ളത്."
+]
+}

@@ -2,6 +2,8 @@
 
   python app.py                      the lesson at http://localhost:8000, the listening test at /test
   python app.py sounds               make every sound the lessons need, once
+  python app.py translate            put the app's own lines into every language a learner can read from, once
+  python app.py check                one small live call to each Sarvam product, to see that all of them answer
   python app.py rerun kn translit    send saved test clips again in another Saaras mode
 """
 import array, base64, difflib, io, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request, uuid, wave
@@ -9,7 +11,7 @@ from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from lessons import KNOWN, LANGS, bridge_word, describe_all, key, lesson, readable, sounds, split, words_in
+from lessons import BASE, KNOWN, LANGS, UI, bridge_word, describe_all, key, lesson, readable, sounds, split, spoken, words_in
 from script_rules import fold, friendly, heard
 
 ROOT = Path(__file__).parent
@@ -21,11 +23,10 @@ TTS_URL = os.environ.get("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech
 HOST = os.environ.get("HOST", "127.0.0.1")
 LOCAL = HOST in ("127.0.0.1", "localhost")
 FILES = {"/": ("lesson.html", "text/html"), "/fonts/ui.woff2": ("fonts/ui.woff2", "font/woff2"),
-         "/fonts/sign-te.woff2": ("fonts/sign-te.woff2", "font/woff2"),
-         "/fonts/sign-hi.woff2": ("fonts/sign-hi.woff2", "font/woff2"), **{f"/sample-{c}.jpg": (f"sample-{c}.jpg", "image/jpeg") for c in LANGS},
-         "/fonts/sign-kn.woff2": ("fonts/sign-kn.woff2", "font/woff2")}
+         **{f"/sample-{c}.jpg": (f"sample-{c}.jpg", "image/jpeg") for c in LANGS},
+         **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or")}}
 # action: (for everyone, for one visitor) per day.
-LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80)}  # keeps a public link from spending all the credits
+LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80), "say": (200, 15)}  # keeps a public link from spending all the credits
 
 
 def api_key():
@@ -41,7 +42,7 @@ def api_key():
 
 def trials(lang):
     out = []
-    for w in WORDS:
+    for w in WORDS[:15]:  # the signs the published test was run with
         out.append({"id": w["id"] + "-right", "kind": "right", "sign": w[lang], "say": w["id"]})
         out.append({"id": w["id"] + "-wrong", "kind": "wrong", "sign": w[lang], "say": w["wrong"]})
     out += [{"id": f"silence-{i}", "kind": "silence", "sign": w[lang], "say": "(stay silent)"}
@@ -109,7 +110,7 @@ def sarvam_105b(words, text, lang, known):
            "sign: the word exactly as written.\n"
            "english: the English word, only if the sign is an English word written in this script. Otherwise empty.\n"
            f"twin: the {own} word that sounds almost the same and means the same, in {own} script. Names count. Otherwise empty.\n"
-           "meaning: what it means in plain English, 4 words at most. For a name, say what it names. If unsure, empty.\n\n"
+           f"meaning: what it means in simple {KNOWN[known]}, 4 words at most. For a name, say what it names. If unsure, empty.\n\n"
            f"Words: {json.dumps(words, ensure_ascii=False)}\nWhole sign: {json.dumps(text[:600], ensure_ascii=False)}")
     out = call(API + "/v1/chat/completions", json.dumps({
         "model": "sarvam-105b-conversations", "temperature": 0.1, "max_tokens": 900,
@@ -120,6 +121,98 @@ def sarvam_105b(words, text, lang, known):
     clean = lambda v: " ".join(str(v or "").split())[:40]
     return {w["sign"]: (clean(w["english"]), clean(w["twin"]), clean(w["meaning"]))
             for w in json.loads(out["choices"][0]["message"]["content"])["words"]}
+
+
+def prism(words, lang, meanings, known):
+    """Put every claim to a second model as a yes or no question, and keep only the ones it agrees with."""
+    asks = {}
+    for i, w in enumerate(words):
+        english, _, meaning = meanings.get(w, ("", "", ""))
+        if english:
+            asks[f"english_{i}"] = f'Is the {LANGS[lang]} sign word "{w}", which sounds like "{friendly(w)}", the English word "{english}" written in {LANGS[lang]} letters?'
+        if meaning:
+            asks[f"meaning_{i}"] = f'Can the {LANGS[lang]} sign word "{w}" mean "{meaning}" ({KNOWN[known]}) on a street sign in India?'
+    if not asks:
+        return meanings
+    out = call(API + "/v2/systemone", json.dumps({
+        "model": "sarvam-prism", "state": {"language": LANGS[lang], "words_on_the_sign": words},
+        "questions": {k: {"type": "noul", "instructions": q} for k, q in asks.items()}}).encode(), "application/json")["answers"]
+    agreed = lambda k: k in asks and out[k]["noul"] >= 0.5
+    return {w: (meanings[w][0] if agreed(f"english_{i}") else "", meanings[w][1], meanings[w][2] if agreed(f"meaning_{i}") else "")
+            for i, w in enumerate(words) if w in meanings}
+
+
+REASONS = ("dark", "blurry", "far", "tilted", "script", "no_sign", "fancy")
+
+
+def gemma(jpg, lang):
+    """When no word can be read, look at the photo once more and say why, so the next photo works."""
+    ask = (f"This photo should show a street sign in {LANGS[lang]} script, but no {LANGS[lang]} word could be read from it. "
+           "Pick the one reason that fits best and answer with that word only.\n"
+           "dark: too dark. blurry: out of focus. far: the sign is too small. tilted: seen from a steep angle. "
+           f"script: the writing is not {LANGS[lang]}. no_sign: there is no sign. fancy: the letters are drawn in an unusual way.")
+    out = call(API + "/v2/chat/completions", json.dumps({
+        "model": "gemma4", "temperature": 0, "max_tokens": 200, "messages": [{"role": "user", "content": [
+            {"type": "text", "text": ask},
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpg).decode()}}]}],
+    }).encode(), "application/json")
+    said = re.findall(r"[a-z_]+", (out["choices"][0]["message"]["content"] or "").lower())
+    return next((w for w in reversed(said) if w in REASONS), "")
+
+
+def dictate(wav, code):
+    """Write down a word the learner says, in their own script and without the ums."""
+    name = KNOWN[code]
+    style = {"preset": "clean", "rules": f"Write every word in {name} script, names and English words too. Add nothing that was not said."}
+    out = call(API + "/v2/dictate", *form({"language_code": code + "-IN", "mode": "transcribe", "style": json.dumps(style)},
+                                         "word.wav", wav, "audio/wav"))
+    return out.get("text") or out.get("transcript") or ""
+
+
+def sarvam_translate(text, code):
+    return call(API + "/translate", json.dumps({
+        "input": text, "source_language_code": "en-IN", "target_language_code": {"or": "od"}.get(code, code) + "-IN",
+        "model": "sarvam-translate:v1", "numerals_format": "international"}).encode(), "application/json")["translated_text"]
+
+
+SLOT = re.compile(r"\{\w+\}")
+
+
+def ui_path(code):
+    return ROOT / "static" / "ui" / f"{code}.json"
+
+
+def ui(code):
+    """The app's own lines in one language. A line with no translation yet stays in English."""
+    path = ui_path(code)
+    done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return {k: done[k][1] if k in done and done[k][0] == text else text for k, text in UI.items()}
+
+
+def translate_ui(code):
+    """Saved as [English, translation], so a fluent reader can check them side by side. Only new or changed lines are sent."""
+    path = ui_path(code)
+    done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    todo = [k for k, text in UI.items() if done.get(k, [None])[0] != text]
+    good = lambda k, t: t and "\n" not in t and sorted(SLOT.findall(t)) == sorted(SLOT.findall(UI[k]))
+    save = lambda: path.write_text(json.dumps({k: done[k] for k in UI if k in done}, ensure_ascii=False, indent=0), encoding="utf-8")
+    path.parent.mkdir(exist_ok=True)
+    batches, size = [[]], 0
+    for k in todo:
+        if size + len(UI[k]) > 900:
+            batches.append([]); size = 0
+        batches[-1].append(k); size += len(UI[k]) + 1
+    for keys in filter(None, batches):
+        lines = [t.strip() for t in sarvam_translate("\n".join(UI[k] for k in keys), code).strip().split("\n") if t.strip()]
+        if len(lines) != len(keys):
+            lines = [""] * len(keys)
+        for k, t in zip(keys, lines):
+            if not good(k, t):
+                t = sarvam_translate(UI[k], code).strip()  # once more, alone
+            if good(k, t):
+                done[k] = [UI[k], t]
+        save()
+    return [k for k in UI if k not in done or done[k][0] != UI[k]]
 
 
 def bulbul(text, lang):
@@ -177,7 +270,7 @@ def allowed(action, visitor):
         return True
 
 
-def check_reading(lang, sign, also, wav, visitor):
+def check_reading(lang, sign, also, wav, visitor, known="en"):
     if not has_voice(wav):
         return {"status": "quiet"}
     if not allowed("listen", visitor):
@@ -185,8 +278,9 @@ def check_reading(lang, sign, also, wav, visitor):
     text, secs = saaras(wav, lang, "verbatim")
     if not fold(text):
         return {"status": "quiet"}
-    known = next((w["also"] for w in WORDS if w[lang] == sign), [])
-    return {"status": "right" if heard(text, [sign, *known, *also]) else "wrong", "sounds": friendly(text), "seconds": secs}
+    english = next((w["also"] for w in WORDS if w[lang] == sign), [])
+    own = bridge_word("".join(c for c in text if c.isalpha() or ord(c) > 0x900), known) if known != "en" else ""
+    return {"status": "right" if heard(text, [sign, *english, *also]) else "wrong", "sounds": own or friendly(text), "seconds": secs}
 
 
 def read_photo(lang, known, jpg, visitor):
@@ -196,12 +290,21 @@ def read_photo(lang, known, jpg, visitor):
     text = document_ai(jpg, lang)
     words = words_in(text, lang)
     if not words:
-        return {"status": "none"}
+        try:
+            why = gemma(jpg, lang)
+        except Exception as e:
+            print("Reason failed:", e, flush=True)
+            why = ""
+        return {"status": "none", "why": why}
     try:
         meanings = sarvam_105b(words, text, lang, known)
     except Exception as e:  # the lesson still works without meanings
         print("Meanings failed:", e, flush=True)
         meanings = {}
+    try:
+        meanings = prism(words, lang, meanings, known)
+    except Exception as e:
+        print("Second check failed:", e, flush=True)
     symbols, out = {}, []
     for w in words:
         english, twin, meaning = meanings.get(w, ("", "", ""))
@@ -210,6 +313,19 @@ def read_photo(lang, known, jpg, visitor):
                     "familiar": bool(english or twin),  # the learner knows this word already, only the letters are new
                     "known": twin or (bridge_word(w, known) if english and known != "en" else english)})
     return {"status": "ok", "words": out, "symbols": symbols}
+
+
+def say_word(lang, known, wav, visitor):
+    """The learner's own name, or any word they say, becomes a lesson in the new script."""
+    if not has_voice(wav):
+        return {"status": "quiet"}
+    if not allowed("say", visitor):
+        return {"status": "limit"}
+    words, symbols = spoken(dictate(wav, known if known != "en" else lang), lang, known), {}
+    if not words:
+        return {"status": "none"}
+    return {"status": "ok", "words": [{"sign": s, "known": own, "parts": describe_all(s, symbols, known)} for s, own in words],
+            "symbols": symbols}
 
 
 def results_path(lang, mode):
@@ -241,6 +357,33 @@ def summary(lang, mode):
     return s
 
 
+def check_products():
+    """Prints what each product really answered, so a broken call is found here and not by a learner."""
+    pic = lambda code: (ROOT / "static" / f"sample-{code}.jpg").read_bytes()
+    clip = {}
+    def speak():
+        clip["wav"] = bulbul("बस", "hi")
+        return f"{len(clip['wav'])} bytes"
+    jobs = {"Bulbul": speak,
+            "Saaras": lambda: saaras(clip["wav"], "hi", "verbatim")[0],
+            "Dictate": lambda: dictate(clip["wav"], "hi"),
+            "Document AI": lambda: document_ai(pic("te"), "te"),
+            "Sarvam 105B": lambda: sarvam_105b(["టీ"], "టీ", "te", "hi"),
+            "Prism": lambda: "right claim, wrong claim: " + str([bool(prism(["టీ"], "te", {"టీ": (c, "", "")}, "en")["టీ"][0]) for c in ("tea", "umbrella")]),
+            "Gemma 4": lambda: "a Hindi sign when Telugu was asked for: " + repr(gemma(pic("hi"), "te")),
+            "Translate": lambda: sarvam_translate(UI["left_many"], "hi")}
+    bad = 0
+    for product, job in jobs.items():
+        try:
+            answer = job()
+            bad += not answer
+            print(f"{'OK   ' if answer else 'EMPTY'} {product}: {answer!r}")
+        except Exception as e:
+            bad += 1
+            print(f"FAIL  {product}: {e!r}")
+    print("All 8 products answered." if not bad else f"{bad} of 8 need a look.")
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self, code, data, kind="application/json"):
         body = data if isinstance(data, bytes) else json.dumps(data, ensure_ascii=False).encode()
@@ -260,6 +403,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in FILES:
             name, kind = FILES[path]
             return self.send(200, (ROOT / "static" / name).read_bytes(), kind)
+        if path == "/ui":
+            return self.send(200, ui(self.known("")))
         if path == "/lesson" and lang in LANGS:
             return self.send(200, lesson(lang, self.known(lang)))
         if path == "/sound" and lang in LANGS and readable(text, lang) and len(split(text)) <= 12:
@@ -286,6 +431,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.check(lang)
         if path == "/photo":
             return self.photo(lang)
+        if path == "/say":
+            return self.say(lang)
         if path != "/clip" or not LOCAL:
             return self.send(404, {"error": "Not found"})
         trial = next((t for t in trials(lang) if t["id"] == tid), None) if lang in LANGS else None
@@ -304,7 +451,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def known(self, lang):
         k = parse_qs(urlparse(self.path).query).get("from", ["en"])[0]
-        return k if k in KNOWN and k != lang else "en"
+        return k if k in KNOWN and BASE.get(k) != BASE.get(lang, 0) else "en"
 
     def visitor(self):
         return self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
@@ -320,12 +467,24 @@ class Handler(BaseHTTPRequestHandler):
         if lang not in LANGS or not readable(sign, lang) or len(split(sign)) > 12 or not wav:
             return self.send(400, {"error": "Unknown sign, or the recording is empty or too long"})
         try:
-            self.send(200, check_reading(lang, sign, [also] if re.fullmatch(r"[A-Za-z ]{2,30}", also) else [], wav, self.visitor()))
+            self.send(200, check_reading(lang, sign, [also] if re.fullmatch(r"[A-Za-z ]{2,30}", also) else [], wav, self.visitor(), self.known(lang)))
         except (ValueError, wave.Error, EOFError):
             self.send(400, {"error": "The recording could not be read"})
         except Exception as e:
             print("Check failed:", e, flush=True)
             self.send(502, {"error": "Listening is unavailable right now"})
+
+    def say(self, lang):
+        wav = self.body(400_000)
+        if lang not in LANGS or not wav:
+            return self.send(400, {"error": "The recording is empty or too long"})
+        try:
+            self.send(200, say_word(lang, self.known(lang), wav, self.visitor()))
+        except (ValueError, wave.Error, EOFError):
+            self.send(400, {"error": "The recording could not be read"})
+        except Exception as e:
+            print("Dictate failed:", e, flush=True)
+            self.send(502, {"error": "Your word could not be written down right now"})
 
     def photo(self, lang):
         jpg = self.body(4_000_000)
@@ -361,6 +520,16 @@ if __name__ == "__main__":
                 except Exception as e:
                     sys.exit(f"Stopped at {text}: {e}")
         print("Done. Listen to a few, then commit static/sounds.")
+    elif sys.argv[1:2] == ["check"]:
+        check_products()
+    elif sys.argv[1:2] == ["translate"]:
+        for code in [c for c in KNOWN if c != "en"]:
+            try:
+                left = translate_ui(code)
+            except Exception as e:
+                sys.exit(f"Stopped at {KNOWN[code]}: {e}\nWhat was done is saved. Run the same command again to carry on.")
+            print(f"{KNOWN[code]:10} {len(UI) - len(left)} of {len(UI)} lines" + (f", still in English: {', '.join(left)}" if left else ""))
+        print("Done. Ask a fluent reader to check static/ui, then commit it.")
     else:
         port = int(os.environ.get("PORT", 8000))
         print(f"Open http://localhost:{port}")

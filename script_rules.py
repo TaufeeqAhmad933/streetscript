@@ -1,22 +1,26 @@
 """Turn Indian-script text into plain sounds with fixed rules, and compare two words.
 
 Rules cannot invent a spelling, which a transliteration model can.
-Devanagari, Telugu and Kannada share one Unicode layout, so one table covers all three.
+These Indian scripts share one Unicode layout, so one table covers them all.
 """
 import re
 
-BLOCKS = (0x0900, 0x0C00, 0x0C80)  # Devanagari, Telugu, Kannada
+BLOCKS = (0x0900, 0x0980, 0x0A80, 0x0B00, 0x0C00, 0x0C80, 0x0D00)  # Devanagari, Bengali, Gujarati, Odia, Telugu, Kannada, Malayalam
 
 VOWELS = {0x05: "a", 0x06: "aa", 0x07: "i", 0x08: "ii", 0x09: "u", 0x0A: "uu", 0x0B: "ru",
           0x0E: "e", 0x0F: "ee", 0x10: "ai", 0x11: "o", 0x12: "o", 0x13: "oo", 0x14: "au"}
 SIGNS = {0x3E: "aa", 0x3F: "i", 0x40: "ii", 0x41: "u", 0x42: "uu", 0x43: "ru", 0x45: "e",
-         0x46: "e", 0x47: "ee", 0x48: "ai", 0x49: "o", 0x4A: "o", 0x4B: "oo", 0x4C: "au"}
+         0x46: "e", 0x47: "ee", 0x48: "ai", 0x49: "o", 0x4A: "o", 0x4B: "oo", 0x4C: "au",
+         0x57: "au"}  # the way Malayalam writes "au" today
 CONSONANTS = {0x15: "k", 0x16: "kh", 0x17: "g", 0x18: "gh", 0x19: "n", 0x1A: "c", 0x1B: "ch",
               0x1C: "j", 0x1D: "jh", 0x1E: "n", 0x1F: "t", 0x20: "th", 0x21: "d", 0x22: "dh",
               0x23: "n", 0x24: "t", 0x25: "th", 0x26: "d", 0x27: "dh", 0x28: "n", 0x2A: "p",
               0x2B: "ph", 0x2C: "b", 0x2D: "bh", 0x2E: "m", 0x2F: "y", 0x30: "r", 0x31: "r",
               0x32: "l", 0x33: "l", 0x35: "v", 0x36: "sh", 0x37: "sh", 0x38: "s", 0x39: "h"}
 VIRAMA, ANUSVARA = 0x4D, 0x02
+# Letters only some scripts have: a second y and r, and the Malayalam letters that already have no vowel.
+EXTRA = {0x5F: "y", 0x5C: "d", 0x5D: "dh"}
+CHILLU = {0x7A: 0x23, 0x7B: 0x28, 0x7C: 0x30, 0x7D: 0x32, 0x7E: 0x33, 0x7F: 0x15}
 
 
 def romanise(text):
@@ -24,6 +28,8 @@ def romanise(text):
     for ch in text:
         base = next((b for b in BLOCKS if b <= ord(ch) < b + 0x80), None)
         off = ord(ch) - base if base is not None else None
+        if off == 0x01:  # the moon dot, as in the Marathi word for bank
+            off = ANUSVARA
         if off in SIGNS:
             out.append(SIGNS[off]); pending = False
         elif off == VIRAMA:
@@ -33,9 +39,11 @@ def romanise(text):
         else:
             if pending:
                 out.append("a")
-            pending = off in CONSONANTS
-            if off in CONSONANTS:
-                out.append(CONSONANTS[off])
+            pending = off in CONSONANTS or off in EXTRA
+            if off in CONSONANTS or off in EXTRA:
+                out.append(CONSONANTS.get(off) or EXTRA[off])
+            elif base == 0x0D00 and off in CHILLU:
+                out.append(CONSONANTS[CHILLU[off]])
             elif off in VOWELS:
                 out.append(VOWELS[off])
             elif off == ANUSVARA:

@@ -4,7 +4,21 @@ Learn to read an Indian script you don't know, through the words and letters you
 
 **Try it: https://streetscript-oaji.onrender.com** (works best on a phone)
 
-Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 3.0.
+Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 4.0.
+
+<!-- Demo video: replace this whole line with **[Watch the demo](LINK)** -->
+
+![Four screens: choose what you can read, learn a symbol from a sound you know, a painted tea sign, and a sign nobody taught you](docs/screens.png)
+
+## See it in 60 seconds
+
+1. Open the link and choose something you can read, such as English or Hindi.
+2. Tap **Not yet, teach me**, then the yellow button. Two symbols later you can read టీ, a tea stall sign.
+3. Read it aloud, or tap **I can't talk now**.
+4. Go to **My street**, tap **Say a word** and say your name. It becomes a sign you can learn to read.
+5. Tap **Take a photo**, then **Try our sample sign**, to see a whole signboard turned into lessons.
+
+## Why
 
 Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know.
 
@@ -12,9 +26,10 @@ If you read Hindi, you already know that ट becomes टी. In Telugu, ట beco
 
 ## Known to unknown
 
-- **It starts with "What can you already read?"** English, Hindi, Telugu or Kannada.
+- **It starts with "What can you already read?"** English, Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam or Odia.
 - **Every new symbol comes from one you know.** Hindi readers see ट beside ట. English readers start from the sound, "t, as in tea".
 - **The first signs are words you already say**, such as bus, tea, hotel and metro.
+- **The lesson is in the language you read.** The instructions, the hints and the answers are all in it.
 - **After you read a sign, both words are lined up**, piece by piece: టీ beside टी.
 - **When two scripts only come close, it says so.** Hindi has no short "e", so मे is shown as the closest match for మె, not as the same sound.
 
@@ -22,20 +37,22 @@ A test fails if any symbol is taught without a link to something the learner alr
 
 ## Can you really read it?
 
-Knowing 15 signs by heart is not reading. So six signs, such as సేల్ (sale) and బోట్ (boat), are never taught.
+Knowing 25 signs by heart is not reading. So six signs, such as సేల్ (sale) and బోట్ (boat), are never taught.
 
 - The learner sees them at the start.
 - After at most seven lessons, every symbol in them has been met inside other signs. The learner then tries to read all six.
-- Wrong choices sound close, such as "gate" for "game". No answers are shown before the end.
+- Wrong choices sound close, such as "gate" for "game". No answers are shown before the end. The result stays on the street and can be opened again.
 
 Add `/?test` to the address to make the learner try all six at the start too. A test checks that these signs never appear in a lesson and use only symbols already taught.
 
 ## What it does
 
 - **Your street starts as bare boards.** Each sign is painted in when you can read it.
-- **Telugu, Kannada and Hindi**, with 15 everyday signs in each. Every sign teaches only the symbols you have not met yet.
+- **Teaches Telugu, Kannada and Hindi**, with 25 everyday signs in each. Every sign teaches only the symbols you have not met yet.
 - **Read aloud, then tap the meaning.** The tap decides, because speech recognition can make mistakes. After a wrong reading, the app says what it sounded like.
 - **Photograph a sign you pass every day.** Words you already know when you hear them come first, then the new ones.
+- **Say your name, or any word**, and learn to read it in the new script.
+- **You always know where you are.** Every screen has Back, which does the same as the phone's own back button. Lessons show "Symbol 1 of 2", and the street shows how many signs are left until the challenge.
 - Every sign can also be done without a microphone.
 
 ## How it uses Sarvam
@@ -45,12 +62,20 @@ Add `/?test` to the address to make the learner try all six at the start too. A 
 | Saaras v4 | Hears the learner read a sign | `saaras()` |
 | Bulbul v4 Flash | Says each symbol and word. Each clip is made once and stored | `bulbul()` |
 | Document AI | Reads the words in a photo of a sign | `document_ai()` |
-| Sarvam 105B Conversations | Explains what each word on the photo means, and gives the same word in your language if there is one | `sarvam_105b()` |
+| Sarvam 105B Conversations | Explains what each word on the photo means, in the learner's language, and gives the same word in it if there is one | `sarvam_105b()` |
+| Prism | Checks each of those answers as a yes or no question. An answer it does not agree with is not shown | `prism()` |
+| Gemma 4 on Token Factory | When no word can be read in a photo, looks at it and picks the reason, such as too dark or too far, so the next photo works | `gemma()` |
+| Dictate | Writes down the name or word a learner says, in the script they already read | `dictate()` |
+| Sarvam Translate | Puts the app's own lines into the eight Indian languages. Done once and saved, not on every visit | `sarvam_translate()` |
 
     photo of a sign -> Document AI -> fixed rules split each word into symbols -> lesson
                                    -> Sarvam 105B gives the meaning and the twin word
-                                      (kept only if fixed rules agree the two words sound alike)
+                                      -> Prism checks the meaning, fixed rules check the twin
+                                   -> no words found: Gemma 4 says why
+    learner says a word -> silence check -> Dictate -> fixed rules spell it in the new script -> lesson
     learner reads aloud -> silence check -> Saaras -> fixed rules compare the sounds
+
+If one of the helpers (105B, Prism or Gemma 4) fails, the lesson still works without it.
 
 Spellings, sounds and links between scripts come from fixed rules in `script_rules.py` and `lessons.py`, so no model can invent one. If a word has a character the rules do not cover, it is left out.
 
@@ -76,6 +101,7 @@ The lesson depends on this, so it was tested first.
 
 ## Versions
 
+- **4.0** Lessons in the learner's own language, five more languages to start from, ten more signs, say any word, Back on every screen and progress.
 - **3.0** Checks reading with six signs the app never teaches, before and after the lessons.
 - **2.0** Teaches every symbol through a script or sound the learner already knows.
 - **1.0** Lessons in Telugu, Kannada and Hindi, reading aloud, and photos of signs.
@@ -86,6 +112,8 @@ Needs Python 3.9 or newer and a [Sarvam API key](https://docs.sarvam.ai). There 
 
     cp .env.example .env        # paste your key after SARVAM_API_KEY=
     python app.py sounds        # make the sounds, once
+    python app.py translate     # put the app's lines into eight languages, once
+    python app.py check         # one small live call to each Sarvam product
     python app.py               # open http://localhost:8000
     python -m unittest discover tests
 
@@ -99,8 +127,10 @@ Recordings and photos are sent to Sarvam to be read. The app does not store them
 
 ## Limits
 
-- The spellings still need checking by a fluent reader of each script.
-- The speech test had one speaker reading clear words. Slow sounding out has not been measured.
+- The spellings still need checking by a fluent reader of each script, and so do the machine translations. `static/ui` keeps each one beside its English line for that.
+- A spoken word is spelled by its sound, so a name may differ from the way its owner spells it.
+- Marathi, Gujarati, Bengali, Malayalam and Odia can be learned from, but not learned yet.
+- The speech test covers the first 15 signs, with one speaker reading clear words. Slow sounding out has not been measured.
 - Meanings of words in a photo come from a language model and can be wrong.
 - Nobody new to a script has tried the lessons yet.
 

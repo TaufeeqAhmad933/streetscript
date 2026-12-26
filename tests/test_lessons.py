@@ -1,9 +1,10 @@
-import array, io, math, random, sys, unittest, wave
+import array, io, json, math, random, re, sys, tempfile, unittest, wave
+from unittest import mock
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app import check_reading, has_voice
-from app import same_word
-from lessons import KNOWN, LANGS, bridge_word, WORDS, describe_all, lesson, readable, words_in
+import app
+from app import check_reading, has_voice, same_word
+from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, WORDS, bridge_word, describe_all, lesson, readable, spoken, words_in
 from script_rules import fold
 
 def clip(level, seconds=1.0, noise=0):
@@ -38,8 +39,8 @@ class Lessons(unittest.TestCase):
         """The whole idea of Streetscript: known to unknown. No symbol may appear without that link."""
         for lang in LANGS:
             for known in KNOWN:
-                if known == lang:
-                    continue
+                if BASE.get(known) == BASE[lang]:
+                    continue  # the same letters, so there is nothing new to read
                 data = lesson(lang, known)
                 for sym, d in data["symbols"].items():
                     self.assertTrue(d["known"] and d["knownNow"], (lang, known, sym))
@@ -58,7 +59,34 @@ class Lessons(unittest.TestCase):
         close = lambda lang, known: {k[-1] for k, d in lesson(lang, known)["symbols"].items() if d["closest"]}
         self.assertEqual(close("te", "hi"), set("ెొై"))
         self.assertEqual(close("hi", "te"), set("ऑॉै"))
-        self.assertEqual(close("te", "kn") | close("kn", "te"), set())
+        self.assertEqual(close("te", "kn") | close("kn", "te") | close("te", "ml") | close("kn", "ml"), set())
+    def test_answers_are_in_the_language_the_learner_reads(self):
+        for lang in LANGS:
+            for known in KNOWN:
+                if known == "en" or BASE[known] == BASE[lang]:
+                    continue
+                data = lesson(lang, known)
+                for r in data["rounds"] + data["unseen"]["signs"]:
+                    self.assertEqual(len(set(r["choices"])), 4)
+                    self.assertIn(r["answer"], r["choices"])
+                    self.assertTrue(all(ord(c) >= 0x900 for w in r["choices"] for c in w), r["choices"])
+                for d in data["symbols"].values():
+                    self.assertNotIn("{", d["note"])
+    def test_every_word_is_there_in_every_language(self):
+        for w in WORDS + UNSEEN:
+            for code, base in BASE.items():
+                self.assertTrue(all(c in "\u200c\u200d" or base <= ord(c) < base + 0x80 for c in w[code]), (w["id"], code))
+        self.assertEqual(len(WORDS), 25)
+    def test_the_first_lessons_come_from_the_first_street(self):
+        for lang in LANGS:
+            self.assertEqual({r["id"] for r in lesson(lang)["rounds"][:15]}, {w["id"] for w in WORDS[:15]})
+    def test_a_spoken_word_is_spelled_by_fixed_rules(self):
+        self.assertEqual(spoken("तौफीक", "te", "hi"), [("తౌఫీక్", "तौफीक")])
+        self.assertEqual(spoken("തൗഫീഖ്", "te", "ml"), [("తౌఫీఖ్", "തൗഫീഖ്")])
+        self.assertEqual(spoken("রাহুল।", "kn", "bn"), [("ರಾಹುಲ್", "রাহুল")])
+        self.assertEqual(spoken("ప్రియ", "te", "en"), [("ప్రియ", "Priya")])
+        self.assertEqual(spoken("Taufeeq 24", "te", "hi"), [])
+        self.assertEqual(len(spoken("एक दो तीन चार पाँच", "te", "hi")), 3)
     def test_unseen_signs_are_never_taught_but_can_be_read(self):
         for lang in LANGS:
             data = lesson(lang)
@@ -90,6 +118,37 @@ class Lessons(unittest.TestCase):
         self.assertFalse(has_voice(clip(0, noise=60)))
         self.assertTrue(has_voice(clip(6000, 0.3, noise=60)))
         self.assertEqual(check_reading("te", "బస్", [], clip(0), "test")["status"], "quiet")
+
+class Models(unittest.TestCase):
+    """What the app does with an answer from Sarvam, tested with stand-in answers."""
+    def test_prism_drops_what_it_does_not_agree_with(self):
+        claims = {"టీ": ("tea", "", "a drink"), "బస్": ("boss", "", "")}
+        says = {"answers": {"english_0": {"noul": 0.97}, "meaning_0": {"noul": 0.2}, "english_1": {"noul": 0.1}}}
+        with mock.patch.object(app, "call", return_value=says):
+            self.assertEqual(app.prism(["టీ", "బస్"], "te", claims, "en"), {"టీ": ("tea", "", ""), "బస్": ("", "", "")})
+    def test_only_a_known_reason_is_shown(self):
+        for said, reason in (("Blurry.", "blurry"), ("The photo is nice", ""), (None, "")):
+            with mock.patch.object(app, "call", return_value={"choices": [{"message": {"content": said}}]}):
+                self.assertEqual(app.gemma(b"x", "te"), reason)
+        self.assertTrue(all("why_" + r in UI for r in app.REASONS))
+    def test_a_translation_that_loses_a_blank_is_not_used(self):
+        def fake(text, code):
+            return "\n".join("X " + (t.replace("{n}", "") if "challenge" in t else t) for t in text.split("\n"))
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(app, "ROOT", Path(d)), mock.patch.object(app, "sarvam_translate", fake):
+            (Path(d) / "static").mkdir()
+            left = app.translate_ui("hi")
+            self.assertIn("left_many", left)
+            shown = app.ui("hi")
+            self.assertEqual(shown["left_many"], UI["left_many"])
+            self.assertEqual(shown["back"], "X Back")
+            self.assertEqual(set(shown), set(UI))
+            with mock.patch.object(app, "sarvam_translate", side_effect=lambda t, c: t) as again:
+                app.translate_ui("hi")
+                self.assertLess(sum(len(c.args[0]) for c in again.call_args_list), 400)  # finished lines are not sent again
+    def test_saved_translations_keep_their_blanks(self):
+        for path in (Path(app.__file__).parent / "static" / "ui").glob("*.json"):
+            for k, (english, text) in json.loads(path.read_text(encoding="utf-8")).items():
+                self.assertEqual(sorted(re.findall(r"\{\w+\}", english)), sorted(re.findall(r"\{\w+\}", text)), (path.name, k))
 
 if __name__ == "__main__":
     unittest.main()
