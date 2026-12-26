@@ -1,159 +1,437 @@
 # Streetscript
 
-Learn to read an Indian script you don't know, through the words and letters you already do.
+**Learn to read the signs on your own street, in a script you don't know. Through the words and letters you already know.**
 
-## [live app](https://streetscript-oaji.onrender.com)
+[🌐 Streetscript Live](https://streetscript-oaji.onrender.com) - https://streetscript-oaji.onrender.com
 
-**https://streetscript-oaji.onrender.com**
+![Streetscript project cover](static/share.jpg)
 
-Works best on a phone. Nothing to install and no sign-up. If nobody has used it for a while, the first load can take about a minute.
+![Version 4.2](https://img.shields.io/badge/Version-4.2-blue)
+![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
+![Languages](https://img.shields.io/badge/Interface%20Languages-8-orange)
+![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 4.2.
+*Built for the Sarvam Year-End Hackathon 2026 | Track: Learn a New Skill*
 
-**Works in 8 Indian languages:** Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam and Odia. The buttons, lessons, hints and answers are in all eight, and in English. Three of them, Telugu, Kannada and Hindi, can also be learned.
+---
 
+## The idea
 
-![Four screens: choose what you can read, a new letter turning over from a sound you know, the letter that was read wrong marked on the sign, and a tea shop that opened because its sign was read](docs/screens.png)
+Moving to a new city should not mean being unable to read the street around you.
 
-## See it in 60 seconds
+A shop sign, a bus board or a clinic name might be written in a script you have never learned. But the word itself could already be familiar.
 
-1. Open **[the live app](https://streetscript-oaji.onrender.com)** and choose something you can read, such as English or Hindi.
-2. Tap **Not yet, teach me**, then the yellow button. Two symbols later you can read టీ, a tea stall sign, and the shop opens.
-3. Read it aloud, or tap **I can't talk now**.
-4. Go to **My street**, tap **Say a word** and say your name. It becomes a sign you can learn to read.
-5. Tap **Take a photo**, then **Try our sample sign**, to see a whole signboard turned into lessons.
+Streetscript uses that familiarity to teach you something new.
 
-## Why
+**The principle is simple: Known → Unknown.**
 
-Move to a new city and the shop, bus and clinic signs can be unreadable, even though many of them say words you already know.
+If you can read Hindi, you can use familiar Hindi letters and sounds to start learning Telugu. Instead of memorising an unfamiliar alphabet from scratch, you build on what you already understand.
 
-If you read Hindi, you already know that ट becomes टी. In Telugu, ట becomes టీ in the same way. Two symbols later you can read a tea stall sign: టీ is टी.
+## Try it
 
-## Known to unknown
+**[Open the live application](https://streetscript-oaji.onrender.com)**
 
-![A Hindi reader's lesson: the Telugu letter turning over from its Hindi twin, the tea shop open with the Hindi word inside, and a street where the read shops are open](docs/hindi.png)
+- Designed for mobile browsers.
+- No installation or sign-up required.
+- The first visit may take around a minute if the hosting service has been inactive.
 
-- **It starts with "What can you already read?"** English, Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam or Odia.
-- **Every new symbol comes from one you know.** Hindi readers see ट beside ట. English readers start from the sound, "t, as in tea".
-- **The first signs are words you already say**, such as bus, tea, hotel and metro.
-- **The lesson is in the language you read.** The instructions, the hints and the answers are all in it.
-- **After you read a sign, both words are lined up**, piece by piece: టీ beside टी.
-- **When two scripts only come close, it says so.** Hindi has no short "e", so मे is shown as the closest match for మె, not as the same sound.
+## A look inside
 
-A test fails if any symbol is taught without a link to something the learner already knows.
+![Streetscript application screens showing language selection, symbol lessons, reading feedback and the interactive street](docs/screens.png)
 
-## It remembers what you missed
+*Choose a familiar language, learn new symbols, read signs and watch the street come alive.*
 
-- **It shows the letter that slipped.** Read గేట్ (gate) as "kayt" and గ is marked on the sign, because that is the one you heard wrong.
-- **It only blames a letter when it is sure.** One or two letters can be marked, and only if another one was read correctly. Otherwise it says what it heard and marks nothing.
-- **The letter comes back on another sign.** That way you practise the letter, not the picture of one word. If no other sign you can read has it, the same one is used again.
-- **A letter heard wrong has to be read correctly twice** before it leaves the list. After a wrong guess, once is enough.
-- **Signs missed in the challenge lead to practice too**, with other signs. The challenge answers are never used as lessons.
+## How it works
 
-All of this stays in your browser. There is no account and no database.
+### 1. Start with a language you already know
 
-## Can you really read it?
+Choose from eight Indian languages, or English, as your familiar starting language.
 
-Knowing 25 signs by heart is not reading. So six signs, such as సేల్ (sale) and బోట్ (boat), are never taught.
+### 2. Connect a new symbol to a familiar one
 
-- The learner sees them at the start.
-- After at most seven lessons, every symbol in them has been met inside other signs. The learner then tries to read all six.
-- Wrong choices sound close, such as "gate" for "game". No answers are shown before the end. The result stays on the street and can be opened again.
+Every new symbol is introduced through a letter or sound the learner already understands.
 
-Add `/?test` to the address to make the learner try all six at the start too. A test checks that these signs never appear in a lesson and use only symbols already taught.
+### 3. Learn through everyday signs
 
-## What it does
+Lessons use familiar words such as bus, tea, hotel and metro. Each sign introduces only the symbols the learner has not encountered yet.
 
-- **Your street starts before sunrise, with every shop shut.** Read a sign and its board is painted, the shutter lifts and the morning gets a little brighter.
-- **Teaches Telugu, Kannada and Hindi**, with 25 everyday signs in each. Every sign teaches only the symbols you have not met yet.
-- **Read aloud, then tap the meaning.** The tap decides, because speech recognition can make mistakes. After a wrong reading, the app says what it sounded like and marks the letter that slipped.
-- **Photograph a sign you pass every day.** Words you already know when you hear them come first, then the new ones.
-- **Say your name, or any word**, and learn to read it in the new script.
-- **You always know where you are.** Every screen has Back, which does the same as the phone's own back button. Lessons show "Symbol 1 of 2", and the street shows how many signs are left until the challenge.
-- Every sign can also be done without a microphone.
+### 4. Read, listen and practise
 
-## How it uses Sarvam
+Read signs aloud using speech recognition, or continue without a microphone. Compare the familiar word with the new script, symbol by symbol.
 
-| Product | Job | Where in `app.py` |
-| --- | --- | --- |
-| Saaras v4 | Hears the learner read a sign | `saaras()` |
-| Bulbul v4 Flash | Says each symbol and word. Each clip is made once and stored | `bulbul()` |
-| Document AI | Reads the words in a photo of a sign | `document_ai()` |
-| Sarvam 105B Conversations | Explains what each word on the photo means, in the learner's language, and gives the same word in it if there is one | `sarvam_105b()` |
-| Prism | Checks each of those answers as a yes or no question. An answer it does not agree with is not shown | `prism()` |
-| Gemma 4 on Token Factory | When no word can be read in a photo, looks at it and picks the reason, such as too dark or too far, so the next photo works | `gemma()` |
-| Dictate | Writes down the name or word a learner says, in the script they already read | `dictate()` |
-| Sarvam Translate | Wrote the first draft of the app's own lines in eight Indian languages. Done once and saved, not on every visit | `sarvam_translate()` |
+### 5. Take learning to your own street
 
-    photo of a sign -> Document AI -> fixed rules split each word into symbols -> lesson
-                                   -> Sarvam 105B gives the meaning and the twin word
-                                      -> Prism checks the meaning, fixed rules check the twin
-                                   -> no words found: Gemma 4 says why
-    learner says a word -> silence check -> Dictate -> fixed rules spell it in the new script -> lesson
-    learner reads aloud -> silence check -> Saaras -> fixed rules compare the sounds
+Photograph a signboard or say a word, including your own name, to create additional learning material.
 
-If one of the helpers (105B, Prism or Gemma 4) fails, the lesson still works without it.
+### 6. Practise the symbols you missed
 
-Spellings, sounds and links between scripts come from fixed rules in `script_rules.py` and `lessons.py`, so no model can invent one. If a word has a character the rules do not cover, it is left out.
+When a reading goes wrong, Streetscript identifies the likely missed symbol when there is enough evidence. That symbol can return in another sign for further practice.
 
-## Can Saaras hear a wrong reading?
+## Known → Unknown in action
 
-The lesson depends on this, so it was tested first.
+![A Hindi reader's lesson connecting familiar Hindi letters to Telugu symbols, with a tea stall sign](docs/hindi.png)
 
-- 15 signs read correctly, 15 read as a similar wrong word (such as "bar" for "bus"), and 2 silent clips.
-- Saaras v4 transcribes each clip in verbatim mode. It is never told the expected word.
-- Fixed rules turn the transcript into sounds and compare it with the sign. No language model decides.
-- Go: at least 13 of 15 right readings accepted and at least 14 of 15 wrong ones caught.
+A Hindi reader sees a familiar letter beside its Telugu counterpart. The connection helps the learner approach an unfamiliar script through existing knowledge.
 
-### Results, 25 December 2026, one speaker
+The application also explains when two sounds are only approximate matches. It does not present every cross-script relationship as an exact equivalence.
 
-| Script | Right readings accepted | Wrong readings caught | Raw data |
-| --- | --- | --- | --- |
-| Telugu | 15 of 15 | 15 of 15 | [te-verbatim.json](results/te-verbatim.json) |
-| Kannada | 15 of 15 | 15 of 15 | Not published yet |
+## What makes Streetscript different?
 
-- Decision: go. Speech can help check a learner.
-- Saaras answered in 0.33 seconds on average (Telugu clips).
-- Both silent Telugu clips came back as "ఆ", so silence has to be detected separately.
+### Learning, not memorisation
 
-## Versions
+Knowing the signs shown during a lesson is not enough. Streetscript includes six signs that are never taught directly.
 
-- **4.2** Remembers the letters you miss, marks them on the sign and brings them back on another one. Letters turn over, shops open as you read, and both languages moved into Settings. Faster second visits, and the photo page now says how long Sarvam may keep a photo.
-- **4.1** Corrected the translated lines in all eight languages.
-- **4.0** Lessons in the learner's own language, five more languages to start from, ten more signs, say any word, Back on every screen and progress.
-- **3.0** Checks reading with six signs the app never teaches, before and after the lessons.
-- **2.0** Teaches every symbol through a script or sound the learner already knows.
-- **1.0** Lessons in Telugu, Kannada and Hindi, reading aloud, and photos of signs.
+After the learner has encountered the necessary symbols through other signs, they are asked to read these unseen signs.
 
-## Run it
+- The learner encounters the six signs in a reading challenge.
+- Their symbols are introduced through other signs first.
+- Wrong choices sound similar to the correct reading.
+- Answers are not revealed before the challenge ends.
+- Results remain on the street and can be reopened.
 
-Needs Python 3.9 or newer and a [Sarvam API key](https://docs.sarvam.ai). There is nothing to install.
+### Mistake-driven practice
 
-    cp .env.example .env        # paste your key after SARVAM_API_KEY=
-    python app.py sounds        # make the sounds, once
-    python app.py translate     # put the app's lines into eight languages, once
-    python app.py check         # one small live call to each Sarvam product
-    python app.py               # open http://localhost:8000
-    python -m unittest discover tests
+- The app marks the symbol that appears to have caused a reading mistake when the evidence is sufficient.
+- It avoids marking a letter when the transcript does not provide enough evidence.
+- Missed symbols can return in different signs.
+- A missed symbol must be read correctly twice before it leaves the practice list.
+- Challenge mistakes can lead to additional practice using other signs.
 
-The listening test is at http://localhost:8000/test. Its recordings stay in `clips/`, which git ignores.
+### A street that responds to learning
 
-To put it online, `render.yaml` describes the service for Render. Set `SARVAM_API_KEY` there. Online, daily limits per visitor and for everyone stop a public link from spending all the credits.
+The street begins with shops closed. As signs are read, their boards are painted, shutters open and the street becomes brighter.
+
+Learning progress is reflected in the environment rather than only in a progress bar.
+
+## Language support
+
+Streetscript supports eight Indian languages as familiar starting languages.
+
+| Language | Interface | Learn as target script |
+|---|:---:|:---:|
+| Hindi | ✓ | ✓ |
+| Telugu | ✓ | ✓ |
+| Kannada | ✓ | ✓ |
+| Marathi | ✓ | Not yet |
+| Gujarati | ✓ | Not yet |
+| Bengali | ✓ | Not yet |
+| Malayalam | ✓ | Not yet |
+| Odia | ✓ | Not yet |
+
+English is also available as a starting interface language.
+
+The interface, instructions, hints and answers are translated into the eight supported Indian languages. Telugu, Kannada and Hindi are currently available as target scripts.
+
+## Technology
+
+### Sarvam AI integrations
+
+Streetscript uses eight Sarvam products for different parts of the experience.
+
+| Product | How it is used |
+|---|---|
+| Saaras v4 | Transcribes the learner's spoken reading |
+| Bulbul v4 Flash | Generates audio for symbols and words |
+| Document AI | Extracts text from photographs of signs |
+| Sarvam 105B Conversations | Suggests meanings and familiar-language equivalents for words in photographs |
+| Prism | Checks proposed word meanings |
+| Gemma 4 via Token Factory | Helps identify why a photograph could not be read |
+| Dictate | Transcribes a word spoken by the learner |
+| Sarvam Translate | Generates the initial interface translations |
+
+### Architecture
+
+**Photograph to lesson**
+
+```text
+Sign photograph
+      |
+      v
+Sarvam Document AI
+      |
+      v
+Extracted text
+      |
+      v
+Fixed script rules
+      |
+      +----> Sarvam 105B proposes meanings
+      |                 |
+      |                 v
+      |              Prism checks meanings
+      |
+      v
+Learning material
+```
+
+**Spoken word to lesson**
+
+```text
+Learner speaks a word
+      |
+      v
+Silence check
+      |
+      v
+Sarvam Dictate
+      |
+      v
+Fixed transliteration rules
+      |
+      v
+Learning material
+```
+
+**Spoken reading to feedback**
+
+```text
+Learner reads a sign
+      |
+      v
+Silence check
+      |
+      v
+Sarvam Saaras
+      |
+      v
+Transcript
+      |
+      v
+Fixed sound comparison
+      |
+      v
+Reading feedback
+```
+
+### Why deterministic rules?
+
+The core script relationships, spellings, symbol breakdowns and sound comparisons are handled through fixed Python logic.
+
+The main files are:
+
+- `script_rules.py`
+- `lessons.py`
+
+Language models do not decide how the core teaching engine spells a word or connects two symbols. If a word contains a character the rules cannot handle, it is left out rather than silently generating an unreliable spelling.
+
+Optional AI helpers can fail without preventing the core lesson system from working.
+
+## The speech experiment
+
+Speech recognition is an important part of Streetscript. Before building the reading-checking experience, we tested whether Saaras could distinguish correct readings from similar-sounding incorrect ones.
+
+**Experiment conducted on 25 December 2026.**
+
+The experiment included:
+
+- 15 correctly read signs.
+- 15 deliberately incorrect but similar-sounding readings.
+- 2 silent recordings.
+- Saaras v4 in verbatim mode.
+- Fixed sound-comparison rules to evaluate the transcript.
+
+The expected word was not provided to Saaras.
+
+### Results
+
+| Script | Correct readings accepted | Wrong readings caught |
+|---|---:|---:|
+| Telugu | 15/15 | 15/15 |
+| Kannada | 15/15 | 15/15 |
+
+The published raw experiment data currently includes [Telugu results](results/te-verbatim.json).
+
+**Initial decision: Go.**
+
+Additional observations:
+
+- Average Saaras response time on the Telugu clips was approximately 0.33 seconds.
+- Both silent Telugu clips returned "ఆ", which showed the need for separate silence detection.
+
+This was a small preliminary experiment involving one speaker. It should not be interpreted as a general speech-recognition accuracy benchmark.
+
+## Technical stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python |
+| Frontend | HTML, CSS and JavaScript |
+| Application server | Python standard library HTTP server |
+| Learning engine | Deterministic Python rules |
+| AI services | Sarvam AI products |
+| Content | JSON-based learning data |
+| Progress | Browser storage |
+| Hosting | Render |
+
+No separate database or user account is required.
+
+## Project structure
+
+```text
+streetscript/
+│
+├── app.py
+├── lessons.py
+├── script_rules.py
+├── words.json
+├── unseen.json
+├── render.yaml
+├── requirements.txt
+├── LICENSE
+│
+├── static/
+│   ├── lesson.html
+│   ├── ui.json
+│   ├── ui/
+│   ├── fonts/
+│   └── sounds/
+│
+├── tests/
+│   ├── test_rules.py
+│   └── test_lessons.py
+│
+├── docs/
+│   ├── screens.png
+│   └── hindi.png
+│
+└── results/
+    └── te-verbatim.json
+```
+
+## Run locally
+
+### Requirements
+
+- Python 3.9 or newer
+- A Sarvam API key
+- Internet access for Sarvam API calls
+
+### Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/TaufeeqAhmad933/streetscript.git
+cd streetscript
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Create your environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Add your API key to `.env`:
+
+```env
+SARVAM_API_KEY=your_api_key_here
+```
+
+### Generate assets and run
+
+```bash
+python app.py sounds
+python app.py translate
+python app.py check
+python app.py
+```
+
+Open the application at:
+
+```text
+http://localhost:8000
+```
+
+### Run tests
+
+```bash
+python -m unittest discover tests -v
+```
+
+### Speech experiment
+
+The listening test is available at:
+
+```text
+http://localhost:8000/test
+```
+
+To rerun recordings in another Saaras mode:
+
+```bash
+python app.py rerun kn translit
+```
+
+## Deployment
+
+The application is hosted on Render.
+
+The repository includes `render.yaml` for service configuration.
+
+Set `SARVAM_API_KEY` as a secret environment variable in the Render dashboard.
+
+The public service includes daily limits per visitor and across all visitors to help control API usage.
+
+**Live application:** [https://streetscript-oaji.onrender.com](https://streetscript-oaji.onrender.com)
 
 ## Privacy
 
-Recordings and photos are sent to Sarvam to be read. This app does not store them. Sarvam's Document AI [keeps photos for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), and the app says so beside the camera button. Progress stays in the learner's browser.
+- Audio recordings are sent to Sarvam for speech recognition.
+- Photographs are sent to Sarvam Document AI for text extraction.
+- The application does not store submitted recordings or photographs in its own persistent storage.
+- Sarvam Document AI retains photographs for 45 days by default, according to its [data-retention documentation](https://docs.sarvam.ai/doc-ai/resources/data-retention).
+- Learning progress remains in the learner's browser.
+- No account or separate application database is required.
 
-## Limits
+## Limitations and next steps
 
-- The spellings still need checking by a fluent reader of each script. So do the app's lines: many machine translations were wrong and have been corrected, but no fluent reader has checked them yet. `static/ui` keeps each one beside its English line for that.
-- A spoken word is spelled by its sound, so a name may differ from the way its owner spells it.
-- Marathi, Gujarati, Bengali, Malayalam and Odia can be learned from, but not learned yet.
-- The speech test covers the first 15 signs, with one speaker reading clear words. Slow sounding out has not been measured.
-- The letter that slipped is worked out by comparing the sign with what Saaras heard, so it can only be as good as what was heard.
-- Meanings of words in a photo come from a language model and can be wrong.
-- Nobody new to a script has tried the lessons yet.
+Streetscript is a working prototype. There are areas that need further validation.
+
+- Spellings and script relationships need review by fluent readers of each script.
+- Interface translations have been corrected but have not been comprehensively reviewed by fluent speakers.
+- Only Telugu, Kannada and Hindi are currently available as target scripts.
+- The speech experiment used one speaker and a limited set of clear readings.
+- Slow, hesitant and varied-accent readings need further testing.
+- Missed-symbol detection depends on the accuracy of the speech transcript and comparison rules.
+- Word meanings suggested by language models may be incorrect.
+- The learning experience needs testing with people who are genuinely unfamiliar with the target scripts.
+
+## Version history
+
+| Version | Changes |
+|---|---|
+| 4.2 | Missed-symbol reinforcement, interactive letter transitions, street progression and photo-retention information |
+| 4.1 | Improved translations across eight languages |
+| 4.0 | Multilingual interface, more signs, personal word learning, navigation and progress |
+| 3.0 | Unseen-sign reading challenge |
+| 2.0 | Known-to-unknown symbol teaching approach |
+| 1.0 | Initial lessons, speech checking and sign photographs |
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The fonts are by Ek Type, under the SIL Open Font License (`static/fonts/LICENSE.txt`).
+The application code is released under the [MIT Licence](LICENSE).
+
+Fonts are provided by Ek Type under the SIL Open Font License. See `static/fonts/LICENSE.txt` for details.
+
+---
+
+<p align="center">
+  Streetscript
+  
+  Read a new street through a language you already know.
+  
+  [Try the live application](https://streetscript-oaji.onrender.com)
+</p>
