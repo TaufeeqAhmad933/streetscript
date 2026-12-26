@@ -56,8 +56,8 @@
 "तुम्ही आधीच काय वाचू शकता?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"स्ट्रीटस्क्रिप्ट तुम्हाला नवीन लिपी शिकवण्यासाठी तुम्हाला माहीत असलेले शब्द आणि अक्षरे वापरते."
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"तुम्हाला माहीत असलेल्या अक्षरांमधून स्ट्रीटस्क्रिप्ट नवीन लिपीतल्या पाट्या वाचायला शिकवते."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "यासाठी तुम्ही {lang} मधली फक्त {n} अक्षरे शिकलात. ऐकण्यासाठी रंगवलेल्या पाटीवर टॅप करा."
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. दोन अक्षरे शिका आणि लाल पाटी वाचा."
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. दोन अक्षरे शिका आणि पहिले दुकान उघडा."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "आता पाटी वाचा"
-],
-"prev": [
-"Previous",
-"मागील"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "आमची नमुना पाटी वापरून पाहा"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"तुमचा फोटो वाचण्यासाठी सर्व्हमकडे जाईल. स्ट्रीटस्क्रिप्ट तो ठेवत नाही."
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"तुमचा फोटो वाचण्यासाठी सर्वमकडे जातो. सर्वम तो 45 दिवसांपर्यंत ठेवू शकते. स्ट्रीटस्क्रिप्ट तो ठेवत नाही. फोटोत चेहरे आणि गाडीचे नंबर येऊ देऊ नका."
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{lang} अशा प्रकारे {now} लिहितो, तुम्हाला {from} कडून माहीत आहे. काहीही न जोडता, ते एक लहान {b} वाहून नेते, {a} नाही."
+],
+"settings": [
+"Settings",
+"सेटिंग्ज"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"चुकलेल्या 1 अक्षराचा सराव करा"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"चुकलेल्या {n} अक्षरांचा सराव करा"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"ते “{word}” असे ऐकू आले. {now} पुन्हा पाहा."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"ते “{word}” असे ऐकू आले. {now} आणि {b} पुन्हा पाहा."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"आधी {now} चुकले होते. या वेळी तुम्ही बरोबर वाचले."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"तुमचा आवाज तपासण्यासाठी सर्वमकडे जातो. स्ट्रीटस्क्रिप्ट तो ठेवत नाही."
 ]
 }

@@ -6,13 +6,13 @@
   python app.py check                one small live call to each Sarvam product, to see that all of them answer
   python app.py rerun kn translit    send saved test clips again in another Saaras mode
 """
-import array, base64, difflib, io, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request, uuid, wave
+import array, base64, difflib, gzip, hashlib, io, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request, uuid, wave
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from lessons import BASE, KNOWN, LANGS, UI, bridge_word, describe_all, key, lesson, readable, sounds, split, spoken, words_in
-from script_rules import fold, friendly, heard
+from script_rules import fold, friendly, heard, slips
 
 ROOT = Path(__file__).parent
 WORDS = json.loads((ROOT / "words.json").read_text(encoding="utf-8"))
@@ -22,9 +22,10 @@ API = os.environ.get("SARVAM_API", "https://api.sarvam.ai")
 TTS_URL = os.environ.get("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech")
 HOST = os.environ.get("HOST", "127.0.0.1")
 LOCAL = HOST in ("127.0.0.1", "localhost")
-FILES = {"/": ("lesson.html", "text/html"), "/fonts/ui.woff2": ("fonts/ui.woff2", "font/woff2"),
+FILES = {"/": ("lesson.html", "text/html"), "/share.jpg": ("share.jpg", "image/jpeg"), "/fonts/ui.woff2": ("fonts/ui.woff2", "font/woff2"),
          **{f"/sample-{c}.jpg": (f"sample-{c}.jpg", "image/jpeg") for c in LANGS},
          **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or")}}
+OURS = {lang: {w[lang]: w["id"] for w in WORDS} for lang in LANGS}  # signs whose English word needs no model
 # action: (for everyone, for one visitor) per day.
 LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80), "say": (200, 15)}  # keeps a public link from spending all the credits
 
@@ -108,7 +109,8 @@ def sarvam_105b(words, text, lang, known):
     own = KNOWN[known if known != "en" else "hi"]
     ask = (f"These {LANGS[lang]} words were read from a photo of a street sign in India. For each word give:\n"
            "sign: the word exactly as written.\n"
-           "english: the English word, only if the sign is an English word written in this script. Otherwise empty.\n"
+           "english: the English word, if the sign is an English word written in this script, such as tea, bus or hotel. "
+           f"Give it even when {own} uses the same word. Otherwise empty.\n"
            f"twin: the {own} word that sounds almost the same and means the same, in {own} script. Names count. Otherwise empty.\n"
            f"meaning: what it means in simple {KNOWN[known]}, 4 words at most. For a name, say what it names. If unsure, empty.\n\n"
            f"Words: {json.dumps(words, ensure_ascii=False)}\nWhole sign: {json.dumps(text[:600], ensure_ascii=False)}")
@@ -221,19 +223,25 @@ def bulbul(text, lang):
     return base64.b64decode(out["audios"][0])
 
 
-sound_lock = threading.Lock()
+sound_lock, making = threading.Lock(), {}
 
 
 def sound(lang, text, visitor=None):
-    """One stored clip. It is made the first time and never paid for again."""
+    """One stored clip. It is made the first time and never paid for again. Making one never holds up another."""
     path = ROOT / "static" / "sounds" / lang / f"{key(text)}.wav"
-    with sound_lock:
-        if not path.exists():
-            if visitor and text not in sounds(lang) and not allowed("sound", visitor):
-                raise RuntimeError("Today's limit for new sounds is used up")
-            data = bulbul(text, lang)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
+    if not path.exists():
+        with sound_lock:
+            mine = making.setdefault(path, threading.Lock())
+        with mine:
+            if not path.exists():
+                if visitor and text not in sounds(lang) and not allowed("sound", visitor):
+                    raise RuntimeError("Today's limit for new sounds is used up")
+                data = bulbul(text, lang)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                part = path.with_suffix(".part")
+                part.write_bytes(data)
+                part.replace(path)  # nobody can read half a clip
+        making.pop(path, None)
     return path.read_bytes()
 
 
@@ -270,6 +278,10 @@ def allowed(action, visitor):
         return True
 
 
+def only(text, lang):
+    return "".join(c for c in text if BASE[lang] <= ord(c) < BASE[lang] + 0x80)
+
+
 def check_reading(lang, sign, also, wav, visitor, known="en"):
     if not has_voice(wav):
         return {"status": "quiet"}
@@ -280,7 +292,9 @@ def check_reading(lang, sign, also, wav, visitor, known="en"):
         return {"status": "quiet"}
     english = next((w["also"] for w in WORDS if w[lang] == sign), [])
     own = bridge_word("".join(c for c in text if c.isalpha() or ord(c) > 0x900), known) if known != "en" else ""
-    return {"status": "right" if heard(text, [sign, *english, *also]) else "wrong", "sounds": own or friendly(text), "seconds": secs}
+    if heard(text, [sign, *english, *also]):
+        return {"status": "right", "sounds": own or friendly(text), "seconds": secs}
+    return {"status": "wrong", "sounds": own or friendly(text), "slips": slips(split(sign), split(only(text, lang))), "seconds": secs}
 
 
 def read_photo(lang, known, jpg, visitor):
@@ -308,6 +322,7 @@ def read_photo(lang, known, jpg, visitor):
     symbols, out = {}, []
     for w in words:
         english, twin, meaning = meanings.get(w, ("", "", ""))
+        english = english or OURS[lang].get(w, "")
         twin = twin if known != "en" and same_word(w, twin, known) else ""
         out.append({"sign": w, "parts": describe_all(w, symbols, known), "english": english, "meaning": meaning,
                     "familiar": bool(english or twin),  # the learner knows this word already, only the letters are new
@@ -384,10 +399,27 @@ def check_products():
     print("All 8 products answered." if not bad else f"{bad} of 8 need a look.")
 
 
+MONTH = 30 * 86400  # fonts, pictures and sounds. Their addresses carry a version, so a corrected one is fetched at once
+
+
 class Handler(BaseHTTPRequestHandler):
-    def send(self, code, data, kind="application/json"):
+    def send(self, code, data, kind="application/json", keep=0):
+        """keep: how many seconds a browser may use its copy without asking. After that, an unchanged file is not sent again."""
         body = data if isinstance(data, bytes) else json.dumps(data, ensure_ascii=False).encode()
-        self.send_response(code)
+        if self.command == "GET" and code == 200:
+            tag = f'"{hashlib.sha1(body).hexdigest()[:16]}"'
+            same = tag in (self.headers.get("If-None-Match") or "").replace("W/", "")
+            self.send_response(304 if same else 200)
+            self.send_header("ETag", tag)
+            self.send_header("Cache-Control", f"public, max-age={keep}" if keep else "no-cache")
+            if same:
+                return self.end_headers()
+            if kind.startswith(("text", "application")) and "gzip" in (self.headers.get("Accept-Encoding") or ""):
+                body = gzip.compress(body, 6)
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+        else:
+            self.send_response(code)
         self.send_header("Content-Type", kind + ("; charset=utf-8" if kind.startswith(("text", "app")) else ""))
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -402,14 +434,14 @@ class Handler(BaseHTTPRequestHandler):
         text = parse_qs(urlparse(self.path).query).get("text", [""])[0]
         if path in FILES:
             name, kind = FILES[path]
-            return self.send(200, (ROOT / "static" / name).read_bytes(), kind)
+            return self.send(200, (ROOT / "static" / name).read_bytes(), kind, 0 if path == "/" else MONTH)
         if path == "/ui":
             return self.send(200, ui(self.known("")))
         if path == "/lesson" and lang in LANGS:
             return self.send(200, lesson(lang, self.known(lang)))
         if path == "/sound" and lang in LANGS and readable(text, lang) and len(split(text)) <= 12:
             try:
-                return self.send(200, sound(lang, text, self.visitor()), "audio/wav")
+                return self.send(200, sound(lang, text, self.visitor()), "audio/wav", MONTH)
             except Exception as e:
                 print("Sound failed:", e, flush=True)
                 return self.send(502, {"error": "Sound is unavailable right now"})
@@ -454,7 +486,8 @@ class Handler(BaseHTTPRequestHandler):
         return k if k in KNOWN and BASE.get(k) != BASE.get(lang, 0) else "en"
 
     def visitor(self):
-        return self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
+        """Cloudflare, in front of Render, writes this address itself. A visitor can put anything in X-Forwarded-For."""
+        return (self.headers.get("CF-Connecting-IP") or self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[-1]).strip()
 
     def body(self, most):
         size = int(self.headers.get("Content-Length", 0))

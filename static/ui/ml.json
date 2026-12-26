@@ -56,8 +56,8 @@
 "നിങ്ങൾക്ക് ഇതിനകം എന്തൊക്കെ വായിക്കാൻ കഴിയും?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"ഒരു പുതിയ ലിപി പഠിപ്പിക്കാൻ നിങ്ങൾക്കറിയാവുന്ന വാക്കുകളും അക്ഷരങ്ങളും Streetscript ഉപയോഗിക്കുന്നു."
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"നിങ്ങൾക്കറിയാവുന്ന അക്ഷരങ്ങളിലൂടെ പുതിയ ലിപിയിലെ ബോർഡുകൾ വായിക്കാൻ സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് പഠിപ്പിക്കുന്നു."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "ഇതിനായി നിങ്ങൾ {lang} ലിപിയിലെ {n} അക്ഷരങ്ങൾ മാത്രമാണ് പഠിച്ചത്. കേൾക്കാൻ നിറമുള്ള ബോർഡിൽ ടാപ്പ് ചെയ്യുക."
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"ഇവയിൽ നിങ്ങൾക്ക് അറിയാവുന്ന വാക്കുകളാണ്. രണ്ട് അക്ഷരം പഠിച്ചാൽ ചുവന്ന ബോർഡ് വായിക്കാം."
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"ഇവയിൽ നിങ്ങൾക്ക് അറിയാവുന്ന വാക്കുകളാണ്. രണ്ട് അക്ഷരം പഠിച്ച് ആദ്യത്തെ കട തുറക്കൂ."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "ഇനി ബോർഡ് വായിക്കുക"
-],
-"prev": [
-"Previous",
-"മുമ്പത്തെ"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "ഞങ്ങളുടെ സാമ്പിൾ ബോർഡ് പരീക്ഷിച്ചുനോക്കൂ"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"നിങ്ങളുടെ ഫോട്ടോ വായിക്കാൻ സർവത്തിലേക്ക് പോകുന്നു. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് അത് സൂക്ഷിക്കുന്നില്ല."
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"നിങ്ങളുടെ ഫോട്ടോ വായിക്കാൻ സർവത്തിലേക്ക് പോകുന്നു. സർവം അത് 45 ദിവസം വരെ സൂക്ഷിച്ചേക്കാം. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് അത് സൂക്ഷിക്കുന്നില്ല. മുഖങ്ങളും വണ്ടിനമ്പറുകളും ഫോട്ടോയിൽ വരാതെ നോക്കുക."
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{lang} എങ്ങനെയാണ് {now} എഴുതുന്നത് എന്ന് {from} ൽ നിന്ന് നിങ്ങൾക്ക് അറിയാമല്ലോ. ഇതിൽ കൂടുതലായി ഒന്നും ചേർത്തിട്ടില്ലെങ്കിൽ, ഇതിന് {a} അല്ല, ഒരു ചെറിയ {b} ആണ് ഉള്ളത്."
+],
+"settings": [
+"Settings",
+"ക്രമീകരണങ്ങൾ"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"തെറ്റിയ 1 അക്ഷരം പരിശീലിക്കുക"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"തെറ്റിയ {n} അക്ഷരങ്ങൾ പരിശീലിക്കുക"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"അത് “{word}” എന്നാണ് കേട്ടത്. {now} വീണ്ടും നോക്കുക."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"അത് “{word}” എന്നാണ് കേട്ടത്. {now}, {b} എന്നിവ വീണ്ടും നോക്കുക."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"മുമ്പ് {now} തെറ്റിയിരുന്നു. ഇത്തവണ ശരിയായി വായിച്ചു."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"നിങ്ങളുടെ ശബ്ദം പരിശോധിക്കാൻ സർവത്തിലേക്ക് പോകുന്നു. സ്ട്രീറ്റ്സ്ക്രിപ്റ്റ് അത് സൂക്ഷിക്കുന്നില്ല."
 ]
 }

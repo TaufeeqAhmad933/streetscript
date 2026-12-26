@@ -3,6 +3,7 @@
 Rules cannot invent a spelling, which a transliteration model can.
 These Indian scripts share one Unicode layout, so one table covers them all.
 """
+import difflib
 import re
 
 BLOCKS = (0x0900, 0x0980, 0x0A80, 0x0B00, 0x0C00, 0x0C80, 0x0D00)  # Devanagari, Bengali, Gujarati, Odia, Telugu, Kannada, Malayalam
@@ -102,3 +103,35 @@ def heard(transcript, accepted):
 
     parts = [p for p in re.split(r"[\s,.!?|\u0964]+", transcript) if fold(p)]
     return bool(parts) and (ok("".join(parts)) or all(ok(p) for p in parts))
+
+
+def plain(sym):
+    """What a symbol sounds like, without the differences that are only spelling."""
+    out = ""
+    for ch in sym:
+        base = next((b for b in BLOCKS if b <= ord(ch) < b + 0x80), None)
+        off = ord(ch) - base if base is not None else None
+        if off == VIRAMA:
+            out += "-"
+        elif off == ANUSVARA:
+            out += "n"
+        else:
+            out += CONSONANTS.get(off) or VOWELS.get(off) or ("+" + SIGNS[off] if off in SIGNS else "")
+    return re.sub(r"([a-z])\1+", r"\1", out)
+
+
+def slips(sign, said):
+    """Which symbols of the sign were read as something else.
+
+    Only a clear answer is given: one or two symbols, with at least one other read correctly. Otherwise nothing is blamed.
+    """
+    a, b = [plain(s) for s in sign], [plain(s) for s in said]
+    wrong = set()
+    for kind, i, j, k, m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if kind in ("replace", "delete"):
+            wrong |= set(range(i, j))
+        elif kind == "insert":
+            if any(x[:1].isalpha() for x in b[k:m]):
+                return []  # a whole letter too many, as in "TV" for "tea". No symbol on the sign is to blame
+            wrong.add(i - 1)  # a mark too many: the letter before it was read with something added
+    return sorted(wrong) if b and len(wrong) <= 2 and len(wrong) < len(a) else []

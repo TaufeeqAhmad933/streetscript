@@ -56,8 +56,8 @@
 "તમે પહેલેથી જ શું વાંચી શકો છો?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"સ્ટ્રીટસ્ક્રિપ્ટ તમને નવી સ્ક્રિપ્ટ શીખવવા માટે તમે જાણો છો તે શબ્દો અને અક્ષરોનો ઉપયોગ કરે છે."
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"તમે જાણો છો તે અક્ષરોથી સ્ટ્રીટસ્ક્રિપ્ટ તમને નવી લિપિનાં બોર્ડ વાંચતાં શીખવે છે."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "આ માટે તમે {lang} લિપિના ફક્ત {n} અક્ષર શીખ્યા. સાંભળવા માટે રંગેલા બોર્ડ પર ટેપ કરો."
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"તેમાં તમે પહેલેથી જાણો છો એવા શબ્દો છે. બે અક્ષર શીખો અને લાલ બોર્ડ વાંચો."
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"તેમાં તમે પહેલેથી જાણો છો એવા શબ્દો છે. બે અક્ષર શીખો અને પહેલી દુકાન ખોલો."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "હવે બોર્ડ વાંચો"
-],
-"prev": [
-"Previous",
-"પહેલાનું"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "અમારું નમૂનાનું બોર્ડ અજમાવો"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"તમારો ફોટો વાંચવા માટે સર્વમ પાસે જાય છે. સ્ટ્રીટસ્ક્રિપ્ટ તેને રાખતું નથી."
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"તમારો ફોટો વાંચવા માટે સર્વમ પાસે જાય છે. સર્વમ તેને 45 દિવસ સુધી રાખી શકે છે. સ્ટ્રીટસ્ક્રિપ્ટ તેને રાખતું નથી. ફોટામાં ચહેરા અને ગાડીના નંબર ન આવવા દો."
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "આ રીતે {lang} લખે છે {now} તમે {from} થી જાણો છો. કંઈપણ ઉમેર્યા વિના, તે ટૂંકા {b} ને વહન કરે છે, {a} ને નહીં."
+],
+"settings": [
+"Settings",
+"સેટિંગ્સ"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"ચૂકી ગયેલા 1 અક્ષરનો અભ્યાસ કરો"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"ચૂકી ગયેલા {n} અક્ષરોનો અભ્યાસ કરો"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"તે “{word}” જેવું સંભળાયું. {now} ફરી જુઓ."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"તે “{word}” જેવું સંભળાયું. {now} અને {b} ફરી જુઓ."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"પહેલાં {now} માં ભૂલ થઈ હતી. આ વખતે તમે સાચું વાંચ્યું."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"તમારો અવાજ તપાસવા માટે સર્વમ પાસે જાય છે. સ્ટ્રીટસ્ક્રિપ્ટ તેને રાખતું નથી."
 ]
 }

@@ -56,8 +56,8 @@
 "ನೀವು ಈಗಾಗಲೇ ಏನು ಓದಬಲ್ಲಿರಿ?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"ನಿಮಗೆ ಗೊತ್ತಿರುವ ಪದಗಳು ಮತ್ತು ಅಕ್ಷರಗಳಿಂದಲೇ ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ನಿಮಗೆ ಹೊಸ ಲಿಪಿಯನ್ನು ಕಲಿಸುತ್ತದೆ."
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"ನಿಮಗೆ ಗೊತ್ತಿರುವ ಅಕ್ಷರಗಳ ಮೂಲಕ ಹೊಸ ಲಿಪಿಯ ಬೋರ್ಡ್‌ಗಳನ್ನು ಓದಲು ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಕಲಿಸುತ್ತದೆ."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "ಇದಕ್ಕೆ ನೀವು {lang} ಲಿಪಿಯ {n} ಅಕ್ಷರಗಳನ್ನು ಮಾತ್ರ ಕಲಿತಿರಿ. ಕೇಳಲು ಬಣ್ಣದ ಬೋರ್ಡ್ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ."
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"ಇವುಗಳಲ್ಲಿ ನಿಮಗೆ ಈಗಾಗಲೇ ಗೊತ್ತಿರುವ ಪದಗಳಿವೆ. ಎರಡು ಅಕ್ಷರ ಕಲಿತರೆ ಕೆಂಪು ಬೋರ್ಡ್ ಓದಬಲ್ಲಿರಿ."
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"ಇವುಗಳಲ್ಲಿ ನಿಮಗೆ ಈಗಾಗಲೇ ಗೊತ್ತಿರುವ ಪದಗಳಿವೆ. ಎರಡು ಅಕ್ಷರ ಕಲಿತು ಮೊದಲ ಅಂಗಡಿ ತೆರೆಯಿರಿ."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "ಈಗ ಬೋರ್ಡ್ ಓದಿ"
-],
-"prev": [
-"Previous",
-"ಹಿಂದಿನದು"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "ನಮ್ಮ ಮಾದರಿ ಬೋರ್ಡ್ ಪ್ರಯತ್ನಿಸಿ"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಓದಲು ಸರ್ವಮ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ."
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಓದಲು ಸರ್ವಮ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಸರ್ವಮ್ ಅದನ್ನು 45 ದಿನಗಳವರೆಗೆ ಇಟ್ಟುಕೊಳ್ಳಬಹುದು. ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ. ಮುಖಗಳು ಮತ್ತು ವಾಹನದ ನಂಬರ್ ಫೋಟೋದಲ್ಲಿ ಬರದಂತೆ ನೋಡಿ."
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{lang} ಹೇಗೆ ಬರೆಯುತ್ತದೆ {now} ನಿಮಗೆ {from} ನಿಂದ ತಿಳಿದಿದೆ. ಏನನ್ನೂ ಸೇರಿಸದೆ, ಇದು ಸಣ್ಣ {b} ಅನ್ನು ಹೊಂದಿದೆ, {a} ಅಲ್ಲ."
+],
+"settings": [
+"Settings",
+"ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"ತಪ್ಪಿದ 1 ಅಕ್ಷರ ಅಭ್ಯಾಸ ಮಾಡಿ"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"ತಪ್ಪಿದ {n} ಅಕ್ಷರಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"ಅದು “{word}” ಎಂದು ಕೇಳಿಸಿತು. {now} ಅನ್ನು ಮತ್ತೆ ನೋಡಿ."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"ಅದು “{word}” ಎಂದು ಕೇಳಿಸಿತು. {now} ಮತ್ತು {b} ಅನ್ನು ಮತ್ತೆ ನೋಡಿ."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"ಮೊದಲು {now} ತಪ್ಪಿತ್ತು. ಈ ಬಾರಿ ಸರಿಯಾಗಿ ಓದಿದ್ದೀರಿ."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"ನಿಮ್ಮ ಮಾತನ್ನು ಪರಿಶೀಲಿಸಲು ಸರ್ವಮ್‌ಗೆ ಹೋಗುತ್ತದೆ. ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ."
 ]
 }

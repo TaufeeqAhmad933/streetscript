@@ -56,8 +56,8 @@
 "మీరు ఇప్పటికే ఏమి చదవగలరు?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"మీకు తెలిసిన పదాలు, అక్షరాలతోనే స్ట్రీట్‌స్క్రిప్ట్ మీకు కొత్త లిపి నేర్పుతుంది."
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"మీకు తెలిసిన అక్షరాలతోనే కొత్త లిపిలోని బోర్డులు చదవడం స్ట్రీట్‌స్క్రిప్ట్ నేర్పుతుంది."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "దీనికి మీరు {lang} లిపిలో {n} అక్షరాలే నేర్చుకున్నారు. వినడానికి రంగు వేసిన బోర్డును నొక్కండి."
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"వీటిలో మీకు ఇప్పటికే తెలిసిన పదాలే ఉన్నాయి. రెండు అక్షరాలు నేర్చుకుంటే ఎర్ర బోర్డు చదవగలరు."
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"వీటిలో మీకు ఇప్పటికే తెలిసిన పదాలే ఉన్నాయి. రెండు అక్షరాలు నేర్చుకుని మొదటి దుకాణం తెరవండి."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "ఇప్పుడు బోర్డు చదవండి"
-],
-"prev": [
-"Previous",
-"మునుపటి"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "మా నమూనా బోర్డును ప్రయత్నించండి"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"మీ ఫోటో చదవడానికి సర్వమ్‌కు వెళుతుంది. స్ట్రీట్‌స్క్రిప్ట్ దానిని ఉంచదు."
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"మీ ఫోటో చదవడానికి సర్వమ్‌కు వెళుతుంది. సర్వమ్ దాన్ని 45 రోజుల వరకు ఉంచవచ్చు. స్ట్రీట్‌స్క్రిప్ట్ దాన్ని ఉంచదు. ముఖాలు, బండి నంబర్లు ఫోటోలో రాకుండా చూడండి."
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{lang} ఇలా {now} ను వ్రాస్తుంది, మీకు {from} నుండి తెలుసు. ఏమీ జోడించకుండా, ఇది చిన్న {b} ని కలిగి ఉంటుంది, {a} ని కాదు."
+],
+"settings": [
+"Settings",
+"సెట్టింగ్‌లు"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"తప్పిన 1 అక్షరం సాధన చేయండి"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"తప్పిన {n} అక్షరాలు సాధన చేయండి"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"అది “{word}” లాగా వినిపించింది. {now} ను మళ్ళీ చూడండి."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"అది “{word}” లాగా వినిపించింది. {now}, {b} ను మళ్ళీ చూడండి."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"ముందు {now} దగ్గర తప్పింది. ఈసారి సరిగ్గా చదివారు."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"మీ మాట సరిచూడటానికి సర్వమ్‌కు వెళుతుంది. స్ట్రీట్‌స్క్రిప్ట్ దాన్ని ఉంచుకోదు."
 ]
 }

@@ -56,8 +56,8 @@
 "আপনি ইতিমধ্যে কী পড়তে পারেন?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"আপনি যে শব্দ আর অক্ষর জানেন, স্ট্রিটস্ক্রিপ্ট তা দিয়েই আপনাকে নতুন লিপি শেখায়।"
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"আপনার চেনা অক্ষর দিয়েই স্ট্রিটস্ক্রিপ্ট আপনাকে নতুন লিপির সাইনবোর্ড পড়তে শেখায়।"
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "এর জন্য আপনি {lang} লিপির মাত্র {n}টি অক্ষর শিখেছেন। শুনতে রং করা সাইনবোর্ডে ট্যাপ করুন।"
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"এগুলোতে আপনার চেনা শব্দই আছে। দুটি অক্ষর শিখুন, লাল সাইনবোর্ডটি পড়তে পারবেন।"
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"এগুলোতে আপনার চেনা শব্দই আছে। দুটি অক্ষর শিখুন আর প্রথম দোকানটি খুলুন।"
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "এবার সাইনবোর্ডটি পড়ুন"
-],
-"prev": [
-"Previous",
-"আগের"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "আমাদের নমুনা সাইনবোর্ড দেখুন"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"আপনার ছবিটি পড়ার জন্য সর্বমের কাছে যাবে। স্ট্রিটস্ক্রিপ্ট এটি রাখে না।"
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"আপনার ছবিটি পড়ার জন্য সর্বমের কাছে যায়। সর্বম এটি 45 দিন পর্যন্ত রাখতে পারে। স্ট্রিটস্ক্রিপ্ট এটি রাখে না। ছবিতে কারও মুখ বা গাড়ির নম্বর যেন না আসে।"
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{from} লিপির {now} {lang} লিপিতে এভাবে লেখা হয়। কিছু না জুড়লে এতে {a} নয়, ছোট {b} শোনা যায়।"
+],
+"settings": [
+"Settings",
+"সেটিংস"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"ভুল হওয়া 1টি অক্ষর অনুশীলন করুন"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"ভুল হওয়া {n}টি অক্ষর অনুশীলন করুন"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"“{word}”-এর মতো শোনাল। {now} আবার দেখুন।"
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"“{word}”-এর মতো শোনাল। {now} আর {b} আবার দেখুন।"
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"আগে {now} ভুল হয়েছিল। এবার ঠিক পড়েছেন।"
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"আপনার কথা যাচাইয়ের জন্য সর্বমের কাছে যায়। স্ট্রিটস্ক্রিপ্ট তা রাখে না।"
 ]
 }

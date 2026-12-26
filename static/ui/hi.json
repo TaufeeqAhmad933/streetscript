@@ -56,8 +56,8 @@
 "आप पहले से क्या पढ़ सकते हैं?"
 ],
 "ask_p": [
-"Streetscript uses the words and letters you know to teach you a new script.",
-"आप जो शब्द और अक्षर जानते हैं, स्ट्रीटस्क्रिप्ट उन्हीं से आपको नई लिपि सिखाता है।"
+"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
+"स्ट्रीटस्क्रिप्ट आपको नई लिपि के बोर्ड पढ़ना सिखाता है, उन अक्षरों से जो आप पहले से जानते हैं।"
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -156,8 +156,8 @@
 "इसके लिए आपने {lang} के बस {n} अक्षर सीखे। सुनने के लिए किसी रंगे हुए बोर्ड पर टैप करें।"
 ],
 "start_en": [
-"They are full of words you already know. Learn two symbols and you can read the red one.",
-"इनमें वे शब्द हैं जो आप पहले से जानते हैं। दो अक्षर सीखें और लाल बोर्ड पढ़ लें।"
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"इनमें वे शब्द हैं जो आप पहले से जानते हैं। दो अक्षर सीखें और पहली दुकान खोलें।"
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
@@ -242,10 +242,6 @@
 "now_read": [
 "Now read the sign",
 "अब बोर्ड पढ़ें"
-],
-"prev": [
-"Previous",
-"पिछला"
 ],
 "hear": [
 "Hear it",
@@ -340,8 +336,8 @@
 "हमारा नमूना बोर्ड आज़माएँ"
 ],
 "ph_priv": [
-"Your photo goes to Sarvam to be read. Streetscript does not keep it.",
-"आपकी फ़ोटो पढ़ने के लिए सर्वम को भेजी जाती है। स्ट्रीटस्क्रिप्ट इसे नहीं रखता है।"
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"आपकी फ़ोटो पढ़ने के लिए सर्वम को भेजी जाती है। सर्वम इसे 45 दिन तक रख सकता है। स्ट्रीटस्क्रिप्ट इसे नहीं रखता। फ़ोटो में चेहरे और गाड़ी के नंबर न आने दें।"
 ],
 "ph_file": [
 "That file could not be opened. Choose a JPEG or PNG photo.",
@@ -614,5 +610,33 @@
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
 "{from} का {now} {lang} में ऐसे लिखा जाता है। कुछ न जोड़ने पर इसमें {a} नहीं, छोटा {b} सुनाई देता है।"
+],
+"settings": [
+"Settings",
+"सेटिंग्स"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"छूटे हुए 1 अक्षर का अभ्यास करें"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"छूटे हुए {n} अक्षरों का अभ्यास करें"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"यह “{word}” जैसा सुनाई दिया। {now} को फिर से देखें।"
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"यह “{word}” जैसा सुनाई दिया। {now} और {b} को फिर से देखें।"
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"पहले {now} में गलती हुई थी। इस बार आपने सही पढ़ा।"
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"आपकी आवाज़ जाँच के लिए सर्वम के पास जाती है। स्ट्रीटस्क्रिप्ट उसे नहीं रखता।"
 ]
 }

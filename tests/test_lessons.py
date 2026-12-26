@@ -1,11 +1,12 @@
-import array, io, json, math, random, re, sys, tempfile, unittest, wave
+import array, io, json, math, random, re, sys, tempfile, threading, time, unittest, urllib.error, urllib.request, wave
+from http.server import ThreadingHTTPServer
 from unittest import mock
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app
 from app import check_reading, has_voice, same_word
-from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, WORDS, bridge_word, describe_all, lesson, readable, spoken, words_in
-from script_rules import fold
+from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, WORDS, bridge_word, describe_all, lesson, readable, split, spoken, words_in
+from script_rules import fold, slips
 
 def clip(level, seconds=1.0, noise=0):
     rng = random.Random(1)
@@ -162,6 +163,82 @@ class Models(unittest.TestCase):
         for path in (Path(app.__file__).parent / "static" / "ui").glob("*.json"):
             for k, (english, text) in json.loads(path.read_text(encoding="utf-8")).items():
                 self.assertEqual(sorted(re.findall(r"\{\w+\}", english)), sorted(re.findall(r"\{\w+\}", text)), (path.name, k))
+
+class Slips(unittest.TestCase):
+    """Which letter was read wrong. A wrong answer here would teach the wrong thing, so silence is better than a guess."""
+    def slip(self, sign, said):
+        parts = split(sign)
+        return [parts[i] for i in slips(parts, split(said))]
+    def test_the_one_wrong_symbol_is_found(self):
+        for sign, said, wrong in (("టీ", "బీ", "ట"), ("టీ", "టూ", "ీ"), ("బస్", "బార్", "స"), ("గేట్", "కేట్", "గ"), ("बस", "बार", "स"), ("ಕಾಫಿ", "ಕಾಪಿ", "ಫ")):
+            self.assertEqual(self.slip(sign, said), [wrong], (sign, said))
+    def test_nothing_is_blamed_when_it_is_not_clear(self):
+        for sign, said in (("టీ", "బార్"), ("టీ", "టీవీ"), ("మెట్రో", "మీటర్"), ("బ్యాంక్", "బైక్"), ("టీ", ""), ("టీ", "టీ")):
+            self.assertEqual(self.slip(sign, said), [], (sign, said))
+    def test_a_wrong_reading_says_which_symbol(self):
+        with mock.patch.object(app, "saaras", return_value=("బీ.", 0.3)):
+            j = check_reading("te", "టీ", [], clip(6000), "test")
+        self.assertEqual((j["status"], j["slips"]), ("wrong", [0]))
+
+class Memory(unittest.TestCase):
+    def test_every_challenge_symbol_can_be_practised_on_another_sign(self):
+        for lang in LANGS:
+            data = lesson(lang)
+            early = {p for r in data["rounds"][:data["unseen"]["after"]] for p in r["parts"]}
+            can = [r for r in data["rounds"] if set(r["parts"]) <= early]
+            for r in data["unseen"]["signs"]:
+                for p in r["parts"]:
+                    self.assertTrue(any(p in c["parts"] for c in can), (lang, r["sign"], p))
+
+class Server(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown(); cls.server.server_close()
+    def get(self, path, **headers):
+        r = urllib.request.Request(f"http://127.0.0.1:{self.server.server_port}{path}", headers={k.replace("_", "-"): v for k, v in headers.items()})
+        try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(r) as a:
+                return a.status, a.headers, a.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.headers, b""
+    def test_an_unchanged_file_is_not_sent_again(self):
+        for path in ("/", "/fonts/sign-te.woff2?v=1", "/lesson?lang=te&from=hi", "/share.jpg"):
+            code, head, body = self.get(path)
+            self.assertEqual(code, 200, path)
+            self.assertTrue(body)
+            self.assertEqual(self.get(path, If_None_Match=head["ETag"])[0], 304, path)
+        self.assertIn("max-age", self.get("/fonts/ui.woff2")[1]["Cache-Control"])
+        self.assertEqual(self.get("/")[1]["Cache-Control"], "no-cache")
+    def test_a_faked_address_gets_no_extra_tries(self):
+        seen = lambda **h: app.Handler.visitor(mock.Mock(headers=h, client_address=("10.0.0.1", 1)))
+        self.assertEqual(seen(**{"CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "9.9.9.9, 1.1.1.1"}), "1.1.1.1")
+        self.assertEqual(seen(**{"X-Forwarded-For": "9.9.9.9, 1.1.1.1"}), "1.1.1.1")
+        self.assertEqual(seen(), "10.0.0.1")
+    def test_a_new_sound_never_holds_up_a_stored_one(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(app, "ROOT", Path(d)):
+            slow, made = threading.Event(), []
+            def bulbul(text, lang):
+                made.append(text); slow.wait(5); return b"new"
+            stored = Path(d) / "static/sounds/te" / (app.key("టీ") + ".wav")
+            stored.parent.mkdir(parents=True); stored.write_bytes(b"old")
+            with mock.patch.object(app, "bulbul", bulbul):
+                both = [threading.Thread(target=app.sound, args=("te", "బస్")) for _ in range(2)]
+                [t.start() for t in both]; time.sleep(0.1)
+                self.assertEqual(app.sound("te", "టీ"), b"old")
+                slow.set(); [t.join() for t in both]
+                self.assertEqual(app.sound("te", "బస్"), b"new")
+            self.assertEqual(made, ["బస్"])  # two people asked, one clip was paid for
+    def test_our_own_words_keep_their_english_name(self):
+        with mock.patch.object(app, "document_ai", return_value="టీ బస్"), mock.patch.object(app, "prism", side_effect=lambda w, l, m, k: m), \
+             mock.patch.object(app, "sarvam_105b", return_value={"టీ": ("", "टी", "चाय का प्याला")}):
+            self.assertEqual([w["english"] for w in app.read_photo("te", "en", b"", "test")["words"]], ["tea", "bus"])
+    def test_the_photo_note_says_how_long_it_is_kept(self):
+        for code in KNOWN:
+            self.assertIn("45", app.ui(code)["ph_priv"], code)
 
 if __name__ == "__main__":
     unittest.main()

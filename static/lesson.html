@@ -1,109 +1,157 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Streetscript: read the signs on your street</title>
 <meta name="description" content="Learn to read street signs in a new Indian script, through the words and letters you already know.">
 <meta name="theme-color" content="#e6eee4">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Streetscript">
+<meta property="og:title" content="Learn to read the signs on your street">
+<meta property="og:description" content="Read Hindi or English? Learn to read Telugu, Kannada or Hindi signs through the letters you already know.">
+<meta property="og:url" content="https://streetscript-oaji.onrender.com/">
+<meta property="og:image" content="https://streetscript-oaji.onrender.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of small shops at sunrise. The shops whose Telugu signs have been read are open.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23b7241d'/><path d='M7 11h18M7 17h18M7 23h11' stroke='%23ffe25a' stroke-width='3'/></svg>">
 <style>
-@font-face{font-family:SignTe;src:url(/fonts/sign-te.woff2);font-weight:700}
-@font-face{font-family:SignKn;src:url(/fonts/sign-kn.woff2);font-weight:700}
-@font-face{font-family:SignHi;src:url(/fonts/sign-hi.woff2);font-weight:700}
-@font-face{font-family:SignGu;src:url(/fonts/sign-gu.woff2);font-weight:700}
-@font-face{font-family:SignBn;src:url(/fonts/sign-bn.woff2);font-weight:700}
-@font-face{font-family:SignMl;src:url(/fonts/sign-ml.woff2);font-weight:700}
-@font-face{font-family:SignOr;src:url(/fonts/sign-or.woff2);font-weight:700}
-@font-face{font-family:UI;src:url(/fonts/ui.woff2);font-weight:100 800;font-display:swap}
+@font-face{font-family:SignTe;src:url(/fonts/sign-te.woff2?v=1);font-weight:700}
+@font-face{font-family:SignKn;src:url(/fonts/sign-kn.woff2?v=1);font-weight:700}
+@font-face{font-family:SignHi;src:url(/fonts/sign-hi.woff2?v=1);font-weight:700}
+@font-face{font-family:SignGu;src:url(/fonts/sign-gu.woff2?v=1);font-weight:700}
+@font-face{font-family:SignBn;src:url(/fonts/sign-bn.woff2?v=1);font-weight:700}
+@font-face{font-family:SignMl;src:url(/fonts/sign-ml.woff2?v=1);font-weight:700}
+@font-face{font-family:SignOr;src:url(/fonts/sign-or.woff2?v=1);font-weight:700}
+@font-face{font-family:UI;src:url(/fonts/ui.woff2?v=1);font-weight:100 800;font-display:swap}
 :lang(en){--script:UI}:lang(te){--script:SignTe}:lang(kn){--script:SignKn}:lang(hi),:lang(mr){--script:SignHi}:lang(gu){--script:SignGu}:lang(bn){--script:SignBn}:lang(ml){--script:SignMl}:lang(or){--script:SignOr}
-:root{--lime:#e6eee4;--board:#cdd8cb;--pencil:#4e6059;--dado:#1f6660;--dado-deep:#174f4a;--stripe:#7d2b24;--ink:#17302e;--yellow:#f7c51e;color-scheme:light;accent-color:var(--dado)}
-*{box-sizing:border-box}html,body{height:100%}::selection{background:var(--yellow);color:var(--ink)}
-body{margin:0;color:var(--ink);background:var(--lime);font:500 18px/1.45 UI,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-button,label{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dado :focus-visible,.dado input:focus-visible+*{outline:3px solid #fff;outline-offset:3px}
-#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:6px 20px;max-width:980px;width:100%;margin:0 auto}
-header b{font-size:20px;font-weight:750;letter-spacing:-.01em}
-header button{display:flex;align-items:center;gap:4px;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0;min-height:44px;text-align:left}
-header .back{text-decoration:none;font-weight:700;margin-left:-6px;padding-right:12px}header .back+b{display:none}
-.wall{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;padding:8px 20px 32px;gap:20px;width:100%;max-width:980px;margin:0 auto}
-h1{font-size:clamp(34px,8.6vw,64px);line-height:1.02;font-weight:780;letter-spacing:-.025em;margin:0;max-width:14ch;text-wrap:balance;font-family:UI,var(--script),system-ui,sans-serif}
-h1:not(:lang(en)){letter-spacing:0;line-height:1.25;font-size:clamp(29px,7.4vw,52px)}
+/* One list for every colour, size and gap. Yellow is what to tap, maroon is a symbol that slipped, green is what you can read. */
+:root{--lime:#e6eee4;--ink:#17302e;--card:#fff;--board:#cdd8cb;--pencil:#4e6059;--edge:#6b7f76;--dado:#1f6660;--dado-deep:#174f4a;--rule:#ffffff8c;--faint:#ffffff80;
+--yellow:#f7c51e;--yellow-lit:#ffd541;--yellow-down:#e4b313;--yellow-off:#d9c479;--pale:#fff6d3;--slip:#8c2b24;--read:#0f6a3d;
+--p-blue:#14479b;--p-black:#161616;--p-red:#b7241d;--p-gold:#ffe25a;--p-redline:#5c0d0a;--p-maroon:#5f1830;--p-brass:#f3cf7a;--p-green:#0f6a3d;--p-navy:#17479b;--p-orange:#c4281f;--lamp:#ffe3a3;--shade:rgb(23 48 46/.24);
+--sky:#33436b;--wall:#525f82;--slat:#6b7794;--line:#5a6684;--road:#3d4560;
+--t1:16px;--t2:18px;--t3:22px;--t4:30px;--t5:clamp(34px,8.6vw,56px);--out:cubic-bezier(.22,1,.36,1);--roll:cubic-bezier(.77,0,.175,1);color-scheme:light;accent-color:var(--dado)}
+*{box-sizing:border-box}html,body{height:100%;overflow-x:clip}html{-webkit-text-size-adjust:100%}::selection{background:var(--yellow);color:var(--ink)}
+body{margin:0;color:var(--ink);background:var(--lime);font:500 var(--t2)/1.45 UI,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,label,select{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,label{user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dado :focus-visible,.dado input:focus-visible+*{outline-color:var(--card);outline-style:solid;outline-width:3px;outline-offset:3px}
+#app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:max(4px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));max-width:980px;width:100%;margin:0 auto}
+header b{font-size:var(--t3);font-weight:780;letter-spacing:-.01em}
+header button{display:flex;align-items:center;gap:4px;background:none;border:0;color:inherit;font-weight:700;padding:12px 0;min-height:44px;text-align:start}
+header .back{margin-inline-start:-4px;padding-inline-end:12px}header .back+b{display:none}
+.wall{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;padding:8px 16px 32px;gap:16px;width:100%;max-width:980px;margin:0 auto}
+h1{font-size:var(--t5);line-height:1.02;font-weight:780;letter-spacing:-.025em;margin:0;max-width:14ch;text-wrap:balance;font-family:UI,var(--script),system-ui,sans-serif}
+h1:not(:lang(en)){--t5:clamp(30px,7.4vw,48px);letter-spacing:0;line-height:1.25}
 .wall p{margin:0;max-width:38ch;text-wrap:pretty;font-family:UI,var(--target),system-ui,sans-serif}
+.wall .heard{font-size:var(--t3);font-weight:700;line-height:1.35;max-width:28ch}
 
 /* Signs. A bare board is one you cannot read yet. Paint is the reward. */
-.sign{position:relative;display:grid;font:700 clamp(76px,24vw,150px)/1.2 var(--script),system-ui,sans-serif;white-space:nowrap;filter:drop-shadow(0 7px 8px rgb(23 48 46/.24))}
+.sign{position:relative;display:grid;font:700 clamp(76px,24vw,150px)/1.2 var(--script),system-ui,sans-serif;white-space:nowrap}
 .sign:lang(hi){line-height:1.35}
 .coat{grid-area:1/1;padding:.66em .42em 0;border:.045em solid transparent;border-radius:.055em;min-width:1.7em;text-align:center}
 .sign:lang(kn) .coat{padding:.5em .42em .16em}.sign:lang(hi) .coat{padding:.42em .42em .1em}
-.bare{background:var(--board);color:var(--pencil);border-color:#b3c1b1}
-.blue{background:#14479b;color:#fff;border-color:#fff;outline:.025em solid #14479b}
-.yellow{background:#f7c51e;color:#161616;border-color:#161616}
-.red{background:#b7241d;color:#ffe25a;border-color:#ffe25a;text-shadow:.03em .03em 0 #5c0d0a}
-.maroon{background:#5f1830;color:#fff;border:.045em double #f3cf7a}
-.green{background:#0f6a3d;color:#fff;border-color:#fff;outline:.025em solid #0f6a3d}
-.white{background:#fff;color:#17479b;border-color:#c4281f}
-.long{font-size:clamp(54px,16vw,116px)}.wall>.fresh{font-size:clamp(56px,17vw,96px)}.wall>.fresh.long{font-size:clamp(46px,13vw,84px)}
-.fresh .coat:last-child{animation:paint .9s cubic-bezier(.22,1,.36,1) both}
+.bare{background:var(--board);color:var(--pencil);border-color:var(--edge)}
+.blue{background:var(--p-blue);color:var(--card);border-color:var(--card);outline:.025em solid var(--p-blue)}
+.yellow{background:var(--yellow);color:var(--p-black);border-color:var(--p-black)}
+.red{background:var(--p-red);color:var(--p-gold);border-color:var(--p-gold);text-shadow:.03em .03em 0 var(--p-redline)}
+.maroon{background:var(--p-maroon);color:var(--card);border:.045em double var(--p-brass)}
+.green{background:var(--p-green);color:var(--card);border-color:var(--card);outline:.025em solid var(--p-green)}
+.white{background:var(--card);color:var(--p-navy);border-color:var(--p-orange)}
+.long{font-size:clamp(54px,16vw,116px)}
+/* The letter that slipped. An underline as well as a colour, for people who don't see the colour. */
+.coat .slip{color:var(--slip);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+
+/* The street before opening time. Reading a sign opens its shop, and every shop brings the morning closer. */
+.scene{justify-self:center;width:calc(100% + 32px);background:var(--sky);padding:24px 12px 0;border-bottom:16px solid var(--road);display:grid;justify-items:center;transition:background .8s}
+.s1{--sky:#5a628c;--wall:#6a7294;--slat:#7f88a3;--line:#6d7692;--road:#4b526c}.s2{--sky:#a7859a;--wall:#8d8397;--slat:#9c94a6;--line:#888094;--road:#5d5a6e}.s3{--sky:#e9b08c;--wall:#b39c92;--slat:#b5a79f;--line:#a1938c;--road:#706a70}
+.s4{--sky:#f4d3a2;--wall:#cbb79f;--slat:#c6b9a6;--line:#b3a693;--road:#837c78}.s5{--sky:#cfe4e6;--wall:#d6ccb4;--slat:#cdc6b2;--line:#bab39f;--road:#8d8b84}.s6{--sky:#b9e0ee;--wall:#e0d6bd;--slat:#d2cbb7;--line:#beb7a3;--road:#95938b}
+.street{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:12px 8px;max-width:760px}
+.shop{display:grid;grid-template-columns:auto;background:var(--wall);border:0;border-radius:4px 4px 0 0;padding:4px 4px 0;color:inherit;transition:background .8s,transform .2s var(--out)}
+button.shop:active{transform:scale(.97)}
+.shop .sign{font-size:clamp(27px,7.6vw,40px)}
+.door{position:relative;overflow:hidden;height:28px;margin:4px 8px 0;background:var(--lamp)}
+.door:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(var(--slat) 0 7px,var(--line) 7px 9px)}
+.done .door:before{transform:translateY(-86%)}
+.next{outline:4px solid var(--yellow);outline-offset:0;z-index:1}.next .sign{font-size:clamp(40px,11.4vw,58px)}.next .door{height:36px}
+.big{padding:8px 8px 0;max-width:100%}.big .sign{font-size:clamp(56px,17vw,96px)}.big .long{font-size:clamp(46px,13vw,84px)}
+.big .door{height:auto;min-height:92px;margin:8px 12px 0;display:grid;align-content:center;justify-items:center;padding:8px 12px;color:var(--ink)}
+.big .door:before{transform:translateY(-101%);animation:lift .9s var(--roll) .5s backwards}@keyframes lift{from{transform:none}}
+.big .coat:last-child{animation:paint .7s var(--out) both}
 @keyframes paint{from{clip-path:polygon(-5% -5%,-5% -5%,-22% 105%,-5% 105%)}to{clip-path:polygon(-5% -5%,122% -5%,105% 105%,-5% 105%)}}
+.dawn{animation:dawn 1.2s ease-out .5s backwards}@keyframes dawn{from{background:var(--was)}}
 
-.street{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 12px;max-width:760px}
-.street button{border:0;background:none;padding:0;color:inherit;border-radius:4px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
-.street button:active{transform:scale(.96)}
-.street .sign{font-size:clamp(27px,7.6vw,46px);filter:none}.street .done .sign{filter:drop-shadow(0 4px 4px rgb(23 48 46/.24))}
-
-.symbol{font:700 clamp(130px,38vw,210px)/1.35 var(--script),system-ui,sans-serif;color:var(--stripe)}
-.says{font-size:30px;font-weight:700;line-height:1.2}
-.known{color:var(--ink)}.latin{font-family:UI,system-ui,sans-serif;font-weight:760}
-.change .symbol.latin{font:760 clamp(48px,15vw,104px)/1 UI,system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink)}
-.change small{display:block;font-size:17px;font-weight:500}
-.change{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(4px,2vw,32px);width:min(100%,640px)}.change .symbol{display:grid;place-items:center;height:1.75em;font-size:clamp(58px,17.5vw,130px)}.change .symbol.latin{height:auto;min-height:clamp(101px,30.6vw,227px)}.change .symbol span{display:block}.change>*{min-width:0;overflow-wrap:anywhere}.change>span{max-width:5.4em;align-self:start;margin-top:clamp(40px,13vw,98px);font-size:17px}
-.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.parts button{background:var(--board);border:0;border-radius:4px;min-width:50px;min-height:74px;padding:7px 6px 5px;color:inherit;line-height:1.2}
-.parts i{display:block;font:700 25px/1.5 var(--script),system-ui,sans-serif;border-top:2px solid #9db09d;padding-top:4px}.parts i.latin{font:700 20px/1.5 UI,system-ui,sans-serif}
-.parts button span{display:block;font:700 34px/1.9 var(--script),system-ui,sans-serif;color:var(--stripe)}
+/* A new letter starts as the one you know, then turns over. */
+.change{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(4px,2vw,24px);width:min(100%,640px)}.change>*{min-width:0;overflow-wrap:anywhere}
+.symbol{display:grid;place-items:center;height:clamp(116px,34vw,220px);border-radius:8px;font:700 clamp(58px,17.5vw,130px)/1.35 var(--script),system-ui,sans-serif;background:var(--card);color:var(--ink)}
+.symbol span{display:block}.symbol.latin{font:780 clamp(48px,15vw,104px)/1 UI,system-ui,sans-serif;letter-spacing:-.03em}.symbol.new{background:var(--ink);color:var(--card)}
+.says{font-size:var(--t4);font-weight:700;line-height:1.2;margin-top:8px}.change small{display:block;font-size:var(--t1);margin-top:4px}
+.change>span{max-width:5.4em;font-size:var(--t1);margin-top:clamp(44px,14vw,96px)}
+.turn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;perspective:700px;border-radius:8px}
+.turn>span{position:relative;display:block;transform-style:preserve-3d;animation:turn .4s var(--out) .6s backwards}@keyframes turn{from{transform:rotateY(-180deg)}}
+.turn .symbol{backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn .symbol+.symbol{position:absolute;inset:0;transform:rotateY(180deg)}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.parts button{background:var(--board);border:3px solid transparent;border-radius:6px;min-width:52px;min-height:74px;padding:4px;color:inherit;line-height:1.2}
+.parts i{display:block;font:700 25px/1.5 var(--script),system-ui,sans-serif;border-top:2px solid var(--edge);padding-top:4px}.parts i.latin{font:700 20px/1.5 UI,system-ui,sans-serif}
+.parts button span{display:block;font:700 34px/1.9 var(--script),system-ui,sans-serif}
+.parts .slip{background:var(--card);border-color:var(--slip)}.parts .slip span{color:var(--slip)}
+.latin{font-family:UI,system-ui,sans-serif}
 
 /* The darker lower wall holds every control. */
-.dado{position:sticky;bottom:0;z-index:2;background:var(--dado);color:#fff;border-top:9px solid var(--stripe);padding:20px 20px max(26px,env(safe-area-inset-bottom))}
+.dado{position:sticky;bottom:0;z-index:2;background:var(--dado);color:var(--card);padding:16px 16px max(24px,env(safe-area-inset-bottom))}
 .dado>div{max-width:520px;margin:0 auto;display:grid;gap:12px}
-.go{background:var(--yellow);color:#161616;border:0;border-radius:6px;min-height:60px;padding:10px 18px;font-weight:750;font-size:20px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
-.go:hover{background:#ffd541}.go:active{background:#e4b313}.go:disabled{background:#d9c479;cursor:default}
-.alt{background:none;color:#fff;border:2px solid #ffffff8c;border-radius:6px;min-height:52px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:10px}
-.alt:hover{border-color:#fff;background:var(--dado-deep)}
+.go,.alt{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;border-radius:6px;padding:8px 16px;width:100%;transition:transform .12s ease-out,background .12s ease-out}
+.go{background:var(--yellow);color:var(--p-black);border:0;min-height:60px;font-weight:780;font-size:var(--t3);line-height:1.25}
+.go:active,.alt:active,.pick:active{transform:scale(.98)}.go:active{background:var(--yellow-down)}.go:disabled{background:var(--yellow-off);cursor:default}
+.alt{background:none;color:inherit;border:2px solid var(--rule);min-height:52px;line-height:1.3}
+.pick{font-family:UI,var(--script),system-ui,sans-serif;background:var(--card);color:var(--ink);border:0;border-radius:6px;min-height:60px;padding:8px;font-weight:700;line-height:1.35;transition:transform .12s ease-out}
+.pick:disabled{background:var(--faint);text-decoration:line-through;cursor:default}
+@media(hover:hover){.go:enabled:hover{background:var(--yellow-lit)}.alt:hover{border-color:currentColor;background:var(--dado-deep)}.pick:enabled:hover{background:var(--pale)}.wall .alt:hover{background:var(--card)}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.msg{margin:0;text-align:center;font-size:18px;min-height:1.45em;text-wrap:pretty}
-.msg:empty{min-height:0;margin-top:-12px}
-.pick{font-family:UI,var(--script),system-ui,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:6px;min-height:60px;padding:6px 10px;font-weight:700;font-size:19px;line-height:1.35}
-.pick:hover{background:#fff6d3}.pick:disabled{background:#ffffff80;text-decoration:line-through;cursor:default}
-.level{height:10px;background:var(--dado-deep);border-radius:5px;overflow:hidden}.level i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left}
+.msg{margin:0;text-align:center;min-height:1.45em;text-wrap:pretty}.msg:empty{min-height:0;margin-top:-12px}
+.level{height:12px;background:var(--dado-deep);border-radius:6px;overflow:hidden}.level i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
-.langs{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.langs label{display:grid;gap:4px;font-size:16px}
-select{font:650 18px UI,system-ui,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:6px;min-height:50px;padding:0 10px;width:100%;cursor:pointer}
-.group{margin:0;font-size:20px;font-weight:700}
-.same{font-size:22px;font-weight:650}.same b{font:700 30px/1.5 var(--script),system-ui,sans-serif}
-.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}.reads .pick{min-height:66px;padding:6px 4px}.reads span{font:700 21px/1.4 UI,var(--script),system-ui,sans-serif}.reads small{display:block;font:500 15px/1.2 UI,system-ui,sans-serif;color:var(--pencil)}
+.set{display:grid;gap:16px;width:min(100%,420px);text-align:start}.set label{display:grid;gap:4px;font-weight:700}.wall .set p{font-size:var(--t1)}
+select{font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:6px;min-height:52px;padding:0 12px;width:100%}
+.wall .alt{border-color:var(--edge);width:auto}
+.group{margin:0;font-size:var(--t3);font-weight:700}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.reads .pick{min-height:66px;padding:4px}.reads span{font:700 var(--t3)/1.4 UI,var(--script),system-ui,sans-serif}.reads small{display:block;font:500 var(--t1)/1.2 UI,system-ui,sans-serif;color:var(--pencil)}
 /* How far along: one block for each step. */
-.steps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-weight:650;font-size:17px}.steps i{display:block;width:22px;height:8px;border-radius:2px;background:#b3c1b1}.steps i.on{background:var(--stripe)}.steps>span:first-child{display:flex;gap:5px}
-.seen{background:none;border:2px solid var(--stripe);border-radius:6px;color:var(--stripe);font-weight:700;min-height:48px;padding:6px 18px}.seen:hover{background:#fff}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:var(--t1)}.steps i{display:block;width:22px;height:10px;border-radius:2px;border:2px solid var(--edge)}.steps i.on{background:var(--read);border-color:var(--read)}.steps>span:first-child{display:flex;gap:4px}
 svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.photo{max-width:min(100%,520px);max-height:36vh;border-radius:4px;border:8px solid #fff;filter:drop-shadow(0 7px 8px rgb(23 48 46/.24))}
-.found{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.found button{border:0;background:none;color:inherit;padding:0;border-radius:4px}
-.found .sign{font-size:40px}.found small{display:block;margin-top:8px;font-size:16px}
+.photo{max-width:min(100%,520px);max-height:36vh;border-radius:4px;border:8px solid var(--card);filter:drop-shadow(0 7px 8px var(--shade))}
+.found{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.found button{border:0;background:none;color:inherit;padding:0;border-radius:4px}
+.found .sign{font-size:40px}.found small{display:block;margin-top:8px;font-size:var(--t1)}
 .busy{animation:busy 1.2s ease-in-out infinite alternate}@keyframes busy{to{opacity:.45}}
-@media(min-width:760px){h1{max-width:24ch;font-size:56px}header .back+b{display:block}.wall{gap:24px}.street{gap:14px;max-width:820px}.street .sign{font-size:36px}}
-@media(max-height:760px){.wall{gap:13px;padding-bottom:18px}}
-@media(max-height:620px){.dado{padding:12px 20px 14px}.dado>div{gap:8px}.go{min-height:50px;font-size:18px}.alt{min-height:44px;padding:4px 8px;font-size:16px;line-height:1.25}select{min-height:42px}}
-@media(max-height:700px){.sign{font-size:clamp(60px,18vw,120px)}.wall{gap:14px;padding-bottom:20px}.symbol{font-size:clamp(96px,28vw,150px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:760px){h1{max-width:24ch}header .back+b{display:block}.wall{gap:24px}.scene{border-radius:8px;padding-top:32px}.shop .sign{font-size:36px}.next .sign{font-size:52px}.big .sign{font-size:96px}}
+@media(max-height:780px){.wall{gap:12px;padding-bottom:16px}.scene{padding-top:16px}.big .door{min-height:72px}}
+@media(max-height:700px){.sign{font-size:clamp(60px,18vw,120px)}.wall{gap:12px;padding-bottom:16px}.symbol{height:clamp(96px,27vw,150px);font-size:clamp(50px,14.5vw,90px)}.big .door{min-height:72px}}
+@media(max-height:620px){h1,h1:not(:lang(en)){font-size:28px}.wall p{font-size:var(--t1)}.dado{padding:12px 16px 12px}.dado>div{gap:8px}.go{min-height:52px;font-size:var(--t2)}.alt{min-height:44px;padding:4px 8px;font-size:var(--t1)}}
+/* Less motion: nothing moves, things only fade in. */
+@media(prefers-reduced-motion:reduce){*,:before{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.busy{animation:none!important}.big,.turn{animation:fade .3s!important}}@keyframes fade{from{opacity:.3}}
 </style></head><body><div id="app"></div>
 <script>
-const app=document.getElementById("app"),KEY="streetscript-3",player=new Audio();
+const app=document.getElementById("app"),KEY="streetscript-3",SOUNDS=1,player=new Audio();
 const TEACH=["te","kn","hi"],ENGLISH={en:"English",hi:"Hindi",te:"Telugu",kn:"Kannada",mr:"Marathi",gu:"Gujarati",bn:"Bengali",ml:"Malayalam",or:"Odia"};
 const NATIVE={en:"English",hi:"हिन्दी",te:"తెలుగు",kn:"ಕನ್ನಡ",mr:"मराठी",gu:"ગુજરાતી",bn:"বাংলা",ml:"മലയാളം",or:"ଓଡ଼ିଆ"};
 const lessons={},lines={},clash=(l,f)=>l==f||l=="hi"&&f=="mr";
-let L,lang="te",from=null,done={},checks={},round,tries,said,busy=false,found=null,shot,base=1;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&TEACH.includes(s.lang)&&ENGLISH[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done,checks}))}catch(e){}};
+let L,lang="te",from=null,done={},checks={},weak={},reads={},round,tries,said,taught=[],busy=false,found=null,shot,base=1;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&TEACH.includes(s.lang)&&ENGLISH[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{};weak=s.weak||{};reads=s.reads||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done,checks,weak,reads}))}catch(e){}};
 const mine=()=>done[lang]||(done[lang]={});
 const met=()=>new Set(Object.entries(mine()).flatMap(([id,d])=>d.photo?d.photo.parts:(L.rounds.find(r=>r.id==id)||{parts:[]}).parts));
 const fresh=r=>{const k=met();return[...new Set(r.parts)].filter(p=>!k.has(p))};
+/* What slipped. Each missed symbol waits here until it is read correctly on other signs: twice if it was heard wrong, once if it was only a wrong guess. */
+const missed=()=>weak[lang]||(weak[lang]={}),count=()=>reads[lang]||0;
+function miss(list,on,n,at=count()){const w=missed();for(const p of new Set(list))w[p]={n:Math.max(n,(w[p]||{n:0}).n),on,at}}
+function hit(r){const w=missed(),won=[];reads[lang]=count()+1;
+  for(const p of new Set(r.parts)){const d=w[p];if(!d||d.on==r.id)continue;if(--d.n<1){delete w[p];won.push(p)}else Object.assign(d,{on:r.id,at:count()-1})}return won}
+const own=()=>Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>({id,...d.photo,answer:d.photo.from==from?d.photo.answer:d.photo.english}));
+/* The next practice: a sign the learner can already read, but not the one where the symbol slipped. One other sign comes in between. */
+function practice(now){
+  const w=missed(),due=Object.keys(w).filter(p=>L.symbols[p]&&(now||count()-w[p].at>1)),all=[...L.rounds,...own()],known=met();if(!due.length)return null;
+  const has=(r,p)=>r.parts.includes(p),score=r=>due.filter(p=>has(r,p)&&w[p].on!=r.id).length;
+  const can=all.filter(r=>r.parts.every(p=>known.has(p))&&score(r)).sort((a,b)=>score(b)-score(a)||!!mine()[a.id]-!!mine()[b.id]||a.parts.length-b.parts.length);
+  if(can.length)return{r:can[0],list:due.filter(p=>has(can[0],p)&&w[p].on!=can[0].id)};
+  const p=due[0],r=all.find(r=>has(r,p)&&mine()[r.id]);if(!r)return null;w[p].on=null;return{r,list:[p]}}  /* no other sign can be read yet, so the same one must do */
+/* A wrong guess does not say which symbol was wrong. The new ones are the likely ones. If none was new, the two met least often. */
+function guess(r){const seen=p=>[...L.rounds,...own()].filter(x=>mine()[x.id]&&x.parts.includes(p)).length;
+  return taught.length?taught:[...new Set(r.parts)].sort((a,b)=>seen(a)-seen(b)).slice(0,2)}
 /* Every line comes from ui.json, in the language the learner reads. */
 const t=(k,v={})=>((lines[from]||lines.en||{})[k]||"").replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const many=(k,n,v)=>t(k+(n==1?"_one":"_many"),{n,...v}),name=code=>t("name_"+code);
@@ -127,29 +175,34 @@ addEventListener("popstate",async e=>{if(waiting)return free();const d=(e.state&
   if(d>=stack.length)return jump(stack.length-1-d);
   pos=d;stack.length=d+1;turn++;player.pause();const v=stack[d];if((v.lang!=lang||v.from!=from)&&!await load(v.lang,v.from))return;v.fn()});
 
-/* look: "bare" = cannot read it yet, "done" = painted, "fresh" = being painted now */
-function sign(r,look){const n=el("div",{className:`sign${r.parts.length>5?" long":""}${look=="fresh"?" fresh":""}`,lang});
-  if(look!="done")n.append(el("span",{className:"coat bare",textContent:r.sign}));
+/* look: "bare" = cannot read it yet, "done" = painted, "fresh" = being painted now. slip = which of its symbols were read as something else */
+function sign(r,look,slip=[]){const n=el("div",{className:`sign${r.parts.length>5?" long":""}`,lang});
+  if(look!="done"){const c=el("span",{className:"coat bare"});
+    if(slip.length&&r.parts.join("")==r.sign){let last;r.parts.forEach((p,i)=>{if(!last||!/^\p{M}/u.test(p))c.append(last=el("span"));last.textContent+=p;if(slip.includes(i))last.className="slip"})}  /* a letter and its marks are drawn as one */
+    else c.textContent=r.sign;n.append(c)}
   if(look!="bare"){const c=el("span",{className:"coat "+r.paint,textContent:r.sign});if(look=="fresh")c.setAttribute("aria-hidden","true");n.append(c)}return n}
+/* A shop: its board, and a shutter that lifts when the board has been read. */
+const shop=(r,open,press,label,kind="")=>{const n=el(press?"button":"div",{className:`shop ${open?"done":""} ${kind}`,...(press?{type:"button",onclick:press}:{})},sign(r,open?"done":"bare"),el("span",{className:"door",ariaHidden:"true"}));if(label)n.setAttribute("aria-label",label);return n};
+const morning=(n=Object.keys(mine()).length)=>Math.min(6,Math.ceil(n*6/25)),scene=(level,...kids)=>el("div",{className:"scene s"+level},...kids);
 function draw(wall,dado,focus=true){
   const inner=stack.length>1,street=L&&(checks[lang]||Object.keys(mine()).length);
   document.documentElement.lang=from||"en";app.style.setProperty("--target","Sign"+lang[0].toUpperCase()+lang[1]);
   const leave=inner?btn("back",t("back"),back,"back"):null;
-  app.replaceChildren(el("header",{},leave,el("b",{textContent:"Streetscript"}),inner?street?btn("",t("my_street"),()=>go(home,0)):null:street?btn("",t("clear"),clear):null),
+  app.replaceChildren(el("header",{},leave,el("b",{textContent:"Streetscript"}),inner?street?btn("",t("my_street"),()=>go(home,0)):null:street?btn("",t("settings"),()=>go(settings)):null),
     el("main",{className:"wall"},...wall.filter(Boolean)),el("section",{className:"dado"},el("div",{},...dado.filter(Boolean))));
   app.querySelector(".dado").setAttribute("aria-label",t("controls"));fit();scrollTo(0,0);if(focus){const f=app.querySelector(".go,.pick");f&&f.focus({preventScroll:true})}}
 const pen=document.createElement("canvas").getContext("2d");
-function fit(){const s=app.querySelector(".wall>.sign");
-  if(s){s.style.fontSize="";const room=app.querySelector(".wall").clientWidth-56,w=s.offsetWidth;if(w>room)s.style.fontSize=Math.floor(parseFloat(getComputedStyle(s).fontSize)*room/w*.98)+"px"}
+function fit(){const s=app.querySelector(".wall>.sign,.big .sign");
+  if(s){s.style.fontSize="";const room=app.querySelector(".wall").clientWidth-(s.closest(".big")?72:48),w=s.offsetWidth;if(w>room)s.style.fontSize=Math.floor(parseFloat(getComputedStyle(s).fontSize)*room/w*.98)+"px"}
   const pair=[...app.querySelectorAll(".change .symbol")];pair.forEach(n=>n.style.fontSize="");
-  const k=Math.min(1,...pair.map(n=>n.clientWidth/n.firstChild.offsetWidth));if(k<1)pair.forEach(n=>n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*k*.96+"px");
+  const k=Math.min(1,...pair.map(n=>(n.clientWidth-12)/n.firstChild.offsetWidth));if(k<1)pair.forEach(n=>n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*k*.96+"px");
   /* Fonts place their letters at different heights. Centre the ink, so a letter and its twin sit side by side. */
   for(const n of app.querySelectorAll(".change .symbol span")){const c=getComputedStyle(n);pen.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const m=pen.measureText(n.textContent);
     n.style.transform=`translateY(${((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)-(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent))/2||0}px)`}}
 addEventListener("resize",fit);document.fonts&&document.fonts.addEventListener("loadingdone",fit);
 const msg=x=>el("p",{className:"msg",id:"msg",role:"status",textContent:x||""});
 const tell=x=>{const m=document.getElementById("msg");if(m)m.textContent=x};
-async function hear(text){player.src=`/sound?lang=${lang}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell(t("no_sound"))}}
+async function hear(text){player.src=`/sound?v=${SOUNDS}&lang=${lang}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell(t("no_sound"))}}
 const get=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
 async function load(l,f=from){const id=l+f;try{
     [lines[f],lessons[id]]=await Promise.all([lines[f]||get("/ui?from="+f),lessons[id]||get(`/lesson?lang=${l}&from=${f}`)]);
@@ -168,66 +221,85 @@ const TESTING=new URLSearchParams(location.search).has("test"),mix=a=>a.map(v=>[
 const left=()=>(checks[lang]||{}).after?0:L.rounds.slice(0,L.unseen.after).filter(r=>!mine()[r.id]).length;
 const ready=()=>!(checks[lang]||{}).after&&!left();
 function preview(){
-  draw([el("h1",{textContent:t("pre_h",{lang:name(lang)})}),el("div",{className:"street"},...L.unseen.signs.map(r=>sign(r,"bare"))),el("p",{textContent:t("pre_p",{n:L.unseen.after})})],
+  draw([el("h1",{textContent:t("pre_h",{lang:name(lang)})}),scene(0,el("div",{className:"street"},...L.unseen.signs.map(r=>shop(r)))),el("p",{textContent:t("pre_p",{n:L.unseen.after})})],
     TESTING?[btn("go",t("try_now"),()=>quiz("before")),msg()]:[btn("go",t("not_yet"),()=>{checks[lang]={before:{right:[],said:true,at:Date.now()}};save();go(home,0)}),btn("alt",t("let_me"),()=>quiz("before")),msg()],false)}
 function quiz(when){
   const list=mix(L.unseen.signs).map(r=>({...r,choices:mix(r.choices)})),picked={},began=Date.now(),under=stack.length;
   const at=i=>()=>{const r=list[i],pick=c=>{picked[r.id]=c==r.answer;i+1<list.length?go(at(i+1)):end()};
     draw([steps(i+1,list.length,t("quiz_p",{n:i+1,all:list.length})),sign(r,"bare")],[el("div",{className:"two"},...r.choices.map(c=>btn("pick",c,()=>pick(c)))),btn("alt",t("cant"),()=>pick(null))],false)};
-  const end=()=>{checks[lang]={...checks[lang],[when]:{right:list.filter(r=>picked[r.id]).map(r=>r.id),at:when=="after"?began:Date.now()}};save();go(when=="after"?result:started,when=="after"?under:0)};
+  const end=()=>{const good=list.filter(r=>picked[r.id]),bad=list.filter(r=>!picked[r.id]);checks[lang]={...checks[lang],[when]:{right:good.map(r=>r.id),at:when=="after"?began:Date.now()}};
+    /* A symbol that was read correctly on another of the six is not to blame. */
+    if(when=="after")for(const r of bad){const sure=new Set(good.flatMap(g=>g.parts)),left=r.parts.filter(p=>!sure.has(p));miss(left.length?left:r.parts,r.id,1,-9)}
+    save();go(when=="after"?result:started,when=="after"?under:0)};
   go(at(0))}
 function started(){const n=checks[lang].before.right.length;
   draw([el("h1",{textContent:t("started_h",{n,all:L.unseen.signs.length})}),el("p",{textContent:t("started_p",{n:L.unseen.after})})],[btn("go",t("teach"),()=>go(home,0))],false)}
 function result(){const {before:b,after:a}=checks[lang],all=L.unseen.signs,n=a.right.length,mins=b?Math.max(1,Math.round((a.at-b.at)/60000)):0;
   const missed=all.filter(r=>!a.right.includes(r.id)).map(r=>r.en);
   const text=`Streetscript, ${ENGLISH[from]} to ${ENGLISH[lang]}. Signs it never taught me: ${b?(b.said?"could not read them":`read ${b.right.length} of ${all.length}`)+" before, ":""}read ${n} of ${all.length} after ${L.unseen.after} lessons${b?` (${mins} minute${mins==1?"":"s"})`:""}.${missed.length?` Missed: ${missed.join(", ")}.`:""}`;
+  const p=n<all.length&&practice(true);
   draw([el("h1",{textContent:t("res_h",{n,all:all.length})}),
-    el("div",{className:"street"},...all.map(r=>{const ok=a.right.includes(r.id),b=el("button",{type:"button",className:ok?"done":"",onclick:()=>{hear(r.sign);tell(r.answer)}},sign(r,ok?"done":"bare"));b.setAttribute("aria-label",t("hear_word",{word:r.answer}));return b})),
+    scene(n>4?6:n+1,el("div",{className:"street"},...all.map(r=>shop(r,a.right.includes(r.id),()=>{hear(r.sign);tell(r.answer)},t("hear_word",{word:r.answer}))))),
     el("p",{textContent:[t(n?"res_good":"res_low"),b?b.said?t("res_said"):t("res_before",{n:b.right.length}):"",t("tap_hear")].filter(Boolean).join(" ")})],
-    [btn("go",t("real_sign"),()=>go(photo),"camera"),el("div",{className:"two"},btn("alt",t("keep"),()=>go(home,0)),btn("alt",t("copy"),async()=>{try{await navigator.clipboard.writeText(text);tell(t("copied"))}catch(e){tell(text)}})),msg()])}
+    [p?btn("go",many("practise",p.list.length),()=>open(p.r,stack.length,p.list)):btn("go",t("real_sign"),()=>go(photo),"camera"),el("div",{className:"two"},btn("alt",t("keep"),()=>go(home,0)),btn("alt",t("copy"),async()=>{try{await navigator.clipboard.writeText(text);tell(t("copied"))}catch(e){tell(text)}})),msg()])}
+/* One thing to do next, the same on the street and after every sign: the challenge, then what slipped, then a new sign. */
+function next(rounds,label,at=stack.length){
+  if(ready())return btn("go",t("challenge"),()=>{at<stack.length?go(home,0):0;quiz("after")});
+  const p=practice();if(p)return btn("go",many("practise",p.list.length),()=>open(p.r,at,p.list));
+  const r=rounds.find(r=>!mine()[r.id]);if(!r)return null;const n=fresh(r).length;
+  return btn("go",label||(n?many("learn",n):t("read_next")),()=>open(r,at))}
 function home(){found=null;
   const ids=Object.keys(mine()),got=ids.length,most=L.rounds.slice(0,L.first).filter(r=>mine()[r.id]).length>=12?L.rounds.length:L.first,street=L.rounds.filter((r,i)=>i<most||mine()[r.id]);
-  const next=street.find(r=>!mine()[r.id]),need=next?fresh(next).length:0,test=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
-  const own=Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>({id,...d.photo,answer:d.photo.from==from?d.photo.answer:d.photo.english}));
-  const tile=r=>{const ok=mine()[r.id],first=!got&&r==L.rounds[0],b=el("button",{type:"button",className:ok?"done":"",onclick:()=>ok?(hear(r.sign),tell(r.answer||t("read_this"))):open(r)},sign(r,ok||first?"done":"bare"));
-    b.setAttribute("aria-label",ok?t("hear_word",{word:r.answer||r.sign}):t("sign_learn",{lang:name(lang)}));return b};
-  const choose=(text,list,now,fn)=>el("label",{},text,el("select",{onchange:e=>fn(e.target.value)},...list.map(([k,v])=>el("option",{value:k,textContent:v,selected:k==now}))));
-  const move=async(l,f)=>{if(await load(l,f))begun()?swap(home):go(preview)};
-  const pick=el("div",{className:"langs"},choose(t("can_read"),Object.entries(NATIVE),from,k=>move(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k)),choose(t("teach"),TEACH.filter(k=>!clash(k,from)).map(k=>[k,name(k)]),lang,k=>move(k,from)));
+  const first=street.find(r=>!mine()[r.id]),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
+  const tile=r=>{const ok=mine()[r.id];return shop(r,ok,()=>ok?(hear(r.sign),tell(r.answer||t("read_this"))):open(r),ok?t("hear_word",{word:r.answer||r.sign}):t("sign_learn",{lang:name(lang)}),r==first?"next":"")};
   draw([el("h1",{textContent:got?many("h",got):t("h_start")}),
-    togo&&got?steps(all-togo,all,many("left",togo)):test?btn("seen",t("challenge_seen",{n:test.right.length,all:L.unseen.signs.length}),()=>go(result)):null,
+    togo&&got?steps(all-togo,all,many("left",togo)):after?btn("alt",t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}),()=>go(result)):null,
     el("p",{textContent:got?t("home_got",{n:met().size,lang:name(lang)}):from=="en"?t("start_en"):t("start_own",{from:name(from)})}),
-    el("div",{className:"street"},...own.map(tile),...street.map(tile))],
-    [pick,ready()?btn("go",t("challenge"),()=>quiz("after")):next?btn("go",need?many("learn",need):t("read_next"),()=>open(next)):null,
-     el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false)}
-function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};delete checks[lang];save();go(ask,0)}else{b.dataset.sure=1;b.textContent=t("clear_sure")}}
+    scene(morning(),el("div",{className:"street"},...own().map(tile),...street.map(tile)))],
+    [next(street),el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false)}
+/* Everything that is not learning lives here, so the street has one thing to do. */
+function settings(){
+  const choose=(text,list,now,fn)=>el("label",{},text,el("select",{onchange:e=>fn(e.target.value)},...list.map(([k,v])=>el("option",{value:k,textContent:v,selected:k==now}))));
+  const move=async(l,f)=>{if(await load(l,f))start()};
+  draw([el("h1",{textContent:t("settings")}),el("div",{className:"set"},
+    choose(t("can_read"),Object.entries(NATIVE),from,k=>move(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k)),
+    choose(t("teach"),TEACH.filter(k=>!clash(k,from)).map(k=>[k,name(k)]),lang,k=>move(k,from)),
+    el("p",{textContent:t("ph_priv")}),el("p",{textContent:t("say_priv")}))],
+    [btn("alt",t("clear"),clear),msg()],false)}
+function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};weak[lang]={};reads[lang]=0;delete checks[lang];save();go(ask,0)}else{b.dataset.sure=1;b.lastChild.textContent=t("clear_sure")}}
 
 /* One lesson: the new symbols, then the whole sign, then what it means. */
-function open(r,under=stack.length){base=under;tries=0;said=null;const list=fresh(r);go(list.length?symbol(r,list,0):read(r),under)}
+function open(r,under=stack.length,again=[]){base=under;tries=0;said=null;taught=fresh(r);const list=[...new Set([...again,...taught])];go(list.length?symbol(r,list,0):read(r),under)}
 const symbol=(r,list,i)=>()=>{const s=L.symbols[list[i]],english=from=="en",silent=english&&s.sound=="silent";round=r;
-  const big=(x,says,sub)=>el("div",{},el("div",{className:"symbol",lang},el("span",{textContent:x})),english?el("div",{className:"says",textContent:says}):null,el("small",{textContent:sub||"\u00a0"}));
-  const twin=silent?big(s.was,s.wasSays,t("before")):el("div",{},el("div",{className:"symbol "+(english?"latin":"known"),lang:from},el("span",{textContent:s.knownNow})),english?el("div",{className:"says",textContent:s.knownSays}):null,el("small",{textContent:english?t("sound_know"):t(s.closest?"closest_in":"in_lang",{lang:name(from)})}));
+  const card=(x,cls,code)=>el("div",{className:"symbol "+cls,lang:code},el("span",{textContent:x})),under=(says,sub)=>[english&&says?el("div",{className:"says",textContent:says}):null,el("small",{textContent:sub||"\u00a0"})].filter(Boolean);
+  const old=()=>silent?card(s.was,"",lang):card(s.knownNow,english?"latin":"",from),front=old();front.setAttribute("aria-hidden","true");
+  const turn=el("button",{type:"button",className:"turn",onclick:()=>{const x=turn.firstChild;x.style.animation="none";x.offsetWidth;x.style.animation="";if(s.speak)hear(s.speak)}},el("span",{},card(s.now||s.show,"new",lang),front));turn.setAttribute("aria-label",`${s.now||s.show}, ${t("hear")}`);
   const v=s.tip?{...s.tip[1],from:name(from),lang:name(lang)}:{};
-  draw([steps(i+1,list.length,t("step",{n:i+1,all:list.length})),el("div",{className:"change"},twin,el("span",{textContent:t(silent?"becomes":"is_written")}),big(s.now||s.show,s.nowSays||s.sound+(s.sound.length<3&&!/[aeiou]/.test(s.sound)?"a":""),t("in_lang",{lang:name(lang)}))),el("p",{textContent:s.tip?t(s.tip[0],v):s.note})],
-    [btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r))),
-     i&&s.speak?el("div",{className:"two"},btn("alt",t("prev"),back,"back"),btn("alt",t("hear"),()=>hear(s.speak),"sound")):i?btn("alt",t("prev"),back,"back"):s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,msg()]);
+  draw([steps(i+1,list.length,t("step",{n:i+1,all:list.length})),el("div",{className:"change"},
+      el("div",{},old(),...under(silent?s.wasSays:s.knownSays,silent?t("before"):english?t("sound_know"):t(s.closest?"closest_in":"in_lang",{lang:name(from)}))),
+      el("span",{textContent:t(silent?"becomes":"is_written")}),
+      el("div",{},turn,...under(s.nowSays||s.sound+(s.sound.length<3&&!/[aeiou]/.test(s.sound)?"a":""),t("in_lang",{lang:name(lang)})))),el("p",{textContent:s.tip?t(s.tip[0],v):s.note})],
+    [btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r))),s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,msg()]);
   if(s.speak)hear(s.speak)};
-const parts=()=>el("div",{className:"parts"},...round.parts.map(p=>{const s=L.symbols[p],b=el("button",{type:"button",onclick:()=>s.speak&&hear(s.speak)},el("span",{textContent:s.show,lang}),inKnown("i",s.known));b.setAttribute("aria-label",s.sound);return b}));
-const read=(r,note,help)=>()=>{round=r;
-  draw([sign(r,"bare"),help?parts():el("p",{textContent:t("read_p")})],
+const parts=(slip=[])=>el("div",{className:"parts"},...round.parts.map((p,i)=>{const s=L.symbols[p],b=el("button",{type:"button",className:slip.includes(i)?"slip":"",onclick:()=>s.speak&&hear(s.speak)},el("span",{textContent:s.show,lang}),inKnown("i",s.known));b.setAttribute("aria-label",s.sound);return b}));
+const heard=x=>el("p",{className:"heard",role:"status",textContent:x});
+const read=(r,note,help,slip,wrong)=>()=>{round=r;
+  draw([sign(r,"bare",slip),wrong?heard(wrong):null,help?parts(slip):el("p",{textContent:t("read_p")})],
     [btn("go",t("aloud"),listen,"mic"),el("div",{className:"level",hidden:true},el("i")),
-     el("div",{className:"two"},help?btn("alt",t("learn_again"),()=>go(symbol(r,[...new Set(r.parts)],0))):btn("alt",t("show_parts"),()=>swap(read(r,note,true))),btn("alt",t("no_talk"),()=>r.choices?go(mean(r,t("what"))):finish(r))),msg(note)])};
-const mean=(r,text,wrong=[])=>()=>{round=r;
-  draw([sign(r,"bare"),wrong.length?parts():null],[msg(text),el("div",{className:"two"},...r.choices.map(c=>{
-    const b=btn("pick",c,()=>{if(c==r.answer)return finish(r);tries++;swap(mean(r,t("not_this",{word:c}),[...wrong,c]))});b.disabled=wrong.includes(c);return b}))])};
-function finish(r){mine()[r.id]={aloud:said=="right",first:!tries,...(r.photo?{photo:r.photo}:{})};save();const how=said;go(()=>painted(r,how),base)}
-function painted(r,how){round=r;hear(r.sign);
-  const aloud=how=="right",more=L.rounds.filter(x=>!mine()[x.id]),n=Object.keys(mine()).length,rest=found&&found.some(w=>!mine()[w.id]),togo=left();
-  const on=rest?btn("go",t(found[0].id.startsWith("word:")?"back_words":"back_photo"),back):ready()?btn("go",t("challenge"),()=>{stack.length>2?go(home,0):0;quiz("after")}):more.length&&n%5&&!r.photo?btn("go",t("next_sign"),()=>open(more[0],1)):btn("go",t("see_street"),()=>go(home,0));
+     el("div",{className:"two"},help?btn("alt",t("learn_again"),()=>go(symbol(r,[...new Set(slip&&slip.length?slip.map(i=>r.parts[i]):r.parts)],0))):btn("alt",t("show_parts"),()=>swap(read(r,note,true))),btn("alt",t("no_talk"),()=>r.choices?go(mean(r,t("what"))):finish(r))),msg(note||(help||Object.values(mine()).some(d=>d.aloud)?"":t("voice_priv")))])};
+const mean=(r,text,wrong=[],slip)=>()=>{round=r;
+  draw([sign(r,"bare",slip),wrong.length||slip&&slip.length?parts(slip):null],[msg(text),el("div",{className:"two"},...r.choices.map(c=>{
+    const b=btn("pick",c,()=>{if(c==r.answer)return finish(r);tries++;if(r.familiar){miss(guess(r),r.id,1);save()}swap(mean(r,t("not_this",{word:c}),[...wrong,c],slip))});b.disabled=wrong.includes(c);return b}))])};
+function finish(r){const was=mine()[r.id],level=morning();mine()[r.id]={aloud:said=="right"||!!(was&&was.aloud),first:was?was.first:!tries,...(r.photo?{photo:r.photo}:{})};const won=hit(r),how=said;save();go(()=>painted(r,how,won,level),base)}
+function painted(r,how,won,level){round=r;hear(r.sign);
+  const aloud=how=="right",n=Object.keys(mine()).length,rest=found&&found.some(w=>!mine()[w.id]),togo=left();
+  const on=rest?btn("go",t(found[0].id.startsWith("word:")?"back_words":"back_photo"),back):(ready()||n%5&&!r.photo)&&next(L.rounds,t("next_sign"),1)||btn("go",t("see_street"),()=>go(home,0));
   const english=r.photo?r.english:r.en,sub=from!="en"&&english?t("in_english",{word:english}):r.meaning&&r.meaning!=r.answer?r.meaning:"";
-  draw([sign(r,"fresh"),el("h1",{textContent:r.answer||t("done_h")}),sub?el("div",{className:"same",textContent:sub}):null,parts(),
-    el("p",{textContent:t(aloud?r.choices?"f_aloud_knew":"f_aloud":how=="wrong"?"f_wrong":r.choices?"f_knew":"f_new")}),togo&&!r.photo?steps(L.unseen.after-togo,L.unseen.after,many("left",togo)):null],
+  const place=scene(morning(),el("div",{className:"shop big"},sign(r,"fresh"),el("div",{className:"door"},el("h1",{textContent:r.answer||t("done_h")}),sub?el("div",{textContent:sub}):null)));
+  if(level!=morning()){place.classList.add("dawn");place.style.setProperty("--was",SKY[level])}
+  draw([place,parts(),el("p",{textContent:won.length?t("f_fixed",{now:won.map(p=>L.symbols[p].show).join(", ")}):t(aloud?r.choices?"f_aloud_knew":"f_aloud":how=="wrong"?"f_wrong":r.choices?"f_knew":"f_new")}),togo&&!r.photo?steps(L.unseen.after-togo,L.unseen.after,many("left",togo)):null],
     [on,el("div",{className:"two"},btn("alt",t("hear"),()=>hear(r.sign),"sound"),btn("alt",t("aloud"),()=>{tries=0;said=null;go(read(r))},"mic")),msg()])}
+const SKY=["#33436b","#5a628c","#a7859a","#e9b08c","#f4d3a2","#cfe4e6","#b9e0ee"];
 
 /* A sign from the learner's own street becomes a lesson. */
 const PAINT=["blue","green","maroon","yellow","red"];
@@ -304,8 +376,9 @@ async function listen(){const r=round,here=turn,clip=await record("speak_sign","
     if(j.status=="limit")return pickOr("l_limit");
     said=j.status;
     if(said=="right")return r.choices?go(mean(r,t("l_right"))):finish(r);
-    if(++tries<2||!r.choices)return swap(read(r,t("l_wrong",{word:j.sounds}),true));
-    go(mean(r,t("l_wrong2",{word:j.sounds})))
+    const slip=j.slips||[],bad=[...new Set(slip.map(i=>r.parts[i]))].map(p=>L.symbols[p].show);if(slip.length){miss(slip.map(i=>r.parts[i]),r.id,2);save()}
+    if(++tries<2||!r.choices)return swap(read(r,"",true,slip,bad.length?t(bad[1]?"l_slip_many":"l_slip_one",{word:j.sounds,now:bad[0],b:bad[1]}):t("l_wrong",{word:j.sounds})));
+    go(mean(r,t("l_wrong2",{word:j.sounds}),[],slip))
   }catch(e){if(turn==here)pickOr("l_fail")}}
 function wav(p){const d=new DataView(new ArrayBuffer(44+p.length*2)),w=(o,s)=>[...s].forEach((c,k)=>d.setUint8(o+k,c.charCodeAt(0)));
   w(0,"RIFF");d.setUint32(4,36+p.length*2,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
