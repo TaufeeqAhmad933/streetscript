@@ -145,6 +145,19 @@ class Models(unittest.TestCase):
             with mock.patch.object(app, "sarvam_translate", side_effect=lambda t, c: t) as again:
                 app.translate_ui("hi")
                 self.assertLess(sum(len(c.args[0]) for c in again.call_args_list), 400)  # finished lines are not sent again
+    def test_saved_translations_are_complete_and_tidy(self):
+        for code in KNOWN:
+            path = Path(app.__file__).parent / "static" / "ui" / f"{code}.json"
+            if code == "en" or not path.exists():
+                continue
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual({k: v[0] for k, v in saved.items()}, UI, code)  # nothing falls back to English
+            for k, (english, text) in saved.items():
+                if english[-1] not in ".?!":
+                    self.assertNotIn(text[-1], ".\u0964", (code, k))  # a button is not a sentence
+            for sign_line, symbol_line in (("next_sign", "next_symbol"),):  # a sign and a symbol are two different things
+                self.assertNotEqual(saved[sign_line][1], saved[symbol_line][1], code)
+            self.assertEqual(len({saved["name_" + c][1] for c in KNOWN}), len(KNOWN), code)
     def test_saved_translations_keep_their_blanks(self):
         for path in (Path(app.__file__).parent / "static" / "ui").glob("*.json"):
             for k, (english, text) in json.loads(path.read_text(encoding="utf-8")).items():

@@ -2,9 +2,13 @@
 
 Learn to read an Indian script you don't know, through the words and letters you already do.
 
-**Try it: https://streetscript-oaji.onrender.com** (works best on a phone)
+## [▶ Open the live app](https://streetscript-oaji.onrender.com)
 
-Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 4.0.
+**https://streetscript-oaji.onrender.com**
+
+Works best on a phone. Nothing to install and no sign-up. If nobody has used it for a while, the first load can take about a minute.
+
+Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 4.1.
 
 <!-- Demo video: replace this whole line with **[Watch the demo](LINK)** -->
 
@@ -12,7 +16,7 @@ Built for the Sarvam Year-End Hackathon 2026. Track: Learn a New Skill. Version 
 
 ## See it in 60 seconds
 
-1. Open the link and choose something you can read, such as English or Hindi.
+1. Open **[the live app](https://streetscript-oaji.onrender.com)** and choose something you can read, such as English or Hindi.
 2. Tap **Not yet, teach me**, then the yellow button. Two symbols later you can read టీ, a tea stall sign.
 3. Read it aloud, or tap **I can't talk now**.
 4. Go to **My street**, tap **Say a word** and say your name. It becomes a sign you can learn to read.
@@ -25,6 +29,8 @@ Move to a new city and the shop, bus and clinic signs can be unreadable, even th
 If you read Hindi, you already know that ट becomes टी. In Telugu, ట becomes టీ in the same way. Two symbols later you can read a tea stall sign: టీ is टी.
 
 ## Known to unknown
+
+![A Hindi reader's lesson: the Telugu letter shown beside its Hindi twin, the tea sign lined up with the Hindi word, and the street with its progress](docs/hindi.png)
 
 - **It starts with "What can you already read?"** English, Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam or Odia.
 - **Every new symbol comes from one you know.** Hindi readers see ट beside ట. English readers start from the sound, "t, as in tea".
@@ -66,7 +72,7 @@ Add `/?test` to the address to make the learner try all six at the start too. A 
 | Prism | Checks each of those answers as a yes or no question. An answer it does not agree with is not shown | `prism()` |
 | Gemma 4 on Token Factory | When no word can be read in a photo, looks at it and picks the reason, such as too dark or too far, so the next photo works | `gemma()` |
 | Dictate | Writes down the name or word a learner says, in the script they already read | `dictate()` |
-| Sarvam Translate | Puts the app's own lines into the eight Indian languages. Done once and saved, not on every visit | `sarvam_translate()` |
+| Sarvam Translate | Wrote the first draft of the app's own lines in eight Indian languages. Done once and saved, not on every visit | `sarvam_translate()` |
 
     photo of a sign -> Document AI -> fixed rules split each word into symbols -> lesson
                                    -> Sarvam 105B gives the meaning and the twin word
@@ -101,6 +107,7 @@ The lesson depends on this, so it was tested first.
 
 ## Versions
 
+- **4.1** Corrected the translated lines in all eight languages.
 - **4.0** Lessons in the learner's own language, five more languages to start from, ten more signs, say any word, Back on every screen and progress.
 - **3.0** Checks reading with six signs the app never teaches, before and after the lessons.
 - **2.0** Teaches every symbol through a script or sound the learner already knows.
@@ -127,7 +134,7 @@ Recordings and photos are sent to Sarvam to be read. The app does not store them
 
 ## Limits
 
-- The spellings still need checking by a fluent reader of each script, and so do the machine translations. `static/ui` keeps each one beside its English line for that.
+- The spellings still need checking by a fluent reader of each script. So do the app's lines: many machine translations were wrong and have been corrected, but no fluent reader has checked them yet. `static/ui` keeps each one beside its English line for that.
 - A spoken word is spelled by its sound, so a name may differ from the way its owner spells it.
 - Marathi, Gujarati, Bengali, Malayalam and Odia can be learned from, but not learned yet.
 - The speech test covers the first 15 signs, with one speaker reading clear words. Slow sounding out has not been measured.

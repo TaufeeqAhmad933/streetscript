@@ -1,7 +1,7 @@
 {
 "name_en": [
 "English",
-"తెలుగు అనువాదం:"
+"ఇంగ్లీషు"
 ],
 "name_te": [
 "Telugu",
@@ -45,11 +45,11 @@
 ],
 "clear": [
 "Clear my signs",
-"నా గుర్తులను తొలగించు."
+"నా బోర్డులు తుడిచేయండి"
 ],
 "clear_sure": [
 "Tap again to clear",
-"తొలగించడానికి మళ్ళీ నొక్కండి"
+"తుడిచేయడానికి మళ్ళీ నొక్కండి"
 ],
 "ask_h": [
 "What can you already read?",
@@ -57,131 +57,147 @@
 ],
 "ask_p": [
 "Streetscript uses the words and letters you know to teach you a new script.",
-"స్ట్రీట్‌స్క్రిప్ట్ మీకు తెలిసిన పదాలు మరియు అక్షరాలను ఉపయోగించి మీకు కొత్త స్క్రిప్ట్‌ను నేర్పుతుంది."
+"మీకు తెలిసిన పదాలు, అక్షరాలతోనే స్ట్రీట్‌స్క్రిప్ట్ మీకు కొత్త లిపి నేర్పుతుంది."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
-"మీరు ఈ {lang} గుర్తులను చదవగలరా?"
+"మీరు {lang} లిపిలోని ఈ బోర్డులు చదవగలరా?"
 ],
 "pre_p": [
 "Streetscript will never teach you these six. Learn {n} other signs, then come back and read them.",
-"స్ట్రీట్‌స్క్రిప్ట్ మీకు ఈ ఆరు ఎప్పటికీ నేర్పదు. {n} ఇతర సంకేతాలు నేర్చుకుని, తిరిగి వచ్చి చదవండి."
+"స్ట్రీట్‌స్క్రిప్ట్ ఈ ఆరు బోర్డులను మీకు ఎప్పటికీ నేర్పదు. వేరే {n} బోర్డులు నేర్చుకుని, తిరిగి వచ్చి వీటిని చదవండి."
 ],
 "try_now": [
 "Try them now",
-"వాటిని ఇప్పుడే ప్రయత్నించండి."
+"ఇప్పుడే ప్రయత్నించండి"
 ],
 "not_yet": [
 "Not yet, teach me",
-"ఇంకా లేదు, నాకు నేర్పించు."
+"ఇప్పుడే కాదు, నాకు నేర్పండి"
 ],
 "let_me": [
 "Let me try them",
-"నేను వాటిని ప్రయత్నిస్తాను."
+"నన్ను ప్రయత్నించనివ్వండి"
+],
+"quiz_p": [
+"Sign {n} of {all}. What does it say?",
+"{all} లో {n}వ బోర్డు. దీని మీద ఏమని రాసి ఉంది?"
 ],
 "cant": [
 "I can't read this",
-"నేను ఇది చదవలేను."
+"నేను ఇది చదవలేను"
+],
+"started_h": [
+"You read {n} of {all}",
+"మీరు {all} లో {n} చదివారు"
 ],
 "started_p": [
 "Now learn {n} other signs. Then you will try these again.",
-"ఇప్పుడు {n} ఇతర సంకేతాలు నేర్చుకోండి. అప్పుడు మీరు వీటిని మళ్ళీ ప్రయత్నిస్తారు."
+"ఇప్పుడు వేరే {n} బోర్డులు నేర్చుకోండి. తర్వాత వీటిని మళ్ళీ చదివి చూడండి."
 ],
 "teach": [
 "Teach me",
-"నాకు నేర్పించు."
+"నాకు నేర్పండి"
+],
+"res_h": [
+"You read {n} of {all} signs nobody taught you",
+"ఎవరూ నేర్పని {all} బోర్డులలో {n} మీరు చదివారు"
 ],
 "res_good": [
 "You worked them out from the symbols you know.",
-"మీకు తెలిసిన చిహ్నాల నుండి మీరు వాటిని పరిష్కరించారు."
+"మీకు తెలిసిన అక్షరాలతోనే వీటిని చదివారు."
 ],
 "res_low": [
 "These are hard at first. A few more signs will help.",
-"ఇవి మొదట్లో కష్టంగా ఉంటాయి. మరికొన్ని సంకేతాలు సహాయపడతాయి."
+"మొదట్లో ఇవి కష్టంగా ఉంటాయి. మరికొన్ని బోర్డులు నేర్చుకుంటే తేలికవుతుంది."
 ],
 "res_said": [
 "At the start you said you could not read them.",
-"మొదట్లో మీరు వాటిని చదవలేరని చెప్పారు."
+"మొదట్లో వీటిని చదవలేనని మీరు చెప్పారు."
 ],
 "res_before": [
 "At the start you read {n}.",
-"ప్రారంభంలో మీరు {n} చదవండి."
+"మొదట్లో మీరు {n} చదివారు."
 ],
 "tap_hear": [
 "Tap a sign to hear it.",
-"వినడానికి ఒక గుర్తును నొక్కండి."
+"వినడానికి ఒక బోర్డును నొక్కండి."
 ],
 "keep": [
 "Keep learning",
-"నేర్చుకుంటూ ఉండు."
+"నేర్చుకుంటూ ఉండండి"
 ],
 "copy": [
 "Copy my result",
-"నా ఫలితాన్ని కాపీ చేయండి."
+"నా ఫలితాన్ని కాపీ చేయండి"
 ],
 "copied": [
 "Copied",
-"నకలు చేయబడింది"
+"కాపీ అయింది"
 ],
 "real_sign": [
 "Now try a real sign",
-"ఇప్పుడు నిజమైన సంకేతాన్ని ప్రయత్నించండి."
+"ఇప్పుడు నిజమైన బోర్డు చదివి చూడండి"
 ],
 "h_one": [
 "You can read 1 sign",
-"మీరు 1 గుర్తును చదవవచ్చు."
+"మీరు 1 బోర్డు చదవగలరు"
 ],
 "h_many": [
 "You can read {n} signs",
-"మీరు {n} సంకేతాలను చదవవచ్చు."
+"మీరు {n} బోర్డులు చదవగలరు"
 ],
 "h_start": [
 "Read the signs on your street",
-"మీ వీధిలోని గుర్తులను చదవండి"
+"మీ వీధిలోని బోర్డులు చదవండి"
 ],
 "home_got": [
 "{n} {lang} symbols did all of this. Tap a painted sign to hear it.",
-"{n} {lang} చిహ్నాలు ఇవన్నీ చేశాయి. వినడానికి రంగు వేసిన గుర్తును నొక్కండి."
+"దీనికి మీరు {lang} లిపిలో {n} అక్షరాలే నేర్చుకున్నారు. వినడానికి రంగు వేసిన బోర్డును నొక్కండి."
 ],
 "start_en": [
 "They are full of words you already know. Learn two symbols and you can read the red one.",
-"అవి మీకు ఇప్పటికే తెలిసిన పదాలతో నిండి ఉన్నాయి. రెండు చిహ్నాలను నేర్చుకోండి మరియు మీరు ఎరుపు రంగు గుర్తును చదవవచ్చు."
+"వీటిలో మీకు ఇప్పటికే తెలిసిన పదాలే ఉన్నాయి. రెండు అక్షరాలు నేర్చుకుంటే ఎర్ర బోర్డు చదవగలరు."
 ],
 "start_own": [
 "They are full of words you already know. You learn each new letter from its {from} twin.",
-"అవి మీకు ఇప్పటికే తెలిసిన పదాలతో నిండి ఉన్నాయి. మీరు ప్రతి కొత్త అక్షరాన్ని దాని {from} కవల నుండి నేర్చుకుంటారు."
+"వీటిలో మీకు ఇప్పటికే తెలిసిన పదాలే ఉన్నాయి. ప్రతి కొత్త అక్షరాన్ని దాని {from} జంట అక్షరం నుండి నేర్చుకుంటారు."
 ],
 "left_one": [
 "1 more sign until your challenge",
-"మీ సవాలు వరకు 1 గుర్తు"
+"మీ సవాలుకు ముందు ఇంకా 1 బోర్డు"
 ],
 "left_many": [
 "{n} more signs until your challenge",
-"మీ సవాలు వరకు {n} గుర్తులు"
+"మీ సవాలుకు ముందు ఇంకా {n} బోర్డులు"
 ],
 "challenge": [
 "Read six signs nobody taught you",
-"ఎవరూ మీకు నేర్పని ఆరు గుర్తులను చదవండి"
+"ఎవరూ నేర్పని ఆరు బోర్డులు చదవండి"
+],
+"challenge_seen": [
+"Your challenge: {n} of {all}",
+"మీ సవాలు: {all} లో {n}"
 ],
 "can_read": [
 "I can read",
-"నేను చదవగలను"
+"నాకు చదవడం వచ్చు"
 ],
 "learn_one": [
 "Learn 1 symbol, read a sign",
-"1 గుర్తు నేర్చుకోండి, ఒక గుర్తు చదవండి"
+"1 అక్షరం నేర్చుకోండి, ఒక బోర్డు చదవండి"
 ],
 "learn_many": [
 "Learn {n} symbols, read a sign",
-"{n} గుర్తులు నేర్చుకోండి, ఒక గుర్తు చదవండి"
+"{n} అక్షరాలు నేర్చుకోండి, ఒక బోర్డు చదవండి"
 ],
 "read_next": [
 "Read the next sign",
-"తదుపరి గుర్తు చదవండి"
+"తదుపరి బోర్డు చదవండి"
 ],
 "cam": [
 "Take a photo",
-"ఒక ఫోటో తీయండి"
+"ఫోటో తీయండి"
 ],
 "say": [
 "Say a word",
@@ -189,15 +205,19 @@
 ],
 "read_this": [
 "You read this one",
-"మీరు ఇది చదవండి"
+"ఇది మీరు చదివారు"
+],
+"step": [
+"Symbol {n} of {all}",
+"అక్షరం {n}/{all}"
 ],
 "is_written": [
 "is written",
-"వ్రాయబడింది"
+"ఇలా రాస్తారు"
 ],
 "becomes": [
 "becomes",
-"మౌలికమైనది"
+"అవుతుంది"
 ],
 "before": [
 "before",
@@ -205,11 +225,11 @@
 ],
 "in_lang": [
 "in {lang}",
-"{lang} లో"
+"{lang} లిపిలో"
 ],
 "closest_in": [
 "closest in {lang}",
-"సమీపంలో {lang}"
+"{lang} లిపిలో దగ్గరిది"
 ],
 "sound_know": [
 "a sound you know",
@@ -217,11 +237,11 @@
 ],
 "next_symbol": [
 "Next symbol",
-"తదుపరి గుర్తు"
+"తదుపరి అక్షరం"
 ],
 "now_read": [
 "Now read the sign",
-"ఇప్పుడు గుర్తు చదవండి"
+"ఇప్పుడు బోర్డు చదవండి"
 ],
 "prev": [
 "Previous",
@@ -233,11 +253,11 @@
 ],
 "read_p": [
 "Sound out each symbol, then say the whole word.",
-"ప్రతి గుర్తును ధ్వనించండి, ఆపై మొత్తం పదాన్ని చెప్పండి."
+"ప్రతి అక్షరాన్ని పలకండి, తర్వాత పూర్తి పదం చెప్పండి."
 ],
 "aloud": [
 "Read it aloud",
-"దీన్ని బిగ్గరగా చదవండి"
+"బిగ్గరగా చదవండి"
 ],
 "show_parts": [
 "Show the parts",
@@ -253,19 +273,23 @@
 ],
 "what": [
 "What does it say?",
-"అది ఏమి చెబుతుంది?"
+"దీని మీద ఏమని రాసి ఉంది?"
+],
+"not_this": [
+"Not {word}. Sound out the parts and try again.",
+"{word} కాదు. ప్రతి భాగాన్ని పలికి మళ్ళీ ప్రయత్నించండి."
 ],
 "done_h": [
 "You read it",
-"మీరు దీన్ని చదవండి"
+"మీరు చదివారు"
 ],
 "in_english": [
 "In English: {word}",
-"తెలుగు: {word}"
+"ఇంగ్లీషులో: {word}"
 ],
 "f_aloud_knew": [
 "You read it aloud and knew what it meant.",
-"మీరు దానిని బిగ్గరగా చదివి, దాని అర్థం ఏమిటో తెలుసుకున్నారు."
+"మీరు దీన్ని బిగ్గరగా చదివారు, అర్థం కూడా గుర్తించారు."
 ],
 "f_aloud": [
 "You read it aloud.",
@@ -273,11 +297,11 @@
 ],
 "f_wrong": [
 "You worked it out. Hear it once, then say it again.",
-"మీరు దానిని పరిష్కరించారు. ఒక్కసారి వినండి, ఆపై మళ్లీ చెప్పండి."
+"మీరు దీన్ని గుర్తించారు. ఒకసారి విని, మళ్ళీ చెప్పండి."
 ],
 "f_knew": [
 "You knew what it meant.",
-"దాని అర్థం ఏమిటో మీకు తెలుసు."
+"మీరు దీని అర్థం గుర్తించారు."
 ],
 "f_new": [
 "Hear it, then try reading it aloud.",
@@ -293,7 +317,7 @@
 ],
 "next_sign": [
 "Next sign",
-"తదుపరి గుర్తు"
+"తదుపరి బోర్డు"
 ],
 "see_street": [
 "See your street",
@@ -301,11 +325,11 @@
 ],
 "ph_h": [
 "Learn a sign you pass every day",
-"మీరు ప్రతిరోజూ దాటే గుర్తును తెలుసుకోండి"
+"మీరు రోజూ చూసే బోర్డును చదవడం నేర్చుకోండి"
 ],
 "ph_p": [
 "Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
-"{lang} గుర్తు యొక్క స్పష్టమైన, సూటిగా ఉన్న ఫోటో తీయండి. స్ట్రీట్‌స్క్రిప్ట్ పదాలను కనుగొని, వాటిలోని చిహ్నాలను మీకు నేర్పుతుంది."
+"{lang} లిపిలో ఉన్న బోర్డును స్పష్టంగా, నేరుగా ఫోటో తీయండి. స్ట్రీట్‌స్క్రిప్ట్ అందులోని పదాలను కనుగొని వాటి అక్షరాలు నేర్పుతుంది."
 ],
 "ph_take": [
 "Take or choose a photo",
@@ -313,7 +337,7 @@
 ],
 "ph_sample": [
 "Try our sample sign",
-"మా నమూనా గుర్తును ప్రయత్నించండి"
+"మా నమూనా బోర్డును ప్రయత్నించండి"
 ],
 "ph_priv": [
 "Your photo goes to Sarvam to be read. Streetscript does not keep it.",
@@ -329,7 +353,7 @@
 ],
 "ph_reading": [
 "Reading the sign. This can take up to a minute.",
-"గుర్తును చదువుతోంది. దీనికి ఒక నిమిషం వరకు పట్టవచ్చు."
+"బోర్డును చదువుతోంది. దీనికి ఒక నిమిషం వరకు పట్టవచ్చు."
 ],
 "cancel": [
 "Cancel",
@@ -341,11 +365,11 @@
 ],
 "ph_limit": [
 "Today's photo limit is used up. The street still has signs to learn.",
-"నేటి ఫోటో పరిమితి ఉపయోగించబడింది. వీధి ఇంకా నేర్చుకోవలసిన గుర్తులను కలిగి ఉంది."
+"ఈరోజు ఫోటోల పరిమితి అయిపోయింది. వీధిలో నేర్చుకోవడానికి ఇంకా బోర్డులు ఉన్నాయి."
 ],
 "ph_none": [
 "No {lang} words were found. Fill the frame with the sign, or choose another script on your street.",
-"{lang} పదాలు కనుగొనబడలేదు. గుర్తుతో ఫ్రేమ్‌ను నింపండి లేదా మీ వీధిలో మరొక స్క్రిప్ట్‌ను ఎంచుకోండి."
+"{lang} పదాలు కనిపించలేదు. ఫోటో నిండా బోర్డు ఉండేలా తీయండి, లేదా మీ వీధిలో మరో లిపిని ఎంచుకోండి."
 ],
 "ph_net": [
 "The photo could not be read. Check your connection and try again.",
@@ -361,23 +385,23 @@
 ],
 "why_far": [
 "The sign looks too small. Move closer and try again.",
-"గుర్తు చాలా చిన్నగా ఉంది. దగ్గరగా వెళ్లి మళ్లీ ప్రయత్నించండి."
+"బోర్డు చాలా చిన్నగా కనిపిస్తోంది. దగ్గరికి వెళ్ళి మళ్ళీ ప్రయత్నించండి."
 ],
 "why_tilted": [
 "The sign is at an angle. Stand straight in front of it and try again.",
-"గుర్తు ఒక కోణంలో ఉంది. దాని ముందు నిటారుగా నిలబడి మళ్లీ ప్రయత్నించండి."
+"బోర్డు వంకరగా కనిపిస్తోంది. దానికి ఎదురుగా నిలబడి మళ్ళీ ప్రయత్నించండి."
 ],
 "why_script": [
 "This sign seems to be in another script. Choose that script on your street, or try another sign.",
-"ఈ గుర్తు వేరే లిపిలో ఉన్నట్లు ఉంది. మీ వీధిలో ఆ లిపిని ఎంచుకోండి లేదా వేరే గుర్తును ప్రయత్నించండి."
+"ఈ బోర్డు వేరే లిపిలో ఉన్నట్లుంది. మీ వీధిలో ఆ లిపిని ఎంచుకోండి, లేదా మరో బోర్డును ప్రయత్నించండి."
 ],
 "why_no_sign": [
 "No sign was seen in this photo. Fill the frame with the sign.",
-"ఈ ఫోటోలో గుర్తు కనిపించలేదు. గుర్తుతో ఫ్రేమ్‌ను నింపండి."
+"ఈ ఫోటోలో బోర్డు కనిపించలేదు. ఫోటో నిండా బోర్డు ఉండేలా తీయండి."
 ],
 "why_fancy": [
 "The letters on this sign are drawn in an unusual way. Try a plainer sign.",
-"ఈ గుర్తుపై అక్షరాలు అసాధారణంగా గీయబడ్డాయి. సాధారణ గుర్తును ప్రయత్నించండి."
+"ఈ బోర్డు మీద అక్షరాలు వేరే తీరులో ఉన్నాయి. మామూలు బోర్డును ప్రయత్నించండి."
 ],
 "your_photo": [
 "Your photo",
@@ -385,11 +409,11 @@
 ],
 "old_one": [
 "1 word you already know when you hear it",
-"మీకు తెలిసిన 1 పదం"
+"వినగానే మీరు గుర్తుపట్టే 1 పదం"
 ],
 "old_many": [
 "{n} words you already know when you hear them",
-"మీకు తెలిసిన {n} పదాలు"
+"వినగానే మీరు గుర్తుపట్టే {n} పదాలు"
 ],
 "found_one": [
 "Found 1 word.",
@@ -409,27 +433,27 @@
 ],
 "sym_one": [
 "1 new symbol",
-"1 కొత్త చిహ్నం"
+"1 కొత్త అక్షరం"
 ],
 "sym_many": [
 "{n} new symbols",
-"{n} కొత్త చిహ్నాలు"
+"{n} కొత్త అక్షరాలు"
 ],
 "sym_none": [
 "You know these symbols",
-"మీకు ఈ చిహ్నాలు తెలుసు"
+"ఈ అక్షరాలు మీకు తెలుసు"
 ],
 "read_done": [
 "Read",
-"చదవండి"
+"చదివారు"
 ],
 "word_one": [
 "Learn 1 symbol, read a word",
-"1 చిహ్నాన్ని నేర్చుకోండి, ఒక పదాన్ని చదవండి"
+"1 అక్షరం నేర్చుకోండి, ఒక పదం చదవండి"
 ],
 "word_many": [
 "Learn {n} symbols, read a word",
-"{n} చిహ్నాలను నేర్చుకోండి, ఒక పదాన్ని చదవండి"
+"{n} అక్షరాలు నేర్చుకోండి, ఒక పదం చదవండి"
 ],
 "first_word": [
 "Read the word",
@@ -445,7 +469,7 @@
 ],
 "say_p": [
 "Say it the way you always do. Then learn to read it in {lang} letters.",
-"మీరు ఎప్పుడూ చెప్పే విధంగా చెప్పండి. ఆపై {lang} అక్షరాలలో చదవడం నేర్చుకోండి."
+"మీరు ఎప్పుడూ చెప్పే విధంగానే చెప్పండి. తర్వాత దాన్ని {lang} అక్షరాలలో చదవడం నేర్చుకోండి."
 ],
 "say_go": [
 "Say it",
@@ -453,15 +477,15 @@
 ],
 "say_priv": [
 "Your voice goes to Sarvam to be written down. Streetscript does not keep it.",
-"మీ స్వరం సర్వానికి వ్రాయబడుతుంది. వీధి లిపి దానిని ఉంచదు."
+"మీ మాట రాయడానికి సర్వమ్‌కు వెళుతుంది. స్ట్రీట్‌స్క్రిప్ట్ దాన్ని ఉంచుకోదు."
 ],
 "say_got": [
 "Here it is in {lang} letters",
-"ఇదిగో {lang} అక్షరాలలో ఉంది"
+"{lang} అక్షరాలలో ఇది ఇలా ఉంటుంది"
 ],
 "say_note": [
 "This is your own word, spelled by its sound. {lang} may have a different word for it.",
-"ఇది మీ స్వంత పదం, దాని ధ్వని ద్వారా ఉచ్ఛరించబడింది. {lang} దీనికి వేరే పదాన్ని కలిగి ఉండవచ్చు."
+"ఇది మీ పదమే, దాని శబ్దం ప్రకారం రాసినది. {lang} భాషలో దీనికి వేరే పదం ఉండవచ్చు."
 ],
 "say_again": [
 "Say another word",
@@ -473,7 +497,7 @@
 ],
 "say_limit": [
 "Today's limit for spoken words is used up. The street still has signs to learn.",
-"మాట్లాడే పదాలకు నేటి పరిమితి ఉపయోగించబడింది. వీధి ఇంకా నేర్చుకోవలసిన సంకేతాలను కలిగి ఉంది."
+"ఈరోజు చెప్పే పదాల పరిమితి అయిపోయింది. వీధిలో నేర్చుకోవడానికి ఇంకా బోర్డులు ఉన్నాయి."
 ],
 "say_fail": [
 "Your word could not be written down right now. Try again in a minute.",
@@ -481,7 +505,7 @@
 ],
 "mic": [
 "Allow the microphone for this page, or choose “I can't talk now”.",
-"ఈ పేజీ కోసం మైక్రోఫోన్‌ను అనుమతించండి లేదా \"నేను ఇప్పుడు మాట్లాడలేను\" ఎంచుకోండి."
+"ఈ పేజీకి మైక్రోఫోన్ అనుమతి ఇవ్వండి, లేదా “నేను ఇప్పుడు మాట్లాడలేను” ఎంచుకోండి."
 ],
 "mic_say": [
 "Allow the microphone for this page, then try again.",
@@ -489,15 +513,15 @@
 ],
 "listening": [
 "Listening",
-"వినిపిస్తోంది"
+"వింటున్నాం"
 ],
 "checking": [
 "Checking",
-"తనిఖీ చేస్తోంది"
+"చూస్తున్నాం"
 ],
 "speak_sign": [
 "Read the sign",
-"సంకేతాన్ని చదవండి"
+"బోర్డు చదవండి"
 ],
 "speak_word": [
 "Say one word",
@@ -509,27 +533,27 @@
 ],
 "l_fail": [
 "Listening is unavailable right now. What does the sign say?",
-"వినిపించడం ఇప్పుడే అందుబాటులో లేదు. సంకేతం ఏమి చెబుతోంది?"
+"వినే సౌకర్యం ఇప్పుడు పనిచేయడం లేదు. బోర్డు మీద ఏమని రాసి ఉంది?"
 ],
 "l_limit": [
 "Today's listening limit is used up. What does the sign say?",
-"నేటి వినే పరిమితి ఉపయోగించబడింది. సంకేతం ఏమి చెబుతోంది?"
+"ఈరోజు వినే పరిమితి అయిపోయింది. బోర్డు మీద ఏమని రాసి ఉంది?"
 ],
 "l_right": [
 "That matches the sign. What does it mean?",
-"అది సంకేతానికి సరిపోతుంది. దాని అర్థం ఏమిటి?"
+"మీరు సరిగ్గా చదివారు. దీని అర్థం ఏమిటి?"
 ],
 "l_wrong": [
 "That sounded like “{word}”. Look at each part again.",
-"అది \"{word}\" లాగా వినిపించింది. ప్రతి భాగాన్ని మళ్ళీ చూడండి."
+"అది “{word}” లాగా వినిపించింది. ప్రతి భాగాన్ని మళ్ళీ చూడండి."
 ],
 "l_wrong2": [
 "That sounded like “{word}”. What do you think the sign means?",
-"అది \"{word}\" లాగా వినిపించింది. ఆ గుర్తు దేనికి సంకేతమో మీరే అనుకోండి?"
+"అది “{word}” లాగా వినిపించింది. బోర్డు అర్థం ఏమై ఉంటుంది?"
 ],
 "no_sound": [
 "Sound is unavailable. You can still carry on.",
-"ధ్వని అందుబాటులో లేదు. మీరు ఇంకా కొనసాగించవచ్చు."
+"శబ్దం పనిచేయడం లేదు. అయినా మీరు కొనసాగించవచ్చు."
 ],
 "no_load": [
 "The lesson did not load. Check your connection and try again.",
@@ -537,7 +561,7 @@
 ],
 "sign_learn": [
 "A {lang} sign you can learn to read",
-"{lang} గుర్తును చదవడం నేర్చుకోవచ్చు"
+"మీరు చదవడం నేర్చుకోగల {lang} బోర్డు"
 ],
 "hear_word": [
 "{word}, hear it",
@@ -553,7 +577,7 @@
 ],
 "pool_2": [
 "Medicine",
-"వైద్యం"
+"మందులు"
 ],
 "pool_3": [
 "Temple",
@@ -573,19 +597,19 @@
 ],
 "tip_letter": [
 "This is how {lang} writes the {now} you know from {from}.",
-"{lang} ఇలా {now} ను వ్రాస్తుంది, మీకు {from} నుండి తెలుసు."
+"{from} అక్షరం {now} {lang} లిపిలో ఇలా ఉంటుంది."
 ],
 "tip_mark": [
 "You know that {a} becomes {b}. In the same way, {c} becomes {d}.",
-"{a} అనేది {b} అవుతుందని మీకు తెలుసు. అదే విధంగా, {c} అనేది {d} అవుతుంది."
+"{a} నుండి {b} అవుతుందని మీకు తెలుసు. అలాగే {c} నుండి {d} అవుతుంది."
 ],
 "tip_closest": [
 "{now} is the closest you know from {from}. The new one is the sound in {word}.",
-"{now} అనేది మీకు {from} నుండి తెలిసిన దగ్గరిది. కొత్తది {word} లోని ధ్వని."
+"{from} లిపిలో దీనికి దగ్గరిది {now}. కొత్త శబ్దం {word} అనే పదంలో ఉంది."
 ],
 "tip_near": [
 "{now} is the closest you know from {from}.",
-"{now} అనేది మీకు {from} నుండి తెలిసిన దగ్గరిది."
+"{from} లిపిలో దీనికి దగ్గరిది {now}."
 ],
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",

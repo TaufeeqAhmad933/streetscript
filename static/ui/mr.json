@@ -5,7 +5,7 @@
 ],
 "name_te": [
 "Telugu",
-"तेलगू"
+"तेलुगू"
 ],
 "name_kn": [
 "Kannada",
@@ -37,7 +37,7 @@
 ],
 "back": [
 "Back",
-"मागे जा"
+"मागे"
 ],
 "my_street": [
 "My street",
@@ -45,7 +45,7 @@
 ],
 "clear": [
 "Clear my signs",
-"माझी चिन्हे पुसून टाका"
+"माझ्या पाट्या पुसा"
 ],
 "clear_sure": [
 "Tap again to clear",
@@ -61,11 +61,11 @@
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
-"तुम्ही या {lang} चिन्हे वाचू शकता का?"
+"तुम्ही {lang} मधल्या या पाट्या वाचू शकता का?"
 ],
 "pre_p": [
 "Streetscript will never teach you these six. Learn {n} other signs, then come back and read them.",
-"स्ट्रीटस्क्रिप्ट तुम्हाला या सहा कधीच शिकवणार नाही. {n} इतर चिन्हे शिका, मग परत या आणि ती वाचा."
+"स्ट्रीटस्क्रिप्ट तुम्हाला या सहा पाट्या कधीच शिकवणार नाही. इतर {n} पाट्या शिका, मग परत येऊन या वाचा."
 ],
 "try_now": [
 "Try them now",
@@ -81,7 +81,7 @@
 ],
 "quiz_p": [
 "Sign {n} of {all}. What does it say?",
-"{all} पैकी {n} चिन्हे. हे काय म्हणते?"
+"{all} पैकी पाटी {n}. यावर काय लिहिले आहे?"
 ],
 "cant": [
 "I can't read this",
@@ -89,35 +89,39 @@
 ],
 "started_h": [
 "You read {n} of {all}",
-"तुम्ही {all} पैकी {n} वाचले"
+"तुम्ही {all} पैकी {n} वाचल्या"
 ],
 "started_p": [
 "Now learn {n} other signs. Then you will try these again.",
-"आता {n} इतर चिन्हे शिका. मग तुम्ही हे पुन्हा वापरून पाहाल."
+"आता इतर {n} पाट्या शिका. मग या पुन्हा वाचून पाहा."
 ],
 "teach": [
 "Teach me",
 "मला शिकवा"
 ],
+"res_h": [
+"You read {n} of {all} signs nobody taught you",
+"कोणीही न शिकवलेल्या {all} पैकी {n} पाट्या तुम्ही वाचल्या"
+],
 "res_good": [
 "You worked them out from the symbols you know.",
-"तुम्ही ती तुमच्या माहीत असलेल्या चिन्हांवरून सोडवली."
+"तुम्हाला माहीत असलेल्या अक्षरांवरून तुम्ही त्या वाचल्या."
 ],
 "res_low": [
 "These are hard at first. A few more signs will help.",
-"हे सुरुवातीला कठीण आहेत. आणखी काही चिन्हे मदत करतील."
+"सुरुवातीला या कठीण असतात. आणखी काही पाट्या शिकल्यावर मदत होईल."
 ],
 "res_said": [
 "At the start you said you could not read them.",
-"सुरुवातीला तुम्ही म्हणालात की तुम्ही ते वाचू शकत नाही."
+"सुरुवातीला तुम्ही म्हणालात की तुम्हाला या वाचता येत नाहीत."
 ],
 "res_before": [
 "At the start you read {n}.",
-"सुरुवातीला तुम्ही {n} वाचले."
+"सुरुवातीला तुम्ही {n} वाचल्या होत्या."
 ],
 "tap_hear": [
 "Tap a sign to hear it.",
-"ऐकण्यासाठी एका चिन्हावर टॅप करा."
+"ऐकण्यासाठी एखाद्या पाटीवर टॅप करा."
 ],
 "keep": [
 "Keep learning",
@@ -133,71 +137,83 @@
 ],
 "real_sign": [
 "Now try a real sign",
-"आता एक खरे चिन्ह वापरून पहा"
+"आता खरी पाटी वाचून पाहा"
 ],
 "h_one": [
 "You can read 1 sign",
-"तुम्ही 1 चिन्ह वाचू शकता"
+"तुम्ही 1 पाटी वाचू शकता"
 ],
 "h_many": [
 "You can read {n} signs",
-"तुम्ही {n} चिन्हे वाचू शकता"
+"तुम्ही {n} पाट्या वाचू शकता"
 ],
 "h_start": [
 "Read the signs on your street",
-"तुमच्या रस्त्यावरील सूचना वाचा."
+"तुमच्या रस्त्यावरच्या पाट्या वाचा"
 ],
 "home_got": [
 "{n} {lang} symbols did all of this. Tap a painted sign to hear it.",
-"{n} {lang} चिन्हांनी हे सर्व केले. ते ऐकण्यासाठी रंगवलेल्या चिन्हावर टॅप करा."
+"यासाठी तुम्ही {lang} मधली फक्त {n} अक्षरे शिकलात. ऐकण्यासाठी रंगवलेल्या पाटीवर टॅप करा."
 ],
 "start_en": [
 "They are full of words you already know. Learn two symbols and you can read the red one.",
-"त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. दोन चिन्हे शिका आणि तुम्ही लाल चिन्ह वाचू शकता."
+"त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. दोन अक्षरे शिका आणि लाल पाटी वाचा."
+],
+"start_own": [
+"They are full of words you already know. You learn each new letter from its {from} twin.",
+"त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. प्रत्येक नवे अक्षर तुम्ही त्याच्या {from} जोडीदारावरून शिकाल."
 ],
 "left_one": [
 "1 more sign until your challenge",
-"तुमच्या चॅलेंजपर्यंत आणखी 1 चिन्ह."
+"तुमच्या आव्हानाआधी आणखी 1 पाटी"
 ],
 "left_many": [
 "{n} more signs until your challenge",
-"तुमच्या चॅलेंजपर्यंत आणखी {n} चिन्हे."
+"तुमच्या आव्हानाआधी आणखी {n} पाट्या"
 ],
 "challenge": [
 "Read six signs nobody taught you",
-"तुम्हाला कोणी शिकवलेले नसलेले सहा चिन्ह वाचा."
+"कोणीही न शिकवलेल्या सहा पाट्या वाचा"
+],
+"challenge_seen": [
+"Your challenge: {n} of {all}",
+"तुमचे आव्हान: {all} पैकी {n}"
 ],
 "can_read": [
 "I can read",
-"मी वाचू शकते."
+"मला वाचता येते"
 ],
 "learn_one": [
 "Learn 1 symbol, read a sign",
-"1 चिन्ह शिका, एक चिन्ह वाचा."
+"1 अक्षर शिका, एक पाटी वाचा"
 ],
 "learn_many": [
 "Learn {n} symbols, read a sign",
-"{n} चिन्हे शिका, एक चिन्ह वाचा."
+"{n} अक्षरे शिका, एक पाटी वाचा"
 ],
 "read_next": [
 "Read the next sign",
-"पुढील चिन्ह वाचा."
+"पुढची पाटी वाचा"
 ],
 "cam": [
 "Take a photo",
-"फोटो घ्या."
+"फोटो घ्या"
 ],
 "say": [
 "Say a word",
-"शब्द सांगा."
+"शब्द सांगा"
 ],
 "read_this": [
 "You read this one",
-"तुम्ही हे वाचले."
+"ही तुम्ही वाचली"
+],
+"step": [
+"Symbol {n} of {all}",
+"अक्षर {n}/{all}"
 ],
 "is_written": [
 "is written",
-"लिहिले आहे"
+"असे लिहितात"
 ],
 "becomes": [
 "becomes",
@@ -213,7 +229,7 @@
 ],
 "closest_in": [
 "closest in {lang}",
-"सर्वात जवळचे {lang} मध्ये"
+"{lang} मध्ये सर्वात जवळचे"
 ],
 "sound_know": [
 "a sound you know",
@@ -221,11 +237,11 @@
 ],
 "next_symbol": [
 "Next symbol",
-"पुढील चिन्ह"
+"पुढचे अक्षर"
 ],
 "now_read": [
 "Now read the sign",
-"आता चिन्ह वाचा."
+"आता पाटी वाचा"
 ],
 "prev": [
 "Previous",
@@ -233,35 +249,39 @@
 ],
 "hear": [
 "Hear it",
-"ते ऐका."
+"ऐका"
 ],
 "read_p": [
 "Sound out each symbol, then say the whole word.",
-"प्रत्येक चिन्ह उच्चारून सांगा, मग पूर्ण शब्द सांगा."
+"प्रत्येक अक्षर उच्चारा, मग पूर्ण शब्द म्हणा."
 ],
 "aloud": [
 "Read it aloud",
-"ते मोठ्याने वाचा."
+"ते मोठ्याने वाचा"
 ],
 "show_parts": [
 "Show the parts",
-"भाग दाखवा."
+"भाग दाखवा"
 ],
 "learn_again": [
 "Learn them again",
-"ते पुन्हा शिका."
+"ते पुन्हा शिका"
 ],
 "no_talk": [
 "I can't talk now",
-"मी आता बोलू शकत नाही."
+"आत्ता बोलता येणार नाही"
 ],
 "what": [
 "What does it say?",
-"ते काय म्हणते?"
+"यावर काय लिहिले आहे?"
+],
+"not_this": [
+"Not {word}. Sound out the parts and try again.",
+"{word} नाही. प्रत्येक भाग उच्चारून पुन्हा प्रयत्न करा."
 ],
 "done_h": [
 "You read it",
-"तुम्ही ते वाचले."
+"तुम्ही ते वाचले"
 ],
 "in_english": [
 "In English: {word}",
@@ -269,7 +289,7 @@
 ],
 "f_aloud_knew": [
 "You read it aloud and knew what it meant.",
-"तुम्ही ते मोठ्याने वाचले आणि तुम्हाला त्याचा अर्थ समजला."
+"तुम्ही ते मोठ्याने वाचले आणि त्याचा अर्थही ओळखला."
 ],
 "f_aloud": [
 "You read it aloud.",
@@ -277,11 +297,11 @@
 ],
 "f_wrong": [
 "You worked it out. Hear it once, then say it again.",
-"तुम्ही ते सोडवले. एकदा ऐका, मग ते पुन्हा सांगा."
+"तुम्ही ते ओळखले. एकदा ऐका, मग पुन्हा म्हणा."
 ],
 "f_knew": [
 "You knew what it meant.",
-"तुम्हाला त्याचा अर्थ समजला."
+"तुम्ही त्याचा अर्थ ओळखला."
 ],
 "f_new": [
 "Hear it, then try reading it aloud.",
@@ -297,7 +317,7 @@
 ],
 "next_sign": [
 "Next sign",
-"पुढील चिन्ह"
+"पुढची पाटी"
 ],
 "see_street": [
 "See your street",
@@ -305,11 +325,11 @@
 ],
 "ph_h": [
 "Learn a sign you pass every day",
-"तुम्ही दररोज ज्या चिन्हाजवळून जाता ते शिका"
+"तुम्ही रोज पाहता ती पाटी वाचायला शिका"
 ],
 "ph_p": [
 "Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
-"{lang} चिन्हाचा स्पष्ट, सरळ फोटो घ्या. स्ट्रीटस्क्रिप्ट शब्द शोधते आणि तुम्हाला त्यातील चिन्हे शिकवते."
+"{lang} मधल्या पाटीचा स्पष्ट, सरळ फोटो घ्या. स्ट्रीटस्क्रिप्ट त्यातले शब्द शोधून त्यांची अक्षरे शिकवते."
 ],
 "ph_take": [
 "Take or choose a photo",
@@ -317,7 +337,7 @@
 ],
 "ph_sample": [
 "Try our sample sign",
-"आमचे नमुना चिन्ह वापरून पहा"
+"आमची नमुना पाटी वापरून पाहा"
 ],
 "ph_priv": [
 "Your photo goes to Sarvam to be read. Streetscript does not keep it.",
@@ -333,7 +353,7 @@
 ],
 "ph_reading": [
 "Reading the sign. This can take up to a minute.",
-"चिन्ह वाचले जात आहे. ह्याला एक मिनिटापर्यंत वेळ लागू शकतो."
+"पाटी वाचली जात आहे. याला एक मिनिटापर्यंत वेळ लागू शकतो."
 ],
 "cancel": [
 "Cancel",
@@ -345,11 +365,11 @@
 ],
 "ph_limit": [
 "Today's photo limit is used up. The street still has signs to learn.",
-"आजची फोटो मर्यादा वापरली गेली आहे. रस्त्यावर अजूनही शिकण्यासारखी चिन्हे आहेत."
+"आजची फोटोंची मर्यादा संपली आहे. रस्त्यावर शिकण्यासाठी अजून पाट्या आहेत."
 ],
 "ph_none": [
 "No {lang} words were found. Fill the frame with the sign, or choose another script on your street.",
-"{lang} शब्द आढळले नाहीत. फ्रेम चिन्हाने भरा किंवा तुमच्या रस्त्यावरची दुसरी स्क्रिप्ट निवडा."
+"{lang} मधला एकही शब्द सापडला नाही. फोटो पाटीने भरा, किंवा तुमच्या रस्त्यावर दुसरी लिपी निवडा."
 ],
 "ph_net": [
 "The photo could not be read. Check your connection and try again.",
@@ -365,23 +385,23 @@
 ],
 "why_far": [
 "The sign looks too small. Move closer and try again.",
-"साइन खूप लहान दिसत आहे. जवळ जा आणि पुन्हा प्रयत्न करा."
+"पाटी खूप लहान दिसत आहे. जवळ जाऊन पुन्हा प्रयत्न करा."
 ],
 "why_tilted": [
 "The sign is at an angle. Stand straight in front of it and try again.",
-"साइन एका कोनात आहे. त्याच्या समोर सरळ उभे राहा आणि पुन्हा प्रयत्न करा."
+"पाटी तिरकी दिसत आहे. तिच्या अगदी समोर उभे राहून पुन्हा प्रयत्न करा."
 ],
 "why_script": [
 "This sign seems to be in another script. Choose that script on your street, or try another sign.",
-"हे चिन्ह दुसर्‍या लिपीत असल्याचे दिसते. तुमच्या रस्त्यावर ती लिपी निवडा किंवा दुसरे चिन्ह वापरून पहा."
+"ही पाटी दुसऱ्या लिपीत दिसते. तुमच्या रस्त्यावर ती लिपी निवडा, किंवा दुसरी पाटी वापरून पाहा."
 ],
 "why_no_sign": [
 "No sign was seen in this photo. Fill the frame with the sign.",
-"या फोटोत कोणतेही चिन्ह दिसले नाही. फ्रेममध्ये चिन्ह भरा."
+"या फोटोत पाटी दिसली नाही. फोटो पाटीने भरा."
 ],
 "why_fancy": [
 "The letters on this sign are drawn in an unusual way. Try a plainer sign.",
-"या चिन्हावरील अक्षरे असामान्य पद्धतीने काढलेली आहेत. साधे चिन्ह वापरून पहा."
+"या पाटीवरची अक्षरे वेगळ्या पद्धतीने काढली आहेत. साधी पाटी वापरून पाहा."
 ],
 "your_photo": [
 "Your photo",
@@ -389,11 +409,11 @@
 ],
 "old_one": [
 "1 word you already know when you hear it",
-"1 शब्द जो तुम्हाला ऐकल्यावर आधीच माहीत आहे"
+"1 शब्द जो ऐकताच तुम्ही ओळखाल"
 ],
 "old_many": [
 "{n} words you already know when you hear them",
-"{n} शब्द जे तुम्हाला ऐकल्यावर आधीच माहीत आहेत"
+"{n} शब्द जे ऐकताच तुम्ही ओळखाल"
 ],
 "found_one": [
 "Found 1 word.",
@@ -413,27 +433,27 @@
 ],
 "sym_one": [
 "1 new symbol",
-"1 नवीन चिन्ह"
+"1 नवे अक्षर"
 ],
 "sym_many": [
 "{n} new symbols",
-"{n} नवीन चिन्हे"
+"{n} नवी अक्षरे"
 ],
 "sym_none": [
 "You know these symbols",
-"तुम्हाला ही चिन्हे माहित आहेत"
+"ही अक्षरे तुम्हाला माहीत आहेत"
 ],
 "read_done": [
 "Read",
-"वाचा"
+"वाचले"
 ],
 "word_one": [
 "Learn 1 symbol, read a word",
-"1 चिन्ह शिका, एक शब्द वाचा"
+"1 अक्षर शिका, एक शब्द वाचा"
 ],
 "word_many": [
 "Learn {n} symbols, read a word",
-"{n} चिन्हे शिका, एक शब्द वाचा"
+"{n} अक्षरे शिका, एक शब्द वाचा"
 ],
 "first_word": [
 "Read the word",
@@ -449,27 +469,27 @@
 ],
 "say_p": [
 "Say it the way you always do. Then learn to read it in {lang} letters.",
-"तुम्ही नेहमी करता त्याप्रमाणे सांगा. मग ते {lang} अक्षरांमध्ये वाचायला शिका."
+"तुम्ही नेहमी म्हणता तसेच म्हणा. मग ते {lang} अक्षरांमध्ये वाचायला शिका."
 ],
 "say_go": [
 "Say it",
-"सांगा."
+"सांगा"
 ],
 "say_priv": [
 "Your voice goes to Sarvam to be written down. Streetscript does not keep it.",
-"तुमचा आवाज सर्वमला लिहून घेण्यासाठी जातो. स्ट्रीटस्क्रिप्ट ते ठेवत नाही."
+"तुमचा आवाज लिहून घेण्यासाठी सर्वमकडे जातो. स्ट्रीटस्क्रिप्ट तो ठेवत नाही."
 ],
 "say_got": [
 "Here it is in {lang} letters",
-"हे {lang} अक्षरांमध्ये आहे."
+"{lang} अक्षरांमध्ये हे असे दिसते"
 ],
 "say_note": [
 "This is your own word, spelled by its sound. {lang} may have a different word for it.",
-"हा तुमचा स्वतःचा शब्द आहे, जो त्याच्या आवाजाने उच्चारला जातो. {lang} मध्ये यासाठी वेगळा शब्द असू शकतो."
+"हा तुमचाच शब्द आहे, आवाजाप्रमाणे लिहिलेला. {lang} मध्ये त्यासाठी वेगळा शब्द असू शकतो."
 ],
 "say_again": [
 "Say another word",
-"आणखी एक शब्द सांगा."
+"आणखी एक शब्द सांगा"
 ],
 "say_none": [
 "No word was understood. Say one word, slowly.",
@@ -477,7 +497,7 @@
 ],
 "say_limit": [
 "Today's limit for spoken words is used up. The street still has signs to learn.",
-"आज बोललेल्या शब्दांची मर्यादा संपली आहे. रस्त्यावर अजूनही शिकण्यासारखी चिन्हे आहेत."
+"आजची बोललेल्या शब्दांची मर्यादा संपली आहे. रस्त्यावर शिकण्यासाठी अजून पाट्या आहेत."
 ],
 "say_fail": [
 "Your word could not be written down right now. Try again in a minute.",
@@ -485,7 +505,7 @@
 ],
 "mic": [
 "Allow the microphone for this page, or choose “I can't talk now”.",
-"या पृष्ठासाठी मायक्रोफोन चालू करा, किंवा \"मी आता बोलू शकत नाही\" हा पर्याय निवडा."
+"या पेजसाठी मायक्रोफोनची परवानगी द्या, किंवा “आत्ता बोलता येणार नाही” निवडा."
 ],
 "mic_say": [
 "Allow the microphone for this page, then try again.",
@@ -493,19 +513,19 @@
 ],
 "listening": [
 "Listening",
-"ऐकत आहे."
+"ऐकत आहोत"
 ],
 "checking": [
 "Checking",
-"तपासत आहे."
+"तपासत आहोत"
 ],
 "speak_sign": [
 "Read the sign",
-"चिन्ह वाचा."
+"पाटी वाचा"
 ],
 "speak_word": [
 "Say one word",
-"एक शब्द सांगा."
+"एक शब्द सांगा"
 ],
 "quiet": [
 "No word was heard. Hold the phone closer and try again.",
@@ -513,19 +533,27 @@
 ],
 "l_fail": [
 "Listening is unavailable right now. What does the sign say?",
-"ऐकणे सध्या उपलब्ध नाही. चिन्ह काय म्हणते?"
+"ऐकण्याची सोय आत्ता चालू नाही. पाटीवर काय लिहिले आहे?"
 ],
 "l_limit": [
 "Today's listening limit is used up. What does the sign say?",
-"आज ऐकण्याची मर्यादा संपली आहे. चिन्ह काय म्हणते?"
+"आजची ऐकण्याची मर्यादा संपली आहे. पाटीवर काय लिहिले आहे?"
 ],
 "l_right": [
 "That matches the sign. What does it mean?",
-"ते चिन्हाशी जुळते. त्याचा अर्थ काय आहे?"
+"तुम्ही बरोबर वाचले. याचा अर्थ काय?"
+],
+"l_wrong": [
+"That sounded like “{word}”. Look at each part again.",
+"ते “{word}” असे ऐकू आले. प्रत्येक भाग पुन्हा पाहा."
+],
+"l_wrong2": [
+"That sounded like “{word}”. What do you think the sign means?",
+"ते “{word}” असे ऐकू आले. पाटीचा अर्थ काय असेल?"
 ],
 "no_sound": [
 "Sound is unavailable. You can still carry on.",
-"आवाज उपलब्ध नाही. तरीही तुम्ही पुढे चालू ठेवू शकता."
+"आवाज चालू नाही. तरीही तुम्ही पुढे जाऊ शकता."
 ],
 "no_load": [
 "The lesson did not load. Check your connection and try again.",
@@ -533,7 +561,11 @@
 ],
 "sign_learn": [
 "A {lang} sign you can learn to read",
-"{lang} चिन्ह जे तुम्ही वाचायला शिकू शकता."
+"{lang} मधली एक पाटी जी तुम्ही वाचायला शिकू शकता"
+],
+"hear_word": [
+"{word}, hear it",
+"{word}, ऐका"
 ],
 "controls": [
 "Controls",
@@ -545,7 +577,7 @@
 ],
 "pool_2": [
 "Medicine",
-"वैद्यकशास्त्र"
+"औषध"
 ],
 "pool_3": [
 "Temple",
@@ -565,11 +597,19 @@
 ],
 "tip_letter": [
 "This is how {lang} writes the {now} you know from {from}.",
-"{lang} अशा प्रकारे {now} लिहितो, तुम्हाला {from} कडून माहीत आहे."
+"{from} मधला {now} {lang} मध्ये असा लिहितात."
 ],
 "tip_mark": [
 "You know that {a} becomes {b}. In the same way, {c} becomes {d}.",
-"तुम्हाला माहीत आहे की {a} चे {b} होते. त्याचप्रमाणे, {c} चे {d} होते."
+"तुम्हाला माहीत आहे की {a} पासून {b} होते. तसेच {c} पासून {d} होते."
+],
+"tip_closest": [
+"{now} is the closest you know from {from}. The new one is the sound in {word}.",
+"{from} मध्ये याच्या सर्वात जवळ {now} आहे. नवा आवाज {word} मध्ये आहे तो."
+],
+"tip_near": [
+"{now} is the closest you know from {from}.",
+"{from} मध्ये याच्या सर्वात जवळ {now} आहे."
 ],
 "tip_vowel": [
 "This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
