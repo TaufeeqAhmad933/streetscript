@@ -24,7 +24,8 @@ HOST = os.environ.get("HOST", "127.0.0.1")
 LOCAL = HOST in ("127.0.0.1", "localhost")
 FILES = {"/": ("lesson.html", "text/html"), "/share.jpg": ("share.jpg", "image/jpeg"), "/fonts/ui.woff2": ("fonts/ui.woff2", "font/woff2"),
          **{f"/sample-{c}.jpg": (f"sample-{c}.jpg", "image/jpeg") for c in LANGS},
-         **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or")}}
+         **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or")},
+         **{f"/pic/{p.name}": (f"pic/{p.name}", "image/webp") for p in (ROOT / "static" / "pic").glob("*.webp")}}
 OURS = {lang: {w[lang]: w["id"] for w in WORDS} for lang in LANGS}  # signs whose English word needs no model
 # action: (for everyone, for one visitor) per day.
 LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80), "say": (200, 15)}  # keeps a public link from spending all the credits
