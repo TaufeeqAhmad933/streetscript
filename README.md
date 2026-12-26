@@ -2,7 +2,7 @@
 
 Learn to read an Indian script you don't know, through the words and letters you already do.
 
-## [▶ Open the live app](https://streetscript-oaji.onrender.com)
+## [live app](https://streetscript-oaji.onrender.com)
 
 **https://streetscript-oaji.onrender.com**
 
