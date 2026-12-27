@@ -34,7 +34,7 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 
 **[Open the live application](https://streetscript-oaji.onrender.com)**
 
-- Designed for mobile browsers.
+- Works on phones and laptops, in the browser.
 - No installation or sign-up required.
 - The first visit may take around a minute if the hosting service has been inactive.
 
@@ -72,7 +72,7 @@ When a reading goes wrong, Streetscript identifies the likely missed symbol when
 
 ## Known → Unknown in action
 
-![A Hindi reader's lesson connecting familiar Hindi letters to Telugu symbols, with a tea stall sign](docs/hindi.png)
+![A Hindi reader's lesson: the Hindi letter joined to its Telugu twin while the shopkeeper points at the circled letter on the sign. Below it, a street where the shops with read signs are open](docs/hindi.png)
 
 A Hindi reader sees a familiar letter beside its Telugu counterpart. The connection helps the learner approach an unfamiliar script through existing knowledge.
 
@@ -97,7 +97,8 @@ After the learner has encountered the necessary symbols through other signs, the
 - The app marks the symbol that appears to have caused a reading mistake when the evidence is sufficient.
 - It avoids marking a letter when the transcript does not provide enough evidence.
 - Missed symbols can return in different signs.
-- A missed symbol must be read correctly twice before it leaves the practice list.
+- A symbol that was heard wrong must be read correctly twice before it leaves the practice list. After a wrong guess, once is enough.
+- Practice comes at most once after each new sign, so it never blocks the way to the challenge.
 - Challenge mistakes can lead to additional practice using other signs.
 
 ### A street that responds to learning
@@ -111,6 +112,45 @@ The challenge is the last stop on the first part of the street. It is dark until
 A sign can be skipped. It comes back before the challenge, because the challenge needs its letters.
 
 Learning progress is reflected in the environment rather than only in a progress bar.
+
+## What 15 testers told us
+
+On 27 December 2026, 15 people tried version 4.2 and told us what they thought. Their feedback shaped versions 4.3 and 4.4. Names are left out.
+
+### Two problems that had to be fixed first
+
+| What testers reported | What was wrong | What we changed | Why it was necessary |
+|---|---|---|---|
+| Some were always told that 1 sign was left | If a learner opened the practice for a missed symbol and left it, the main button kept offering the same practice | The street's main button now always leads to the next sign, and then to the challenge (4.3) | Learners could not reach the six unseen signs, which are the only real test of whether they learned |
+| They did not know what "Your challenge" and "Copy my result" were, and could not find them | The challenge was named but never explained, and it was hard to find | It is now a shop at the end of the first signs, marked "? ? ?", which later shows the score. The result has a **Share my result** button (4.3 and 4.4) | A test that nobody can find cannot show anyone their progress |
+
+### Ideas we built
+
+| Tester | What they asked for | What we built | Why it was necessary |
+|---|---|---|---|
+| B | A picture of a bus for "bus" and an auto for "auto", instead of the same shop for everything | Each of the 25 words has its own picture. A bus and an auto drive up when their signs are read (4.3 and 4.4) | It ties the new word to something the learner already knows, which is the idea behind Streetscript |
+| D | A playful character who reacts to right and wrong answers | A shopkeeper who points at the letter to look at and cheers when a sign is read (4.3) | A slip feels like help instead of failure, and her finger shows where to look |
+| C, I | Small but effective animations, and a celebration after a lesson | Falling petals, a cheering shopkeeper, and vehicles that arrive (4.3), added to the shutters and turning letters of 4.2 | Movement is used only when something has happened, so it marks progress and does not distract from the letters |
+| H | Subtle sounds for right answers | Soft sounds for right answers, slips and results, with a switch in Settings (4.3) | Learners know the result without looking away from the sign, and can stay silent in public |
+| G | Hints before the answer is revealed | The button that shows each symbol's sound is now called **Give me a hint**. A wrong choice never reveals the answer (4.3) | The help existed under the name "Show the parts", and testers did not recognise it |
+| J | A skip button | **Skip this sign**. A skipped sign comes back before the challenge (4.3) | Nobody should be stuck on one sign, but the challenge still needs its letters |
+| F | Difficulty that grows step by step | Lessons already began with short signs. Each closed shop now shows how many new symbols it holds (4.3) | The learner can see how big the next step is before taking it |
+| K | The meaning beside the word, in a language they know | This was already shown after a sign is read. The picture now shows the meaning too (4.3 and 4.4) | Showing it earlier would give away the answer |
+
+### Ideas we did not build yet
+
+| Tester | What they asked for | Why not now |
+|---|---|---|
+| A | More languages | Each new script needs its own fixed rules and a fluent reader to check them. A wrong letter is worse than a missing language |
+| L | A game that matches familiar and unfamiliar letters | A good fit for the idea, but it is a new kind of lesson that needs its own testing |
+| N | A spelling challenge with learned words | Streetscript teaches reading first. Spelling is a separate skill and a possible next step |
+| D, O | A conversation with the character, or an AI tutor that explains confusing letters | Fixed rules teach the letters, so that a language model cannot invent an explanation |
+| E | Videos made with AI | We do not expect a video to help someone learn a letter more than the lesson does |
+| J | Dark mode | Useful for comfort, but it does not help anyone learn to read |
+
+Tester M liked it as it was.
+
+**What this feedback is, and what it is not.** These are opinions about using the app. They do not show how much people learned. For that, Streetscript compares how many of the six unseen signs a person can read before and after the lessons. Those results are being collected and will be added here, including the poor ones.
 
 ## Language support
 
@@ -416,14 +456,14 @@ Streetscript is a working prototype. There are areas that need further validatio
 - Slow, hesitant and varied-accent readings need further testing.
 - Missed-symbol detection depends on the accuracy of the speech transcript and comparison rules.
 - Word meanings suggested by language models may be incorrect.
-- The learning experience needs testing with people who are genuinely unfamiliar with the target scripts.
+- Fifteen people have given feedback on using the app, but their learning results are still being collected. It needs more testing with people who are genuinely unfamiliar with the target scripts.
 
 ## Version history
 
 | Version | Changes |
 |---|---|
 | 4.4 | A picture for each of the 25 words, the challenge and its result as a stop on the street, and pictures that fit low laptop windows |
-| 4.3 | Changes asked for by 15 testers: the thing a word names appears when you read it, a shopkeeper who reacts, soft sounds, a hint and a skip button, clearer words for the challenge, and a button to share the result. Fixes a bug that could keep offering the same practice and block the challenge |
+| 4.3 | Changes asked for by [15 testers](#what-15-testers-told-us): the thing a word names appears when you read it, a shopkeeper who reacts, soft sounds, a hint and a skip button, clearer words for the challenge, and a button to share the result. Fixes a bug that could keep offering the same practice and block the challenge |
 | 4.2 | Missed-symbol reinforcement, a new look for phones and laptops with a street rendered in Blender, letters that turn over, shutters that roll up, a choice of script at the start and photo-retention information |
 | 4.1 | Improved translations across eight languages |
 | 4.0 | Multilingual interface, more signs, personal word learning, navigation and progress |
