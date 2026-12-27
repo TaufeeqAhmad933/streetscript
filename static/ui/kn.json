@@ -128,8 +128,8 @@
 "ಕಲಿಯುತ್ತಿರಿ"
 ],
 "copy": [
-"Copy my result",
-"ನನ್ನ ಫಲಿತಾಂಶ ಕಾಪಿ ಮಾಡಿ"
+"Share my result",
+"ನನ್ನ ಫಲಿತಾಂಶ ಶೇರ್ ಮಾಡಿ"
 ],
 "copied": [
 "Copied",
@@ -164,20 +164,20 @@
 "ಇವುಗಳಲ್ಲಿ ನಿಮಗೆ ಈಗಾಗಲೇ ಗೊತ್ತಿರುವ ಪದಗಳಿವೆ. ಪ್ರತಿ ಹೊಸ ಅಕ್ಷರವನ್ನು ಅದರ {from} ಜೋಡಿ ಅಕ್ಷರದಿಂದ ಕಲಿಯುತ್ತೀರಿ."
 ],
 "left_one": [
-"1 more sign until your challenge",
-"ನಿಮ್ಮ ಸವಾಲಿಗೆ ಮೊದಲು ಇನ್ನೂ 1 ಬೋರ್ಡ್"
+"1 more sign, then read six nobody taught you",
+"ಇನ್ನೂ 1 ಬೋರ್ಡ್, ನಂತರ ಯಾರೂ ಕಲಿಸದ ಆರು"
 ],
 "left_many": [
-"{n} more signs until your challenge",
-"ನಿಮ್ಮ ಸವಾಲಿಗೆ ಮೊದಲು ಇನ್ನೂ {n} ಬೋರ್ಡ್‌ಗಳು"
+"{n} more signs, then read six nobody taught you",
+"ಇನ್ನೂ {n} ಬೋರ್ಡ್‌ಗಳು, ನಂತರ ಯಾರೂ ಕಲಿಸದ ಆರು"
 ],
 "challenge": [
 "Read six signs nobody taught you",
 "ಯಾರೂ ಕಲಿಸದ ಆರು ಬೋರ್ಡ್‌ಗಳನ್ನು ಓದಿ"
 ],
 "challenge_seen": [
-"Your challenge: {n} of {all}",
-"ನಿಮ್ಮ ಸವಾಲು: {all} ರಲ್ಲಿ {n}"
+"See your result: {n} of {all}",
+"ನಿಮ್ಮ ಫಲಿತಾಂಶ ನೋಡಿ: {all} ರಲ್ಲಿ {n}"
 ],
 "can_read": [
 "I can read",
@@ -256,8 +256,8 @@
 "ಜೋರಾಗಿ ಓದಿ"
 ],
 "show_parts": [
-"Show the parts",
-"ಭಾಗಗಳನ್ನು ತೋರಿಸಿ"
+"Give me a hint",
+"ಒಂದು ಸುಳಿವು ಕೊಡಿ"
 ],
 "learn_again": [
 "Learn them again",
@@ -638,5 +638,13 @@
 "voice_priv": [
 "Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
 "ನಿಮ್ಮ ಮಾತನ್ನು ಪರಿಶೀಲಿಸಲು ಸರ್ವಮ್‌ಗೆ ಹೋಗುತ್ತದೆ. ಸ್ಟ್ರೀಟ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಅದನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ."
+],
+"skip": [
+"Skip this sign",
+"ಈ ಬೋರ್ಡ್ ಬಿಟ್ಟುಬಿಡಿ"
+],
+"sounds": [
+"Sound effects",
+"ಧ್ವನಿ ಪರಿಣಾಮಗಳು"
 ]
 }

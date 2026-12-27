@@ -31,7 +31,7 @@ button,label,select{font:inherit;cursor:pointer;-webkit-tap-highlight-color:tran
 #app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .panel{display:grid;grid-template-rows:auto 1fr auto;min-width:0;width:100%;max-width:640px;margin:0 auto}
 .pic{position:relative;overflow:hidden;height:34vh;height:34svh;min-height:150px;background:var(--curb)}
-.pic.far{height:37vh;height:37svh}
+.pic.far{height:44vh;height:44svh}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:4px 20px}
 header b{font-size:var(--t3);font-weight:760;color:var(--bur)}
 header button{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--bur);font-weight:700;padding:10px 0;min-height:44px;text-align:start}
@@ -42,6 +42,7 @@ h1:not(:lang(en)){--t5:clamp(28px,7.2vw,38px);letter-spacing:0;line-height:1.28}
 h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32;letter-spacing:-.005em;font-family:UI,var(--target),var(--script),system-ui,sans-serif}
 .wall p{margin:0;max-width:46ch;text-wrap:pretty;font-family:UI,var(--target),system-ui,sans-serif}
 .wall .heard{font-size:clamp(23px,6.4vw,30px);font-weight:740;line-height:1.3;color:var(--bur)}
+.pic.far+.panel .wall{gap:9px;padding-bottom:10px}
 .wall:has(>:only-child){align-content:end}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
@@ -62,6 +63,19 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .mine{background:var(--sage)}.mine img{display:block;width:100%;height:100%;object-fit:contain;padding:12px}
 .view{background:url(/pic/tall.webp?v=1) center 39%/cover}.view.small{height:22vh;height:22svh;background:url(/pic/day.webp?v=1) 72% 40%/cover}
 .view.later:after{content:"";position:absolute;inset:0;background:url(/pic/night.webp?v=1) 72% 40%/cover;animation:gone 1.8s ease-in-out .3s both}
+
+/* What the word means appears in its shop. An auto and a bus drive up to it. */
+.is-gate .lit{background-image:url(/pic/in-gate.webp?v=1)}.is-hotel .lit{background-image:url(/pic/in-hotel.webp?v=1)}.is-mall .lit{background-image:url(/pic/in-mall.webp?v=1)}.is-lab .lit{background-image:url(/pic/in-lab.webp?v=1)}
+.front .ride{inset:auto;left:var(--l);top:var(--t);width:var(--w);height:var(--h);animation:ride 1.25s var(--out) .75s backwards}.is-auto .ride{background-image:url(/pic/ride-auto.webp?v=1);--l:20.55%;--t:63.22%;--w:56.0%;--h:36.78%}.is-bus .ride{background-image:url(/pic/ride-bus.webp?v=1);--l:9.09%;--t:56.67%;--w:82.09%;--h:43.33%}
+@keyframes ride{from{transform:translateX(-135%)}72%{transform:translateX(1.5%)}}
+/* The shopkeeper. She points at the letter to look at and is glad when it is read. */
+.who{position:absolute;right:3%;bottom:-3%;height:42%;aspect-ratio:520/754;background:center/contain no-repeat;transform-origin:50% 100%;pointer-events:none}
+.who.hello{background-image:url(/pic/keeper-hello.webp?v=1)}.who.look{background-image:url(/pic/keeper-look.webp?v=1)}.who.happy{background-image:url(/pic/keeper-happy.webp?v=1);height:39%;right:0;animation:hop .5s var(--out) 1.15s 2 alternate backwards}.who.oops{animation:oops .5s ease-in-out .1s}
+@keyframes hop{to{transform:translateY(-11%) scale(1.02)}}@keyframes oops{25%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.petal{position:absolute;top:-6%;width:10px;height:14px;border-radius:70% 30% 70% 30%;background:var(--gold);opacity:0;animation:fall 1.9s ease-in var(--d) both;pointer-events:none}.petal:nth-child(3n){background:#f08a12}.petal:nth-child(4n){background:#c2272d}
+@keyframes fall{0%{opacity:1;transform:none}80%{opacity:1}to{opacity:0;transform:translate(var(--x),62svh) rotate(420deg)}}
+/* How many new letters a closed shop holds. */
+.shop em{position:absolute;left:50%;top:62%;transform:translateX(-50%);font:700 15px/1.25 UI,var(--script),system-ui,sans-serif;color:var(--ink);background:var(--ivory);border-radius:6px;padding:5px 10px;width:max-content;max-width:74%}
 
 /* Small boards, for a list of signs. */
 .boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;width:100%}.boards.few{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
@@ -88,6 +102,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .trio{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:26px;font-weight:700;line-height:1.35}.trio .sign{font-size:36px}.trio .known{font-family:UI,var(--script),system-ui,sans-serif}
 
 /* Every control. */
+.quiet{background:none;border:0;color:var(--soft);font-weight:700;font-size:var(--t1);min-height:44px;margin:-4px 0;text-decoration:underline;text-underline-offset:4px}
 .dado{position:sticky;bottom:0;z-index:2;background:var(--ivory);padding:10px 20px max(18px,env(safe-area-inset-bottom))}
 .dado>div{display:grid;gap:10px}
 .go,.alt,.pick{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;border:0;border-radius:8px;padding:8px 14px;width:100%;line-height:1.25;transition:transform .12s ease-out,background .12s ease-out}
@@ -103,7 +118,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .set{display:grid;gap:16px;width:min(100%,420px)}.set label{display:grid;gap:4px;font-weight:700}.wall .set p{font-size:var(--t1)}
 select{font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--soft);border-radius:8px;min-height:52px;padding:0 12px;width:100%}
-.wall .alt{width:auto}.group{margin:0;font-size:var(--t3);font-weight:740}
+.wall .alt{width:auto}.set label.tick{display:flex;align-items:center;gap:12px;min-height:48px}.tick input{width:24px;height:24px;margin:0}.group{margin:0;font-size:var(--t3);font-weight:740}
 .reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ask h2{margin:0;font-size:var(--t3);font-weight:740}
 .steps{display:grid;gap:8px;width:100%;font-weight:700;font-size:var(--t1)}.steps>span:first-child{display:flex;gap:4px}.steps i{display:block;flex:1;max-width:36px;height:7px;border-radius:4px;background:var(--edge)}.steps i.on{background:var(--bur)}
 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -116,6 +131,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .shop .face{position:absolute;left:13.5%;top:17.5%;width:73.5%;height:25%}.shop.v1{color:var(--ink)}.shop:not(.done){color:#594a3f}
 .shop.v0{background-image:url(/pic/shop-red-shut.webp?v=1)}.shop.v1{background-image:url(/pic/shop-yellow-shut.webp?v=1)}.shop.v2{background-image:url(/pic/shop-blue-shut.webp?v=1)}
 .shop.v0.done{background-image:url(/pic/shop-red-open.webp?v=1)}.shop.v1.done{background-image:url(/pic/shop-yellow-open.webp?v=1)}.shop.v2.done{background-image:url(/pic/shop-blue-open.webp?v=1)}
+.shop.done.is-gate{background-image:url(/pic/shop-gate.webp?v=1)}.shop.done.is-hotel{background-image:url(/pic/shop-hotel.webp?v=1)}.shop.done.is-mall{background-image:url(/pic/shop-mall.webp?v=1)}.shop.done.is-lab{background-image:url(/pic/shop-lab.webp?v=1)}.shop.done.is-auto{background-image:url(/pic/shop-auto.webp?v=1)}.shop.done.is-bus{background-image:url(/pic/shop-bus.webp?v=1)}
 .shop.next .face{outline:4px solid var(--gold);outline-offset:5px;border-radius:2px}.shop:active{transform:scale(.98)}.shop:focus-visible{outline-offset:-3px}
 @media(hover:hover){.shop:hover{transform:translateY(-5px)}}
 .way{background:var(--road);color:var(--ivory);padding:12px 20px 0}.home .dado{background:var(--road);color:var(--ivory)}
@@ -127,7 +143,9 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .night{background:linear-gradient(rgba(12,16,30,.62),rgba(12,16,30,.62)),url(/pic/night.webp?v=1) 8% 50%/cover}.night .panel{padding-top:20px}.night h1,.night header b,.night header button{color:var(--ivory)}.night .dado{background:none}.night .alt{background:none;color:var(--ivory);box-shadow:inset 0 0 0 2px var(--ivory)}
 .night .plank .face{filter:brightness(.92)}
 
-@media(max-height:700px){.view.first{background:url(/pic/day.webp?v=1) 72% 30%/cover}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:32svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
+@media(max-height:760px){.wall .extra{display:none}.shop em{font-size:12.5px;padding:3px 7px;max-width:84%}}
+@media(max-height:600px){.shop em{display:none}}
+@media(max-height:700px){.view.first{background:url(/pic/day.webp?v=1) 72% 30%/cover}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:41svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
 /* A wide screen: picture left, panel right. */
 @media(min-width:640px) and (min-aspect-ratio:23/20){
 :root{--t5:clamp(34px,4vw,60px)}h1:not(:lang(en)){--t5:clamp(30px,3.2vw,46px)}
@@ -145,20 +163,20 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 #app.home{grid-template:auto auto 1fr auto auto/minmax(0,1fr) minmax(300px,34%)!important}.home header{grid-area:1/1/2/3;padding:clamp(8px,3vh,32px) clamp(24px,4.4vw,64px) 0}.home .wall{grid-area:2/1;padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0;align-content:start}.home .dado{position:static;grid-area:2/2;background:none;color:var(--ink);padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0 0}
 .home .go{background:var(--bur);color:var(--ivory)}.home .go:hover{background:var(--bur-deep)}.home h1{font-size:clamp(34px,5vw,72px)}.home .street{grid-area:4/1/5/3;height:min(57vh,600px);padding-inline:clamp(12px,3vw,48px)}.way{grid-area:5/1/6/3;padding:18px clamp(24px,4.4vw,64px) 22px}.way .steps{grid-template-columns:1fr auto;align-items:center;gap:20px;font-size:var(--t2)}
 }
-@media(min-width:640px) and (min-aspect-ratio:23/20){.shop{max-height:none;margin-inline-end:calc(min(57vh,600px)*-.05)}}
+@media(min-width:640px) and (min-aspect-ratio:23/20){.pic.far+.panel .wall{gap:clamp(12px,2.6vh,24px)}.who{height:46%;right:4%}.who.happy{height:33%;right:0}.shop em{font-size:16px}.shop{max-height:none;margin-inline-end:calc(min(57vh,600px)*-.05)}}
 @media(min-width:1600px) and (min-height:900px){:root{--t1:18px;--t2:21px;--t3:25px;--t4:34px;--t5:clamp(60px,3.9vw,84px)}.go{min-height:72px}.alt{min-height:62px}.pick{min-height:72px}.wide .panel,.night .panel{max-width:820px}.reads{max-width:660px}}
 @media(min-width:640px) and (min-aspect-ratio:23/20) and (max-height:560px){h1,h1:not(:lang(en)){font-size:28px}.go,.pick{min-height:44px}.alt,.duo .alt{min-height:44px}.dado>div{gap:8px}.home .street{height:44vh}}
 /* Less motion: nothing moves, things only fade in. */
-@media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.busy{animation:none!important}.fresh,.turn{animation:fade .3s!important}}@keyframes fade{from{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.busy,.who{animation:none!important}.petal{display:none}.fresh,.turn{animation:fade .3s!important}}@keyframes fade{from{opacity:.3}}
 </style></head><body><div id="app"></div>
 <script>
 const app=document.getElementById("app"),KEY="streetscript-3",SOUNDS=1,player=new Audio();
 const TEACH=["te","kn","hi"],ENGLISH={en:"English",hi:"Hindi",te:"Telugu",kn:"Kannada",mr:"Marathi",gu:"Gujarati",bn:"Bengali",ml:"Malayalam",or:"Odia"};
 const NATIVE={en:"English",hi:"हिन्दी",te:"తెలుగు",kn:"ಕನ್ನಡ",mr:"मराठी",gu:"ગુજરાતી",bn:"বাংলা",ml:"മലയാളം",or:"ଓଡ଼ିଆ"};
 const lessons={},lines={},clash=(l,f)=>l==f||l=="hi"&&f=="mr";
-let L,lang="te",from=null,done={},checks={},weak={},reads={},round,tries,said,taught=[],busy=false,found=null,shot,base=1;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&TEACH.includes(s.lang)&&ENGLISH[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{};weak=s.weak||{};reads=s.reads||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done,checks,weak,reads}))}catch(e){}};
+let quiet=false,passed=new Set(),L,lang="te",from=null,done={},checks={},weak={},reads={},round,tries,said,taught=[],busy=false,found=null,shot,base=1;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&TEACH.includes(s.lang)&&ENGLISH[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{};weak=s.weak||{};reads=s.reads||{};quiet=!!s.quiet}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,from,done,checks,weak,reads,quiet}))}catch(e){}};
 const mine=()=>done[lang]||(done[lang]={});
 const met=()=>new Set(Object.entries(mine()).flatMap(([id,d])=>d.photo?d.photo.parts:(L.rounds.find(r=>r.id==id)||{parts:[]}).parts));
 const fresh=r=>{const k=met();return[...new Set(r.parts)].filter(p=>!k.has(p))};
@@ -205,14 +223,18 @@ addEventListener("popstate",async e=>{if(waiting)return free();const d=(e.state&
 const BOARD={red:0,maroon:0,yellow:1,white:1,blue:2,green:2},v=r=>BOARD[r.paint]||0;
 const word=r=>el("span",{className:"sign",lang,textContent:r.sign});
 /* The shop front of a lesson: shut while its sign is learned, opening once it has been read. look = the symbols to draw a ring around. */
-function front(r,{open=false,look=[],night=false}={}){
-  const w=word(r),f=el("div",{className:`front v${v(r)}${open?" big fresh":""}`});
+const THING=["tea","auto","bus","gate","hotel","mall","lab"],is=r=>THING.includes(r.id)?"is-"+r.id:"";
+const keeper=(pose,oops)=>el("div",{className:`who ${pose}${oops?" oops":""}`,ariaHidden:"true"});
+const petals=()=>Array.from({length:22},(_,i)=>{const p=el("div",{className:"petal",ariaHidden:"true"});p.style.left=(i*37%97)+"%";p.style.setProperty("--d",1+(i*53%90)/100+"s");p.style.setProperty("--x",(i*29%80)-40+"px");return p});
+function front(r,{open=false,look=[],night=false,who="",oops=false}={}){
+  const w=word(r),f=el("div",{className:`front v${v(r)} ${is(r)}${open?" big fresh":""}`});
   if(look.length&&r.parts.join("")==r.sign){let last;w.textContent="";r.parts.forEach((p,i)=>{if(!last||!/^\p{M}/u.test(p))w.append(last=el("span"));last.textContent+=p;if(look.includes(i))last.className="slip"})}  /* a letter and its marks are drawn as one */
   if(open)f.append(el("i",{className:"lit"}),el("i",{className:"shut cut"}),el("div",{className:"roll"},el("i")));else f.append(el("i",{className:"shut"}));
-  f.append(el("div",{className:"face"},w));return el("div",{className:`pic ${open?"far":""} ${night?"dusk":""}`},f)}
+  f.append(el("div",{className:"face"},w));if(open&&(r.id=="auto"||r.id=="bus"))f.append(el("i",{className:"ride"}));
+  return el("div",{className:`pic ${open?"far":""} ${night?"dusk":""}`},f,who?keeper(who,oops):null,...(open?petals():[]))}
 /* A small board. bare = not read yet. */
 const plank=(r,bare,press,label,...more)=>{const n=el(press?"button":"div",{className:"plank",...(press?{type:"button",onclick:press}:{})},el("div",{className:`face ${bare?"bare":"p"+v(r)}`},word(r)),...more);if(label)n.setAttribute("aria-label",label);return n};
-const shop=(r,open,press,label,kind="")=>{const n=el("button",{className:`shop v${v(r)} ${open?"done":""} ${kind}`,type:"button",onclick:press},el("div",{className:"face"},word(r)));n.setAttribute("aria-label",label);return n};
+const shop=(r,open,press,label,kind="")=>{const k=open?0:fresh(r).length,n=el("button",{className:`shop v${v(r)} ${is(r)} ${open?"done":""} ${kind}`,type:"button",onclick:press},el("div",{className:"face"},word(r)),open?null:el("em",{textContent:k?many("sym",k):t("sym_none")}));n.setAttribute("aria-label",label);return n};
 const view=(cls="small")=>el("div",{className:"pic view "+cls});
 /* kind: "" = picture and panel, "wide" = the picture fills a wide screen, "night" = before sunrise, "home" = the street */
 function draw(wall,dado,focus=true,pic=null,kind=""){
@@ -250,8 +272,10 @@ addEventListener("resize",fit);document.fonts&&document.fonts.addEventListener("
 const msg=x=>el("p",{className:"msg",id:"msg",role:"status",textContent:x||""});
 const tell=x=>{const m=document.getElementById("msg");if(m)m.textContent=x};
 async function hear(text){player.src=`/sound?v=${SOUNDS}&lang=${lang}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell(t("no_sound"))}}
+let bell;const TUNE={right:[[659,0],[988,.11]],slip:[[262,0],[233,.12]],done:[[523,0],[659,.12],[784,.24],[1047,.38]]};
+function ping(kind){if(quiet)return;try{bell??=new AudioContext();bell.resume();for(const[f,at]of TUNE[kind]){const o=bell.createOscillator(),g=bell.createGain(),s=bell.currentTime+at;o.type=kind=="slip"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(kind=="slip"?.09:.13,s+.012);g.gain.exponentialRampToValueAtTime(.0008,s+(kind=="slip"?.22:.6));o.connect(g).connect(bell.destination);o.start(s);o.stop(s+.65)}}catch(e){}}
 const get=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
-const soon=()=>{if(soon.did)return;soon.did=[];setTimeout(()=>{for(const c of["red","yellow","blue"])for(const x of["shut","open"])Object.assign(soon.did[soon.did.push(new Image())-1],{src:`/pic/front-${c}-${x}.webp?v=1`})},900)};
+const soon=()=>{if(soon.did)return;soon.did=[];setTimeout(()=>{for(const c of["red","yellow","blue"])for(const x of["shut","open"])Object.assign(soon.did[soon.did.push(new Image())-1],{src:`/pic/front-${c}-${x}.webp?v=1`});for(const n of["keeper-hello","keeper-look","keeper-happy","ride-auto","ride-bus","in-gate","in-hotel","in-mall","in-lab"])soon.did[soon.did.push(new Image())-1].src=`/pic/${n}.webp?v=1`},900)};
 async function load(l,f=from){const id=l+f;try{
     [lines[f],lessons[id]]=await Promise.all([lines[f]||get("/ui?from="+f),lessons[id]||get(`/lesson?lang=${l}&from=${f}`)]);
     lang=l;from=f;L=lessons[id];soon();for(const d of Object.values(mine()))if(d.photo&&d.photo.from==from)for(const[k,v]of Object.entries(d.photo.symbols||{}))L.symbols[k]??=v;save();return true}
@@ -287,28 +311,32 @@ function quiz(when){
   go(at(0))}
 function started(){const n=checks[lang].before.right.length;
   draw([el("h1",{textContent:t("started_h",{n,all:L.unseen.signs.length})}),el("p",{textContent:t("started_p",{n:L.unseen.after})})],[btn("go",t("teach"),()=>go(home,0))],false)}
-function result(){const {before:b,after:a}=checks[lang],all=L.unseen.signs,n=a.right.length,mins=b?Math.max(1,Math.round((a.at-b.at)/60000)):0;
+function result(){ping("done");const {before:b,after:a}=checks[lang],all=L.unseen.signs,n=a.right.length,mins=b?Math.max(1,Math.round((a.at-b.at)/60000)):0;
   const missed=all.filter(r=>!a.right.includes(r.id)).map(r=>r.en);
-  const text=`Streetscript, ${ENGLISH[from]} to ${ENGLISH[lang]}. Signs it never taught me: ${b?(b.said?"could not read them":`read ${b.right.length} of ${all.length}`)+" before, ":""}read ${n} of ${all.length} after ${L.unseen.after} lessons${b?` (${mins} minute${mins==1?"":"s"})`:""}.${missed.length?` Missed: ${missed.join(", ")}.`:""}`;
+  const text=`Streetscript, ${ENGLISH[from]} to ${ENGLISH[lang]}. Signs it never taught me: ${b?(b.said?"could not read them":`read ${b.right.length} of ${all.length}`)+" before, ":""}read ${n} of ${all.length} after ${L.unseen.after} lessons${b&&mins<=60?` (${mins} minute${mins==1?"":"s"})`:""}.${missed.length?` Missed: ${missed.join(", ")}.`:""}`;
   const p=n<all.length&&practice(true);
   draw([el("h1",{textContent:t("res_h",{n,all:all.length})}),
     el("div",{className:"boards"},...all.map(r=>{const ok=a.right.includes(r.id);return plank(r,!ok,()=>hear(r.sign),t("hear_word",{word:r.answer}),el("div",{className:"mark"+(ok?"":" no")},icon(ok?"yes":"no"),el("span",{textContent:r.answer})))})),
     el("p",{textContent:[t(n?"res_good":"res_low"),b?b.said?t("res_said"):t("res_before",{n:b.right.length}):"",t("tap_hear")].filter(Boolean).join(" ")})],
-    [p?btn("go",many("practise",p.list.length),()=>open(p.r,stack.length,p.list)):btn("go",t("real_sign"),()=>go(photo),"camera"),el("div",{className:"two"},btn("alt",t("keep"),()=>go(home,0)),btn("alt",t("copy"),async()=>{try{await navigator.clipboard.writeText(text);tell(t("copied"))}catch(e){tell(text)}})),msg()],true,view("small later"),"wide")}
-/* One thing to do next, the same on the street and after every sign: the challenge, then what slipped, then a new sign. */
-function next(rounds,label,at=stack.length){
+    [p?btn("go",many("practise",p.list.length),()=>open(p.r,stack.length,p.list)):btn("go",t("real_sign"),()=>go(photo),"camera"),el("div",{className:"two"},btn("alt",t("keep"),()=>go(home,0)),btn("alt",t("copy"),async()=>{try{if(matchMedia("(pointer:coarse)").matches&&navigator.share)return await navigator.share({text})}catch(e){if(e.name=="AbortError")return}try{await navigator.clipboard.writeText(text);tell(t("copied"))}catch(e){tell(text)}})),msg()],true,view("small later"),"wide");if(n)app.querySelector(".pic").append(keeper("happy"),...petals())}
+/* The next sign. A skipped one comes back once the others are done, because the challenge needs its letters. */
+function upNext(rounds=L.rounds){const open=rounds.filter(r=>!mine()[r.id]),need=left()?open.filter(r=>L.rounds.indexOf(r)<L.unseen.after&&L.rounds.includes(r)):open,list=need.length?need:open;return list.find(r=>!passed.has(lang+r.id))||list[0]}
+/* One thing to do next: the challenge, then a new sign. A symbol that slipped may come in between, once after each new sign, and it is never in the way of the challenge:
+   the street and the last sign always lead on, and a practice that was opened and left is not offered again until another sign has been read. */
+function next(rounds,label,at=stack.length,street=false){
   if(ready())return btn("go",t("challenge"),()=>{at<stack.length?go(home,0):0;quiz("after")});
-  const p=practice();if(p)return btn("go",many("practise",p.list.length),()=>open(p.r,at,p.list));
-  const r=rounds.find(r=>!mine()[r.id]);if(!r)return null;const n=fresh(r).length;
+  const r=upNext(rounds),had=Object.keys(mine()).length,togo=left(),p=(!r||had>(reads[lang+"_rest"]||0)&&(!togo||togo>1&&!street))&&practice();
+  if(p)return btn("go",many("practise",p.list.length),()=>{reads[lang+"_rest"]=had;save();open(p.r,at,p.list)});
+  if(!r)return null;const n=fresh(r).length;
   return btn("go",label||(n?many("learn",n):t("read_next")),()=>open(r,at))}
 function home(){found=null;
   const ids=Object.keys(mine()),got=ids.length,most=L.rounds.slice(0,L.first).filter(r=>mine()[r.id]).length>=12?L.rounds.length:L.first,street=L.rounds.filter((r,i)=>i<most||mine()[r.id]);
-  const first=street.find(r=>!mine()[r.id]),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
+  const first=upNext(street),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
   const tile=r=>{const ok=mine()[r.id];return shop(r,ok,()=>ok?(hear(r.sign),tell(r.answer||t("read_this"))):open(r),ok?t("hear_word",{word:r.answer||r.sign}):t("sign_learn",{lang:name(lang)}),r==first?"next":"")};
   const row=el("div",{className:"street"},...own().map(tile),...street.map(tile));
   draw([el("h1",{textContent:got?many("h",got):t("h_start")}),
     el("p",{textContent:got?t("home_got",{n:met().size,lang:name(lang)}):from=="en"?t("start_en"):t("start_own",{from:name(from)})})],
-    [next(street),el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false,
+    [next(street,"",stack.length,true),el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false,
     [row,el("div",{className:"way"},...[togo?steps(all-togo,all,many("left",togo)):after?btn("alt",t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}),()=>go(result)):null].filter(Boolean))],"home");
   const spot=row.querySelector(".next");if(spot)row.scrollLeft=spot.offsetLeft-row.clientWidth/2+spot.offsetWidth*(innerWidth<640?.35:-.4)}
 /* Everything that is not learning lives here, so the street has one thing to do. */
@@ -318,9 +346,10 @@ function settings(){
   draw([el("h1",{textContent:t("settings")}),el("div",{className:"set"},
     choose(t("can_read"),Object.entries(NATIVE),from,k=>move(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k)),
     choose(t("teach"),TEACH.filter(k=>!clash(k,from)).map(k=>[k,name(k)]),lang,k=>move(k,from)),
+    el("label",{className:"tick"},el("input",{type:"checkbox",checked:!quiet,onchange:e=>{quiet=!e.target.checked;save();ping("right")}}),t("sounds")),
     el("p",{textContent:t("ph_priv")}),el("p",{textContent:t("say_priv")}))],
     [btn("alt",t("clear"),clear),msg()],false)}
-function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};weak[lang]={};reads[lang]=0;delete checks[lang];save();go(ask,0)}else{b.dataset.sure=1;b.lastChild.textContent=t("clear_sure")}}
+function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};weak[lang]={};reads[lang]=0;delete reads[lang+"_rest"];delete checks[lang];save();go(ask,0)}else{b.dataset.sure=1;b.lastChild.textContent=t("clear_sure")}}
 
 /* One lesson: the new symbols, then the whole sign, then what it means. */
 function open(r,under=stack.length,again=[]){base=under;tries=0;said=null;taught=fresh(r);const list=[...new Set([...again,...taught])];go(list.length?symbol(r,list,0):read(r),under)}
@@ -333,26 +362,27 @@ const symbol=(r,list,i)=>()=>{const s=L.symbols[list[i]],english=from=="en",sile
       el("div",{},old(),...under(silent?s.wasSays:s.knownSays,silent?t("before"):english?t("sound_know"):t(s.closest?"closest_in":"in_lang",{lang:name(from)}))),
       el("span",{className:"sr",textContent:t(silent?"becomes":"is_written")}),
       el("div",{},turn,...under(s.nowSays||s.sound+(s.sound.length<3&&!/[aeiou]/.test(s.sound)?"a":""),t("in_lang",{lang:name(lang)})))),el("h1",{className:"note",textContent:s.tip?t(s.tip[0],v):s.note})],
-    [el("div",{className:s.speak?"duo":""},s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r)))),msg()],true,front(r,{look:r.parts.flatMap((p,k)=>p==list[i]?[k]:[]).slice(0,1)}));
+    [el("div",{className:s.speak?"duo":""},s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r)))),msg()],true,front(r,{look:r.parts.flatMap((p,k)=>p==list[i]?[k]:[]).slice(0,1),who:"look"}));
   if(s.speak)hear(s.speak)};
 const parts=(slip=[])=>el("div",{className:"parts"},...round.parts.map((p,i)=>{const s=L.symbols[p],b=el("button",{type:"button",className:slip.includes(i)?"slip":"",onclick:()=>s.speak&&hear(s.speak)},el("span",{textContent:s.show,lang}),inKnown("i",s.known));b.setAttribute("aria-label",s.sound);return b}));
 const heard=x=>el("p",{className:"heard",role:"status",textContent:x});
 const read=(r,note,help,slip,wrong)=>()=>{round=r;
   draw([wrong?heard(wrong):el("h1",{className:"note",textContent:t("read_p")}),help?parts(slip):null],
     [btn("go",t("aloud"),listen,"mic"),el("div",{className:"level",hidden:true},el("i")),
-     el("div",{className:"two"},help?btn("alt",t("learn_again"),()=>go(symbol(r,[...new Set(slip&&slip.length?slip.map(i=>r.parts[i]):r.parts)],0))):btn("alt",t("show_parts"),()=>swap(read(r,note,true))),btn("alt",t("no_talk"),()=>r.choices?go(mean(r,t("what"))):finish(r))),msg(note||(help||Object.values(mine()).some(d=>d.aloud)?"":t("voice_priv")))],true,front(r,{look:slip}))};
+     el("div",{className:"two"},help?btn("alt",t("learn_again"),()=>go(symbol(r,[...new Set(slip&&slip.length?slip.map(i=>r.parts[i]):r.parts)],0))):btn("alt",t("show_parts"),()=>swap(read(r,note,true))),btn("alt",t("no_talk"),()=>r.choices?go(mean(r,t("what"))):finish(r))),msg(note||(help||Object.values(mine()).some(d=>d.aloud)?"":t("voice_priv"))),
+     !mine()[r.id]&&!r.photo&&!help&&!wrong?el("button",{type:"button",className:"quiet",textContent:t("skip"),onclick:()=>{passed.add(lang+r.id);const n=upNext();n&&n!=r?open(n,base):go(home,0)}}):null],true,front(r,{look:slip,who:wrong?"look":"hello",oops:!!wrong}))};
 const mean=(r,text,wrong=[],slip)=>()=>{round=r;
   draw([el("p",{className:"heard",id:"msg",role:"status",textContent:text}),wrong.length||slip&&slip.length?parts(slip):null],[el("div",{className:"two"},...r.choices.map(c=>{
-    const b=btn("pick",c,()=>{if(c==r.answer)return finish(r);tries++;if(r.familiar){miss(guess(r),r.id,1);save()}swap(mean(r,t("not_this",{word:c}),[...wrong,c],slip))});b.disabled=wrong.includes(c);return b}))],true,front(r,{look:slip}))};
+    const b=btn("pick",c,()=>{if(c==r.answer)return finish(r);tries++;ping("slip");if(r.familiar){miss(guess(r),r.id,1);save()}swap(mean(r,t("not_this",{word:c}),[...wrong,c],slip))});b.disabled=wrong.includes(c);return b}))],true,front(r,{look:slip,who:wrong.length||slip&&slip.length?"look":"hello",oops:wrong.length>0}))};
 function finish(r){const was=mine()[r.id];mine()[r.id]={aloud:said=="right"||!!(was&&was.aloud),first:was?was.first:!tries,...(r.photo?{photo:r.photo}:{})};const won=hit(r),how=said;save();go(()=>painted(r,how,won),base)}
-function painted(r,how,won){round=r;hear(r.sign);
+function painted(r,how,won){round=r;ping("right");const here=turn;setTimeout(()=>turn==here&&hear(r.sign),quiet?0:650);
   const aloud=how=="right",n=Object.keys(mine()).length,rest=found&&found.some(w=>!mine()[w.id]),togo=left();
   const on=rest?btn("go",t(found[0].id.startsWith("word:")?"back_words":"back_photo"),back):(ready()||n%5&&!r.photo)&&next(L.rounds,t("next_sign"),1)||btn("go",t("see_street"),()=>go(home,0));
   const english=r.photo?r.english:r.en,sub=from!="en"&&english?t("in_english",{word:english}):r.meaning&&r.meaning!=r.answer?r.meaning:"";
-  draw([el("h1",{textContent:t("done_h")}),el("p",{textContent:won.length?t("f_fixed",{now:won.map(p=>L.symbols[p].show).join(", ")}):t(aloud?r.choices?"f_aloud_knew":"f_aloud":how=="wrong"?"f_wrong":r.choices?"f_knew":"f_new")}),
+  draw([el("h1",{textContent:t("done_h")}),el("p",{className:won.length?"":"extra",textContent:won.length?t("f_fixed",{now:won.map(p=>L.symbols[p].show).join(", ")}):t(aloud?r.choices?"f_aloud_knew":"f_aloud":how=="wrong"?"f_wrong":r.choices?"f_knew":"f_new")}),
     r.answer?el("div",{className:"trio"},el("span",{className:"sign",lang,textContent:r.sign}),inKnown("span",r.answer),sub?el("small",{textContent:sub}):null):null,
     parts(),togo&&!r.photo?steps(L.unseen.after-togo,L.unseen.after,many("left",togo)):null],
-    [on,el("div",{className:"two"},btn("alt",t("hear"),()=>hear(r.sign),"sound"),btn("alt",t("aloud"),()=>{tries=0;said=null;go(read(r))},"mic")),msg()],true,front(r,{open:true}))}
+    [on,el("div",{className:"two"},btn("alt",t("hear"),()=>hear(r.sign),"sound"),btn("alt",t("aloud"),()=>{tries=0;said=null;go(read(r))},"mic")),msg()],true,front(r,{open:true,who:"happy"}))}
 
 /* A sign from the learner's own street becomes a lesson. */
 const PAINT=["blue","green","maroon","yellow","red"];

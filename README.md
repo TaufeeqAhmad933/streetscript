@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.2](https://img.shields.io/badge/Version-4.2-blue)
+![Version 4.3](https://img.shields.io/badge/Version-4.3-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-8-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -17,6 +17,8 @@
 ---
 
 ## The idea
+
+**You don't speak the language. You can still read the street.**
 
 Moving to a new city should not mean being unable to read the street around you.
 
@@ -101,6 +103,10 @@ After the learner has encountered the necessary symbols through other signs, the
 ### A street that responds to learning
 
 The street begins with every shop closed. When a sign is read, its shutter rolls up, the lit shop appears and its board is painted. The six unseen signs are first shown before sunrise, and the result of the challenge arrives in daylight.
+
+What the word means appears too. Read "bus" and a bus pulls up. The first seven words (tea, auto, bus, gate, hotel, mall and lab) have their own picture, and they cover every sign before the challenge in all three scripts. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
+
+A sign can be skipped. It comes back before the challenge, because the challenge needs its letters.
 
 Learning progress is reflected in the environment rather than only in a progress bar.
 
@@ -414,6 +420,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.3 | Changes asked for by 15 testers: the thing a word names appears when you read it, a shopkeeper who reacts, soft sounds, a hint and a skip button, clearer words for the challenge, and a button to share the result. Fixes a bug that could keep offering the same practice and block the challenge |
 | 4.2 | Missed-symbol reinforcement, a new look for phones and laptops with a street rendered in Blender, letters that turn over, shutters that roll up, a choice of script at the start and photo-retention information |
 | 4.1 | Improved translations across eight languages |
 | 4.0 | Multilingual interface, more signs, personal word learning, navigation and progress |

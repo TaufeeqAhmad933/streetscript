@@ -128,8 +128,8 @@
 "শিখতে থাকুন"
 ],
 "copy": [
-"Copy my result",
-"আমার ফল কপি করুন"
+"Share my result",
+"আমার ফল শেয়ার করুন"
 ],
 "copied": [
 "Copied",
@@ -164,20 +164,20 @@
 "এগুলোতে আপনার চেনা শব্দই আছে। প্রতিটি নতুন অক্ষর আপনি তার {from} জোড়া থেকে শিখবেন।"
 ],
 "left_one": [
-"1 more sign until your challenge",
-"আপনার চ্যালেঞ্জের আগে আর 1টি সাইনবোর্ড"
+"1 more sign, then read six nobody taught you",
+"আর 1টি সাইনবোর্ড, তারপর কেউ শেখায়নি এমন ছয়টি"
 ],
 "left_many": [
-"{n} more signs until your challenge",
-"আপনার চ্যালেঞ্জের আগে আর {n}টি সাইনবোর্ড"
+"{n} more signs, then read six nobody taught you",
+"আর {n}টি সাইনবোর্ড, তারপর কেউ শেখায়নি এমন ছয়টি"
 ],
 "challenge": [
 "Read six signs nobody taught you",
 "কেউ শেখায়নি এমন ছয়টি সাইনবোর্ড পড়ুন"
 ],
 "challenge_seen": [
-"Your challenge: {n} of {all}",
-"আপনার চ্যালেঞ্জ: {all}টির মধ্যে {n}টি"
+"See your result: {n} of {all}",
+"আপনার ফল দেখুন: {all}টির মধ্যে {n}টি"
 ],
 "can_read": [
 "I can read",
@@ -256,8 +256,8 @@
 "জোরে পড়ুন"
 ],
 "show_parts": [
-"Show the parts",
-"অংশগুলো দেখান"
+"Give me a hint",
+"একটু ইঙ্গিত দিন"
 ],
 "learn_again": [
 "Learn them again",
@@ -638,5 +638,13 @@
 "voice_priv": [
 "Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
 "আপনার কথা যাচাইয়ের জন্য সর্বমের কাছে যায়। স্ট্রিটস্ক্রিপ্ট তা রাখে না।"
+],
+"skip": [
+"Skip this sign",
+"এই সাইনবোর্ড বাদ দিন"
+],
+"sounds": [
+"Sound effects",
+"সাউন্ড এফেক্ট"
 ]
 }

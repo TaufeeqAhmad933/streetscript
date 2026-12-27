@@ -134,7 +134,7 @@ class Models(unittest.TestCase):
         self.assertTrue(all("why_" + r in UI for r in app.REASONS))
     def test_a_translation_that_loses_a_blank_is_not_used(self):
         def fake(text, code):
-            return "\n".join("X " + (t.replace("{n}", "") if "challenge" in t else t) for t in text.split("\n"))
+            return "\n".join("X " + (t.replace("{n}", "") if "nobody taught you" in t else t) for t in text.split("\n"))
         with tempfile.TemporaryDirectory() as d, mock.patch.object(app, "ROOT", Path(d)), mock.patch.object(app, "sarvam_translate", fake):
             (Path(d) / "static").mkdir()
             left = app.translate_ui("hi")

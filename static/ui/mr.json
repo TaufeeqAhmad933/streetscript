@@ -128,8 +128,8 @@
 "शिकत राहा"
 ],
 "copy": [
-"Copy my result",
-"माझा निकाल कॉपी करा"
+"Share my result",
+"माझा निकाल शेअर करा"
 ],
 "copied": [
 "Copied",
@@ -164,20 +164,20 @@
 "त्यात तुम्हाला आधीपासून माहीत असलेले शब्द आहेत. प्रत्येक नवे अक्षर तुम्ही त्याच्या {from} जोडीदारावरून शिकाल."
 ],
 "left_one": [
-"1 more sign until your challenge",
-"तुमच्या आव्हानाआधी आणखी 1 पाटी"
+"1 more sign, then read six nobody taught you",
+"आणखी 1 पाटी, मग कोणीही न शिकवलेल्या सहा"
 ],
 "left_many": [
-"{n} more signs until your challenge",
-"तुमच्या आव्हानाआधी आणखी {n} पाट्या"
+"{n} more signs, then read six nobody taught you",
+"आणखी {n} पाट्या, मग कोणीही न शिकवलेल्या सहा"
 ],
 "challenge": [
 "Read six signs nobody taught you",
 "कोणीही न शिकवलेल्या सहा पाट्या वाचा"
 ],
 "challenge_seen": [
-"Your challenge: {n} of {all}",
-"तुमचे आव्हान: {all} पैकी {n}"
+"See your result: {n} of {all}",
+"तुमचा निकाल पाहा: {all} पैकी {n}"
 ],
 "can_read": [
 "I can read",
@@ -256,8 +256,8 @@
 "ते मोठ्याने वाचा"
 ],
 "show_parts": [
-"Show the parts",
-"भाग दाखवा"
+"Give me a hint",
+"थोडी मदत करा"
 ],
 "learn_again": [
 "Learn them again",
@@ -638,5 +638,13 @@
 "voice_priv": [
 "Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
 "तुमचा आवाज तपासण्यासाठी सर्वमकडे जातो. स्ट्रीटस्क्रिप्ट तो ठेवत नाही."
+],
+"skip": [
+"Skip this sign",
+"ही पाटी सोडा"
+],
+"sounds": [
+"Sound effects",
+"ध्वनी प्रभाव"
 ]
 }

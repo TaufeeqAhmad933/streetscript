@@ -128,8 +128,8 @@
 "ଶିଖିବା ଜାରି ରଖନ୍ତୁ"
 ],
 "copy": [
-"Copy my result",
-"ମୋ ଫଳାଫଳ କପି କରନ୍ତୁ"
+"Share my result",
+"ମୋ ଫଳାଫଳ ସେୟାର କରନ୍ତୁ"
 ],
 "copied": [
 "Copied",
@@ -164,20 +164,20 @@
 "ଏଥିରେ ଆପଣ ଜାଣିଥିବା ଶବ୍ଦ ଅଛି। ପ୍ରତ୍ୟେକ ନୂଆ ଅକ୍ଷର ଆପଣ ତା’ର {from} ଯୋଡ଼ିରୁ ଶିଖିବେ।"
 ],
 "left_one": [
-"1 more sign until your challenge",
-"ଆପଣଙ୍କ ଚ୍ୟାଲେଞ୍ଜ ପୂର୍ବରୁ ଆଉ 1ଟି ବୋର୍ଡ"
+"1 more sign, then read six nobody taught you",
+"ଆଉ 1ଟି ବୋର୍ଡ, ତା’ପରେ କେହି ନ ଶିଖାଇଥିବା ଛଅଟି"
 ],
 "left_many": [
-"{n} more signs until your challenge",
-"ଆପଣଙ୍କ ଚ୍ୟାଲେଞ୍ଜ ପୂର୍ବରୁ ଆଉ {n}ଟି ବୋର୍ଡ"
+"{n} more signs, then read six nobody taught you",
+"ଆଉ {n}ଟି ବୋର୍ଡ, ତା’ପରେ କେହି ନ ଶିଖାଇଥିବା ଛଅଟି"
 ],
 "challenge": [
 "Read six signs nobody taught you",
 "କେହି ନ ଶିଖାଇଥିବା ଛଅଟି ବୋର୍ଡ ପଢ଼ନ୍ତୁ"
 ],
 "challenge_seen": [
-"Your challenge: {n} of {all}",
-"ଆପଣଙ୍କ ଚ୍ୟାଲେଞ୍ଜ: {all}ଟି ମଧ୍ୟରୁ {n}ଟି"
+"See your result: {n} of {all}",
+"ଆପଣଙ୍କ ଫଳାଫଳ ଦେଖନ୍ତୁ: {all}ଟି ମଧ୍ୟରୁ {n}ଟି"
 ],
 "can_read": [
 "I can read",
@@ -256,8 +256,8 @@
 "ବଡ଼ ପାଟିରେ ପଢ଼ନ୍ତୁ"
 ],
 "show_parts": [
-"Show the parts",
-"ଅଂଶଗୁଡ଼ିକ ଦେଖାନ୍ତୁ"
+"Give me a hint",
+"ଗୋଟିଏ ସୂଚନା ଦିଅନ୍ତୁ"
 ],
 "learn_again": [
 "Learn them again",
@@ -638,5 +638,13 @@
 "voice_priv": [
 "Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
 "ଆପଣଙ୍କ କଥା ଯାଞ୍ଚ ପାଇଁ ସର୍ବମ୍ ପାଖକୁ ଯାଏ। ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ଏହାକୁ ରଖେ ନାହିଁ।"
+],
+"skip": [
+"Skip this sign",
+"ଏହି ବୋର୍ଡ ଛାଡ଼ନ୍ତୁ"
+],
+"sounds": [
+"Sound effects",
+"ଧ୍ୱନି ପ୍ରଭାବ"
 ]
 }
