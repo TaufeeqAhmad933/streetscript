@@ -47,7 +47,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Words are painted on boards by fit(), which measures the ink so every script sits in the middle of its board. */
-.face{display:grid;place-items:center;overflow:hidden}.sign{display:block;font:700 40px/1.3 var(--script),system-ui,sans-serif;white-space:nowrap}
+.face{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden}.sign{display:block;font:700 40px/1.3 var(--script),system-ui,sans-serif;white-space:nowrap}
 .front{position:absolute;aspect-ratio:1100/1237;transform-origin:0 0}
 .front>i{position:absolute;inset:0;background-size:100% 100%}
 .front .face{position:absolute;left:19%;top:19.9%;width:62%;height:26.5%;color:var(--cream)}.front.v1 .face{color:var(--ink)}
@@ -65,7 +65,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .view.later:after{content:"";position:absolute;inset:0;background:url(/pic/night.webp?v=1) 72% 40%/cover;animation:gone 1.8s ease-in-out .3s both}
 
 /* What the word means appears in its shop. An auto and a bus drive up to it. */
-.is-gate .lit{background-image:url(/pic/in-gate.webp?v=1)}.is-hotel .lit{background-image:url(/pic/in-hotel.webp?v=1)}.is-mall .lit{background-image:url(/pic/in-mall.webp?v=1)}.is-lab .lit{background-image:url(/pic/in-lab.webp?v=1)}
+.is-gate .lit{background-image:url(/pic/in-gate.webp?v=1)}.is-hotel .lit{background-image:url(/pic/in-hotel.webp?v=1)}.is-mall .lit{background-image:url(/pic/in-mall.webp?v=1)}.is-lab .lit{background-image:url(/pic/in-lab.webp?v=1)}.is-coffee .lit{background-image:url(/pic/in-coffee.webp?v=1)}.is-college .lit{background-image:url(/pic/in-college.webp?v=1)}.is-bank .lit{background-image:url(/pic/in-bank.webp?v=1)}.is-metro .lit{background-image:url(/pic/in-metro.webp?v=1)}.is-ticket .lit{background-image:url(/pic/in-ticket.webp?v=1)}.is-mobile .lit{background-image:url(/pic/in-mobile.webp?v=1)}.is-park .lit{background-image:url(/pic/in-park.webp?v=1)}.is-doctor .lit{background-image:url(/pic/in-doctor.webp?v=1)}.is-bakery .lit{background-image:url(/pic/in-bakery.webp?v=1)}.is-petrol .lit{background-image:url(/pic/in-petrol.webp?v=1)}.is-market .lit{background-image:url(/pic/in-market.webp?v=1)}.is-school .lit{background-image:url(/pic/in-school.webp?v=1)}.is-juice .lit{background-image:url(/pic/in-juice.webp?v=1)}.is-salon .lit{background-image:url(/pic/in-salon.webp?v=1)}.is-cinema .lit{background-image:url(/pic/in-cinema.webp?v=1)}.is-station .lit{background-image:url(/pic/in-station.webp?v=1)}.is-pizza .lit{background-image:url(/pic/in-pizza.webp?v=1)}
 .front .ride{inset:auto;left:var(--l);top:var(--t);width:var(--w);height:var(--h);animation:ride 1.25s var(--out) .75s backwards}.is-auto .ride{background-image:url(/pic/ride-auto.webp?v=1);--l:20.55%;--t:63.22%;--w:56.0%;--h:36.78%}.is-bus .ride{background-image:url(/pic/ride-bus.webp?v=1);--l:9.09%;--t:56.67%;--w:82.09%;--h:43.33%}
 @keyframes ride{from{transform:translateX(-135%)}72%{transform:translateX(1.5%)}}
 /* The shopkeeper. She points at the letter to look at and is glad when it is read. */
@@ -131,7 +131,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .shop .face{position:absolute;left:13.5%;top:17.5%;width:73.5%;height:25%}.shop.v1{color:var(--ink)}.shop:not(.done){color:#594a3f}
 .shop.v0{background-image:url(/pic/shop-red-shut.webp?v=1)}.shop.v1{background-image:url(/pic/shop-yellow-shut.webp?v=1)}.shop.v2{background-image:url(/pic/shop-blue-shut.webp?v=1)}
 .shop.v0.done{background-image:url(/pic/shop-red-open.webp?v=1)}.shop.v1.done{background-image:url(/pic/shop-yellow-open.webp?v=1)}.shop.v2.done{background-image:url(/pic/shop-blue-open.webp?v=1)}
-.shop.done.is-gate{background-image:url(/pic/shop-gate.webp?v=1)}.shop.done.is-hotel{background-image:url(/pic/shop-hotel.webp?v=1)}.shop.done.is-mall{background-image:url(/pic/shop-mall.webp?v=1)}.shop.done.is-lab{background-image:url(/pic/shop-lab.webp?v=1)}.shop.done.is-auto{background-image:url(/pic/shop-auto.webp?v=1)}.shop.done.is-bus{background-image:url(/pic/shop-bus.webp?v=1)}
+.shop.done.is-gate{background-image:url(/pic/shop-gate.webp?v=1)}.shop.done.is-hotel{background-image:url(/pic/shop-hotel.webp?v=1)}.shop.done.is-mall{background-image:url(/pic/shop-mall.webp?v=1)}.shop.done.is-lab{background-image:url(/pic/shop-lab.webp?v=1)}.shop.done.is-coffee{background-image:url(/pic/shop-coffee.webp?v=1)}.shop.done.is-college{background-image:url(/pic/shop-college.webp?v=1)}.shop.done.is-bank{background-image:url(/pic/shop-bank.webp?v=1)}.shop.done.is-metro{background-image:url(/pic/shop-metro.webp?v=1)}.shop.done.is-ticket{background-image:url(/pic/shop-ticket.webp?v=1)}.shop.done.is-mobile{background-image:url(/pic/shop-mobile.webp?v=1)}.shop.done.is-park{background-image:url(/pic/shop-park.webp?v=1)}.shop.done.is-doctor{background-image:url(/pic/shop-doctor.webp?v=1)}.shop.done.is-bakery{background-image:url(/pic/shop-bakery.webp?v=1)}.shop.done.is-petrol{background-image:url(/pic/shop-petrol.webp?v=1)}.shop.done.is-market{background-image:url(/pic/shop-market.webp?v=1)}.shop.done.is-school{background-image:url(/pic/shop-school.webp?v=1)}.shop.done.is-juice{background-image:url(/pic/shop-juice.webp?v=1)}.shop.done.is-salon{background-image:url(/pic/shop-salon.webp?v=1)}.shop.done.is-cinema{background-image:url(/pic/shop-cinema.webp?v=1)}.shop.done.is-station{background-image:url(/pic/shop-station.webp?v=1)}.shop.done.is-pizza{background-image:url(/pic/shop-pizza.webp?v=1)}.shop.done.is-auto{background-image:url(/pic/shop-auto.webp?v=1)}.shop.done.is-bus{background-image:url(/pic/shop-bus.webp?v=1)}
 .shop.next .face{outline:4px solid var(--gold);outline-offset:5px;border-radius:2px}.shop:active{transform:scale(.98)}.shop:focus-visible{outline-offset:-3px}
 @media(hover:hover){.shop:hover{transform:translateY(-5px)}}
 .way{background:var(--road);color:var(--ivory);padding:12px 20px 0}.home .dado{background:var(--road);color:var(--ivory)}
@@ -139,12 +139,15 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .dark{color:var(--ivory)}.home .go,.dark .go{background:var(--ivory);color:var(--bur)}
 @media(hover:hover){.home .go:hover,.dark .go:enabled:hover{background:#ffe2bd}}
 
+/* The challenge is a stop on the street, still dark until it is time. */
+.shop.six{color:#4b3d33;filter:brightness(.8) saturate(.55)}.shop.six.done{color:var(--cream)}.shop.six.on{filter:none}.shop.six.on .face{outline:4px solid var(--gold);outline-offset:5px;border-radius:2px}.shop.six em{max-width:80%;text-align:center}.shop.six .sign{font-family:UI,sans-serif;letter-spacing:.04em}
+
 /* Before sunrise: the whole screen is the street. */
 .night{background:linear-gradient(rgba(12,16,30,.62),rgba(12,16,30,.62)),url(/pic/night.webp?v=1) 8% 50%/cover}.night .panel{padding-top:20px}.night h1,.night header b,.night header button{color:var(--ivory)}.night .dado{background:none}.night .alt{background:none;color:var(--ivory);box-shadow:inset 0 0 0 2px var(--ivory)}
 .night .plank .face{filter:brightness(.92)}
 
 @media(max-height:760px){.wall .extra{display:none}.shop em{font-size:12.5px;padding:3px 7px;max-width:84%}}
-@media(max-height:600px){.shop em{display:none}}
+@media(max-height:600px){.shop:not(.six) em{display:none}}
 @media(max-height:700px){.view.first{background:url(/pic/day.webp?v=1) 72% 30%/cover}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:41svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
 /* A wide screen: picture left, panel right. */
 @media(min-width:640px) and (min-aspect-ratio:23/20){
@@ -223,7 +226,7 @@ addEventListener("popstate",async e=>{if(waiting)return free();const d=(e.state&
 const BOARD={red:0,maroon:0,yellow:1,white:1,blue:2,green:2},v=r=>BOARD[r.paint]||0;
 const word=r=>el("span",{className:"sign",lang,textContent:r.sign});
 /* The shop front of a lesson: shut while its sign is learned, opening once it has been read. look = the symbols to draw a ring around. */
-const THING=["tea","auto","bus","gate","hotel","mall","lab"],is=r=>THING.includes(r.id)?"is-"+r.id:"";
+const SCENES="gate hotel mall lab coffee college bank metro ticket mobile park doctor bakery petrol market school juice salon cinema station pizza".split(" "),THING=["tea","auto","bus","shop",...SCENES],is=r=>THING.includes(r.id)?"is-"+r.id:"";
 const keeper=(pose,oops)=>el("div",{className:`who ${pose}${oops?" oops":""}`,ariaHidden:"true"});
 const petals=()=>Array.from({length:22},(_,i)=>{const p=el("div",{className:"petal",ariaHidden:"true"});p.style.left=(i*37%97)+"%";p.style.setProperty("--d",1+(i*53%90)/100+"s");p.style.setProperty("--x",(i*29%80)-40+"px");return p});
 function front(r,{open=false,look=[],night=false,who="",oops=false}={}){
@@ -252,7 +255,8 @@ const ink=(n,text=n.textContent)=>{const c=getComputedStyle(n);pen.font=`${c.fon
 /* Where the shop front sits in its picture. near = the board fills it, far = the whole shop shows. */
 function place(pic){const f=pic.querySelector(".front");if(!f)return;const P=pic.clientWidth,Q=pic.clientHeight,K=1237/1100;
   const at=(w,y,goal)=>{const h=w*K;return{w,x:P/2-w/2,y:Math.min(0,Math.max(Q-h,Q*goal-y*h))}};
-  const near=at(Math.max(Math.min(P*1.34,Q*.9/K*2.6),P,Q/K),.331,.5),far=at(Math.max(P,Math.min(Q/.86/K,P/.7)),.552,.5),o=f.classList.contains("big")?far:near;far.y=Math.max(far.y,-.165*far.w*K);
+  const near=at(Math.max(Math.min(P*1.34,Q*.9/K*2.6),P,Q/K),.331,.5),far=at(P>Q?Math.max(P*.8,Math.min(P,Q/.80/K)):Math.max(P,Math.min(Q/.86/K,P/.7)),.578,.5),o=f.classList.contains("big")?far:near;far.y=Math.max(far.y,-.165*far.w*K);
+  if(o==far&&far.w<P)Object.assign(pic.style,{backgroundImage:getComputedStyle(f.querySelector(".lit")).backgroundImage,backgroundSize:`${P}px ${far.w*K}px`,backgroundPosition:`0 ${far.y}px`,backgroundRepeat:"no-repeat"});else pic.style.backgroundImage="";
   Object.assign(f.style,{width:o.w+"px",left:o.x+"px",top:o.y+"px"});f.style.setProperty("--fx",near.x-far.x+"px");f.style.setProperty("--fy",near.y-far.y+"px");f.style.setProperty("--fs",near.w/far.w)}
 function fit(){
   app.querySelectorAll(".pic").forEach(place);
@@ -275,7 +279,7 @@ async function hear(text){player.src=`/sound?v=${SOUNDS}&lang=${lang}&text=${enc
 let bell;const TUNE={right:[[659,0],[988,.11]],slip:[[262,0],[233,.12]],done:[[523,0],[659,.12],[784,.24],[1047,.38]]};
 function ping(kind){if(quiet)return;try{bell??=new AudioContext();bell.resume();for(const[f,at]of TUNE[kind]){const o=bell.createOscillator(),g=bell.createGain(),s=bell.currentTime+at;o.type=kind=="slip"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(kind=="slip"?.09:.13,s+.012);g.gain.exponentialRampToValueAtTime(.0008,s+(kind=="slip"?.22:.6));o.connect(g).connect(bell.destination);o.start(s);o.stop(s+.65)}}catch(e){}}
 const get=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
-const soon=()=>{if(soon.did)return;soon.did=[];setTimeout(()=>{for(const c of["red","yellow","blue"])for(const x of["shut","open"])Object.assign(soon.did[soon.did.push(new Image())-1],{src:`/pic/front-${c}-${x}.webp?v=1`});for(const n of["keeper-hello","keeper-look","keeper-happy","ride-auto","ride-bus","in-gate","in-hotel","in-mall","in-lab"])soon.did[soon.did.push(new Image())-1].src=`/pic/${n}.webp?v=1`},900)};
+const soon=()=>{if(soon.did)return;soon.did=[];setTimeout(()=>{for(const c of["red","yellow","blue"])for(const x of["shut","open"])Object.assign(soon.did[soon.did.push(new Image())-1],{src:`/pic/front-${c}-${x}.webp?v=1`});for(const n of["keeper-hello","keeper-look","keeper-happy","ride-auto","ride-bus"])soon.did[soon.did.push(new Image())-1].src=`/pic/${n}.webp?v=1`},900)};
 async function load(l,f=from){const id=l+f;try{
     [lines[f],lessons[id]]=await Promise.all([lines[f]||get("/ui?from="+f),lessons[id]||get(`/lesson?lang=${l}&from=${f}`)]);
     lang=l;from=f;L=lessons[id];soon();for(const d of Object.values(mine()))if(d.photo&&d.photo.from==from)for(const[k,v]of Object.entries(d.photo.symbols||{}))L.symbols[k]??=v;save();return true}
@@ -333,12 +337,14 @@ function home(){found=null;
   const ids=Object.keys(mine()),got=ids.length,most=L.rounds.slice(0,L.first).filter(r=>mine()[r.id]).length>=12?L.rounds.length:L.first,street=L.rounds.filter((r,i)=>i<most||mine()[r.id]);
   const first=upNext(street),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
   const tile=r=>{const ok=mine()[r.id];return shop(r,ok,()=>ok?(hear(r.sign),tell(r.answer||t("read_this"))):open(r),ok?t("hear_word",{word:r.answer||r.sign}):t("sign_learn",{lang:name(lang)}),r==first?"next":"")};
-  const row=el("div",{className:"street"},...own().map(tile),...street.map(tile));
+  const six=el("button",{type:"button",className:`shop v2 six ${after?"done on":!togo?"on":""}`,onclick:()=>after?go(result):togo?tell(many("left",togo)):quiz("after")},el("div",{className:"face"},el("span",{className:"sign",textContent:after?`${after.right.length}/${L.unseen.signs.length}`:"? ? ?"})),el("em",{textContent:after?t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}):t("challenge")}));
+  const path=L.rounds.slice(0,all),rest=street.filter(r=>!path.includes(r)&&(after||mine()[r.id]));  /* the signs after it appear once it is done, so every open shop counts */
+  const row=el("div",{className:"street"},...own().map(tile),...path.map(tile),six,...rest.map(tile));
   draw([el("h1",{textContent:got?many("h",got):t("h_start")}),
     el("p",{textContent:got?t("home_got",{n:met().size,lang:name(lang)}):from=="en"?t("start_en"):t("start_own",{from:name(from)})})],
     [next(street,"",stack.length,true),el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false,
     [row,el("div",{className:"way"},...[togo?steps(all-togo,all,many("left",togo)):after?btn("alt",t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}),()=>go(result)):null].filter(Boolean))],"home");
-  const spot=row.querySelector(".next");if(spot)row.scrollLeft=spot.offsetLeft-row.clientWidth/2+spot.offsetWidth*(innerWidth<640?.35:-.4)}
+  const spot=row.querySelector(ready()?".six":".next");if(spot)row.scrollLeft=spot.offsetLeft-row.clientWidth/2+spot.offsetWidth*(innerWidth<640?.35:-.4)}
 /* Everything that is not learning lives here, so the street has one thing to do. */
 function settings(){
   const choose=(text,list,now,fn)=>el("label",{},text,el("select",{onchange:e=>fn(e.target.value)},...list.map(([k,v])=>el("option",{value:k,textContent:v,selected:k==now}))));
@@ -351,8 +357,10 @@ function settings(){
     [btn("alt",t("clear"),clear),msg()],false)}
 function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};weak[lang]={};reads[lang]=0;delete reads[lang+"_rest"];delete checks[lang];save();go(ask,0)}else{b.dataset.sure=1;b.lastChild.textContent=t("clear_sure")}}
 
+/* The picture of the word is fetched while its letters are being learned. */
+const ahead=r=>{if(SCENES.includes(r.id))new Image().src=`/pic/in-${r.id}.webp?v=1`};
 /* One lesson: the new symbols, then the whole sign, then what it means. */
-function open(r,under=stack.length,again=[]){base=under;tries=0;said=null;taught=fresh(r);const list=[...new Set([...again,...taught])];go(list.length?symbol(r,list,0):read(r),under)}
+function open(r,under=stack.length,again=[]){ahead(r);base=under;tries=0;said=null;taught=fresh(r);const list=[...new Set([...again,...taught])];go(list.length?symbol(r,list,0):read(r),under)}
 const symbol=(r,list,i)=>()=>{const s=L.symbols[list[i]],english=from=="en",silent=english&&s.sound=="silent";round=r;
   const card=(x,cls,code)=>el("div",{className:"symbol "+cls,lang:code},el("span",{textContent:x})),under=(says,sub)=>[english&&says?el("div",{className:"says",textContent:says}):null,el("small",{textContent:sub||"\u00a0"})].filter(Boolean);
   const old=()=>silent?card(s.was,"",lang):card(s.knownNow,english?"latin":"",from),face=old();face.setAttribute("aria-hidden","true");

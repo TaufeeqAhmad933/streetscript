@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.3](https://img.shields.io/badge/Version-4.3-blue)
+![Version 4.4](https://img.shields.io/badge/Version-4.4-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-8-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -104,7 +104,9 @@ After the learner has encountered the necessary symbols through other signs, the
 
 The street begins with every shop closed. When a sign is read, its shutter rolls up, the lit shop appears and its board is painted. The six unseen signs are first shown before sunrise, and the result of the challenge arrives in daylight.
 
-What the word means appears too. Read "bus" and a bus pulls up. The first seven words (tea, auto, bus, gate, hotel, mall and lab) have their own picture, and they cover every sign before the challenge in all three scripts. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
+What the word means appears too. Read "bus" and a bus pulls up. Read "park" and there is a park behind the shutter. Every one of the 25 words has its own picture. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
+
+The challenge is the last stop on the first part of the street. It is dark until the signs before it have been read, and afterwards it shows the result. The signs beyond it appear once it is done.
 
 A sign can be skipped. It comes back before the challenge, because the challenge needs its letters.
 
@@ -420,6 +422,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.4 | A picture for each of the 25 words, the challenge and its result as a stop on the street, and pictures that fit low laptop windows |
 | 4.3 | Changes asked for by 15 testers: the thing a word names appears when you read it, a shopkeeper who reacts, soft sounds, a hint and a skip button, clearer words for the challenge, and a button to share the result. Fixes a bug that could keep offering the same practice and block the challenge |
 | 4.2 | Missed-symbol reinforcement, a new look for phones and laptops with a street rendered in Blender, letters that turn over, shutters that roll up, a choice of script at the start and photo-retention information |
 | 4.1 | Improved translations across eight languages |
