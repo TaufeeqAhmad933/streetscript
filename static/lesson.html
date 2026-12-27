@@ -68,6 +68,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .plank{border:0;background:none;color:inherit;padding:0;text-align:start;display:grid;gap:6px;min-width:0;font-weight:700;font-size:var(--t1);line-height:1.3}
 .plank .face{height:clamp(62px,18vw,104px);background:var(--bur);color:var(--cream);border:4px solid var(--wood);border-radius:4px;box-shadow:inset 0 0 0 4px var(--b,var(--bur)),inset 0 0 0 6px currentColor}
 .plank .p1{background:var(--amber);--b:var(--amber);color:var(--ink)}.plank .p2{background:var(--blue);--b:var(--blue)}.plank .bare{background:var(--bare);--b:var(--bare);color:var(--soft)}
+.scripts{grid-template-columns:1fr;gap:14px}.scripts .face{height:clamp(66px,12svh,110px)}.scripts .plank{font-size:var(--t3)}@media(hover:hover){.plank:is(button):hover .face{filter:brightness(1.12)}}
 .mark{display:flex;align-items:center;gap:6px;color:var(--leaf)}.mark.no{color:var(--bur)}.mark svg{width:18px;height:18px;stroke-width:3}.mark span{min-width:0;overflow-wrap:anywhere}
 
 /* The new letter starts as the one you know, then turns over. */
@@ -111,7 +112,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* My street. A shop opens when its sign has been read. */
 .home{grid-template-rows:auto auto minmax(230px,1fr) auto auto!important}.home>*{min-width:0}
 .street{display:flex;align-items:flex-end;overflow-x:auto;scrollbar-width:none;padding:12px 8px 0;border-bottom:12px solid var(--curb);min-height:0;overscroll-behavior-x:contain}.street::-webkit-scrollbar{display:none}
-.shop{position:relative;flex:none;height:100%;aspect-ratio:560/773;margin-inline-end:-10px;align-self:flex-end;max-height:min(470px,92vw);margin-bottom:-2.2%;padding:0;border:0;background:none center bottom/100% 100% no-repeat;color:var(--cream);transition:transform .25s var(--out)}
+.shop{position:relative;flex:none;height:100%;aspect-ratio:560/773;margin-inline-end:max(-4.6vw,-19px);align-self:flex-end;max-height:min(470px,92vw);margin-bottom:-2.2%;padding:0;border:0;background:none center bottom/100% 100% no-repeat;color:var(--cream);transition:transform .25s var(--out)}
 .shop .face{position:absolute;left:13.5%;top:17.5%;width:73.5%;height:25%}.shop.v1{color:var(--ink)}.shop:not(.done){color:#594a3f}
 .shop.v0{background-image:url(/pic/shop-red-shut.webp?v=1)}.shop.v1{background-image:url(/pic/shop-yellow-shut.webp?v=1)}.shop.v2{background-image:url(/pic/shop-blue-shut.webp?v=1)}
 .shop.v0.done{background-image:url(/pic/shop-red-open.webp?v=1)}.shop.v1.done{background-image:url(/pic/shop-yellow-open.webp?v=1)}.shop.v2.done{background-image:url(/pic/shop-blue-open.webp?v=1)}
@@ -140,11 +141,11 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .wide .pic.full:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,240,220,.72),rgba(255,240,220,.64) 40%,rgba(255,240,220,0) 54%)}
 .wide .panel{position:relative;z-index:2;width:47%;grid-template-rows:auto auto auto;padding-left:clamp(12px,3.2vw,44px)}.wide .dado{position:static;background:none}.night .dado{position:static}
 .night{background:linear-gradient(90deg,rgba(12,16,30,.5),rgba(12,16,30,.34) 48%,rgba(12,16,30,0) 60%),url(/pic/night.webp?v=1) 72% 40%/cover}.night .panel{width:50%;grid-template-rows:auto auto auto}
-.plank .face{height:clamp(70px,13vh,116px)}.reads{max-width:560px}.pick{min-height:clamp(48px,7.4vh,62px)}
+.plank .face{height:clamp(70px,13vh,116px)}.reads{max-width:560px}.scripts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(8px,3vh,28px)}.scripts .face{height:clamp(84px,19vh,170px)}.pick{min-height:clamp(48px,7.4vh,62px)}
 #app.home{grid-template:auto auto 1fr auto auto/minmax(0,1fr) minmax(300px,34%)!important}.home header{grid-area:1/1/2/3;padding:clamp(8px,3vh,32px) clamp(24px,4.4vw,64px) 0}.home .wall{grid-area:2/1;padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0;align-content:start}.home .dado{position:static;grid-area:2/2;background:none;color:var(--ink);padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0 0}
-.home .go{background:var(--bur);color:var(--ivory)}.home .go:hover{background:var(--bur-deep)}.home h1{font-size:clamp(34px,5vw,72px)}.home .street{grid-area:4/1/5/3;height:min(52vh,560px);padding-inline:clamp(12px,3vw,48px)}.way{grid-area:5/1/6/3;padding:18px clamp(24px,4.4vw,64px) 22px}.way .steps{grid-template-columns:1fr auto;align-items:center;gap:20px;font-size:var(--t2)}
+.home .go{background:var(--bur);color:var(--ivory)}.home .go:hover{background:var(--bur-deep)}.home h1{font-size:clamp(34px,5vw,72px)}.home .street{grid-area:4/1/5/3;height:min(57vh,600px);padding-inline:clamp(12px,3vw,48px)}.way{grid-area:5/1/6/3;padding:18px clamp(24px,4.4vw,64px) 22px}.way .steps{grid-template-columns:1fr auto;align-items:center;gap:20px;font-size:var(--t2)}
 }
-@media(min-width:640px) and (min-aspect-ratio:23/20){.shop{max-height:none}}
+@media(min-width:640px) and (min-aspect-ratio:23/20){.shop{max-height:none;margin-inline-end:calc(min(57vh,600px)*-.05)}}
 @media(min-width:1600px) and (min-height:900px){:root{--t1:18px;--t2:21px;--t3:25px;--t4:34px;--t5:clamp(60px,3.9vw,84px)}.go{min-height:72px}.alt{min-height:62px}.pick{min-height:72px}.wide .panel,.night .panel{max-width:820px}.reads{max-width:660px}}
 @media(min-width:640px) and (min-aspect-ratio:23/20) and (max-height:560px){h1,h1:not(:lang(en)){font-size:28px}.go,.pick{min-height:44px}.alt,.duo .alt{min-height:44px}.dado>div{gap:8px}.home .street{height:44vh}}
 /* Less motion: nothing moves, things only fade in. */
@@ -260,7 +261,12 @@ const inKnown=(tag,text,props={})=>el(tag,{...props,className:[props.className,f
 /* Everything is taught from something the learner already reads, so that is the first question. */
 function ask(){  /* no language has been chosen yet, so this one screen is always in English */
   draw([el("h1",{textContent:"You're two letters away from reading this Telugu sign"}),el("p",{textContent:t("ask_p")})],
-    [el("h2",{textContent:t("ask_h")}),el("div",{className:"reads"},...Object.entries(NATIVE).map(([k,x])=>{const b=btn("pick",x,async()=>{if(await load(clash(lang,k)?"te"==k?"kn":"te":lang,k))start()});b.lang=k;b.title=ENGLISH[k];return b})),msg()],false,view("first"),"wide ask")}
+    [el("h2",{textContent:t("ask_h")}),el("div",{className:"reads"},...Object.entries(NATIVE).map(([k,x])=>{const b=btn("pick",x,async()=>{if(await load(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k))TESTING?start():go(learn)});b.lang=k;b.title=ENGLISH[k];return b})),msg()],false,view("first"),"wide ask")}
+/* Then what they want to learn: the same word, tea, in each script they can't read yet. */
+const TEA={te:"టీ",kn:"ಟೀ",hi:"टी"};
+function learn(){
+  draw([el("h1",{textContent:t("teach")}),el("div",{className:"boards scripts"},...TEACH.filter(k=>!clash(k,from)).map((k,i)=>{
+    const b=el("button",{type:"button",className:"plank",onclick:async()=>{if(await load(k,from))begun()?go(home,0):go(preview)}},el("div",{className:"face p"+i},el("span",{className:"sign",lang:k,textContent:TEA[k]})),el("span",{textContent:name(k)}));b.dataset.script=k;return b}))],[msg()],false,view("small"),"wide")}
 const begun=()=>checks[lang]||Object.keys(mine()).length;
 const start=()=>begun()?go(home,0):go(preview,Math.min(1,stack.length));
 /* Six signs that are never taught. The learner tries them at the start and again once every symbol in them has been met. */

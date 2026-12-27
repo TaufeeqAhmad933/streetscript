@@ -46,7 +46,7 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 
 ### 1. Start with a language you already know
 
-Choose from eight Indian languages, or English, as your familiar starting language.
+Choose from eight Indian languages, or English, as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
 
 ### 2. Connect a new symbol to a familiar one
 
@@ -100,7 +100,7 @@ After the learner has encountered the necessary symbols through other signs, the
 
 ### A street that responds to learning
 
-The street begins with shops closed. As signs are read, their boards are painted, shutters open and the street becomes brighter.
+The street begins with every shop closed. When a sign is read, its shutter rolls up, the lit shop appears and its board is painted. The six unseen signs are first shown before sunrise, and the result of the challenge arrives in daylight.
 
 Learning progress is reflected in the environment rather than only in a progress bar.
 
@@ -285,6 +285,7 @@ streetscript/
 │   ├── ui.json
 │   ├── ui/
 │   ├── fonts/
+│   ├── pic/
 │   └── sounds/
 │
 ├── tests/
@@ -413,7 +414,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
-| 4.2 | Missed-symbol reinforcement, interactive letter transitions, street progression and photo-retention information |
+| 4.2 | Missed-symbol reinforcement, a new look for phones and laptops with a street rendered in Blender, letters that turn over, shutters that roll up, a choice of script at the start and photo-retention information |
 | 4.1 | Improved translations across eight languages |
 | 4.0 | Multilingual interface, more signs, personal word learning, navigation and progress |
 | 3.0 | Unseen-sign reading challenge |
@@ -423,6 +424,8 @@ Streetscript is a working prototype. There are areas that need further validatio
 ## Licence
 
 The application code is released under the [MIT Licence](LICENSE).
+
+The street pictures were made for this project in Blender.
 
 Fonts are provided by Ek Type under the SIL Open Font License. See `static/fonts/LICENSE.txt` for details.
 
