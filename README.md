@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.9](https://img.shields.io/badge/Version-4.9-blue)
+![Version 4.9](https://img.shields.io/badge/Version-4.9.1-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-11-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -38,6 +38,14 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 - No installation or sign-up required.
 - The first visit may take around a minute if the hosting service has been inactive.
 
+## Watch the demo
+
+[![Streetscript demo: three shop signs turn over, a letter is learned, a slip is ringed and six unseen signs are read](docs/demo.gif)](docs/demo.mp4)
+
+**[Watch the full one-minute video, with sound](docs/demo.mp4)**
+
+*A recording of the real app. The spoken answers are replayed from our tests, and the score shown is a demo run, not a tester's result.*
+
 ## A look inside
 
 ![Streetscript application screens showing language selection, symbol lessons, reading feedback and the interactive street](docs/screens.png)
@@ -48,7 +56,7 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 
 ### 1. Start with a language you already know
 
-Choose from ten Indian languages, or English, as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
+Choose English or one of ten Indian languages (Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam, Odia, Tamil and Punjabi) as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
 
 ### 2. Connect a new symbol to a familiar one
 
@@ -141,10 +149,10 @@ On 27 December 2026, 15 people tried version 4.2 and told us what they thought. 
 
 | Tester | What they asked for | Why not now |
 |---|---|---|
-| A | More languages | Each new script needs its own fixed rules and a fluent reader to check them. A wrong letter is worse than a missing language |
+| A | More scripts to learn | Tamil and Punjabi were added in 4.5 as languages to start from. A new script to learn needs its own fixed rules and a fluent reader to check them. A wrong letter is worse than a missing language |
 | L | A game that matches familiar and unfamiliar letters | A good fit for the idea, but it is a new kind of lesson that needs its own testing |
 | N | A spelling challenge with learned words | Streetscript teaches reading first. Spelling is a separate skill and a possible next step |
-| D, O | A conversation with the character, or an AI tutor that explains confusing letters | Fixed rules teach the letters, so that a language model cannot invent an explanation |
+| D, O | A conversation with the character, or an AI tutor that explains confusing letters | The practice call built in 4.5 is a conversation, but it is not switched on in the live app yet. The letters are still taught by fixed rules, so that a language model cannot invent an explanation |
 | E | Videos made with AI | We do not expect a video to help someone learn a letter more than the lesson does |
 | J | Dark mode | Useful for comfort, but it does not help anyone learn to read |
 
@@ -177,7 +185,7 @@ The interface, instructions, hints and answers are translated into the ten suppo
 
 ### Sarvam AI integrations
 
-Nine Sarvam products run in the app. Dubbing in Content Studio makes the demo video for people who do not follow English, and Sarvam Cowork can use our letter rules through a connector.
+**Eight Sarvam products run in the live app, each with one job.**
 
 | Product | How it is used |
 |---|---|
@@ -189,9 +197,14 @@ Nine Sarvam products run in the app. Dubbing in Content Studio makes the demo vi
 | Gemma 4 via Token Factory | Helps identify why a photograph could not be read |
 | Dictate | Transcribes a word spoken by the learner |
 | Sarvam Translate | Generates the initial interface translations |
-| Voice Agents | A practice call with a shopkeeper, a clinic, a teacher, an auto driver, a tea shop owner or a friend. Each one asks what three signs on their street say, and the learner reads them aloud. [How it is set up](docs/voice-agent.md) |
-| Cowork | Adds Streetscript as a connector, to turn the signs on someone's real route into a reading plan, in [`connector.py`](connector.py) |
-| Content Studio (dubbing) | Dubs the demo video's narrator into Hindi and Telugu, in [`tools/dub.py`](tools/dub.py). Only the narrator is sent, so the Telugu signs being taught are never translated |
+
+**Built, but not part of the live app yet.** We list these separately because we have not yet confirmed them with a real run.
+
+| Product | What is built | What is left |
+|---|---|---|
+| Voice Agents | A practice call with a shopkeeper, a clinic, a teacher, an auto driver, a tea shop owner or a friend. Each one asks what three signs on their street say, and the learner reads them aloud. [How it is set up](docs/voice-agent.md) | Create the agent, add its settings to the server and make a first real call |
+| Cowork | A connector that turns the signs on someone's real route into a reading plan, in [`connector.py`](connector.py) | Try it inside Cowork |
+| Content Studio (dubbing) | A tool that dubs the demo video's narrator into Hindi and Telugu, in [`tools/dub.py`](tools/dub.py). Only the narrator is sent, so the Telugu signs being taught are never translated | Publish a dubbed video |
 
 ### Use it from Sarvam Cowork
 
@@ -364,6 +377,8 @@ streetscript/
 │   └── dub.py
 │
 ├── docs/
+│   ├── demo.mp4
+│   ├── demo.gif
 │   ├── screens.png
 │   ├── hindi.png
 │   └── voice-agent.md
@@ -488,6 +503,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.9.1 | A demo video, new screenshots and a clearer list of the Sarvam products in use. The app itself has not changed |
 | 4.9 | A first screen with a sign in each of the three scripts, which open and turn over to say a word everyone knows |
 | 4.8 | A logo, a way back from the street to the first screen, and clear steps for setting up the practice call |
 | 4.7 | Every lesson shows the letters that came in earlier signs, and a tap opens one again. A word from a photo is always shown with its own letters. Clearer cards for English readers, six recordings that had the wrong vowel or were unclear replaced, and a page foot with who made this |
