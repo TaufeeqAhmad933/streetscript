@@ -10,8 +10,9 @@ import array, base64, difflib, gzip, hashlib, io, json, math, os, random, re, sy
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
-from lessons import BASE, KNOWN, LANGS, UI, bridge_word, describe_all, key, lesson, readable, sounds, split, spoken, words_in
+from urllib.parse import parse_qs, quote, urlparse
+import connector
+from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, bridge_word, lay_out, heard_in, key, lesson, readable, sounds, split, spoken, words_in
 from script_rules import fold, friendly, heard, slips
 
 ROOT = Path(__file__).parent
@@ -21,25 +22,35 @@ MODES = ("verbatim", "translit", "transcribe", "codemix")
 API = os.environ.get("SARVAM_API", "https://api.sarvam.ai")
 TTS_URL = os.environ.get("SARVAM_TTS_URL", "https://api.sarvam.ai/text-to-speech")
 HOST = os.environ.get("HOST", "127.0.0.1")
+CALL_API = os.environ.get("SARVAM_CALL_API", "https://apps.sarvam.ai/api/app-runtime")
+CALL_IDS = ("SARVAM_ORG_ID", "SARVAM_WORKSPACE_ID", "SARVAM_AGENT_ID")
+CALL_NEEDS = (*CALL_IDS, "SARVAM_VOICE_KEY")  # Voice Agents has a key of its own. The usual one is refused
 LOCAL = HOST in ("127.0.0.1", "localhost")
 FILES = {"/": ("lesson.html", "text/html"), "/share.jpg": ("share.jpg", "image/jpeg"), "/fonts/ui.woff2": ("fonts/ui.woff2", "font/woff2"),
+         "/voice-agents.js": ("voice-agents.js", "text/javascript"),
+         "/logo.svg": ("logo.svg", "image/svg+xml"), "/icon.svg": ("icon.svg", "image/svg+xml"),
          **{f"/sample-{c}.jpg": (f"sample-{c}.jpg", "image/jpeg") for c in LANGS},
-         **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or")},
+         **{f"/fonts/sign-{c}.woff2": (f"fonts/sign-{c}.woff2", "font/woff2") for c in ("te", "kn", "hi", "gu", "bn", "ml", "or", "ta", "pa")},
          **{f"/pic/{p.name}": (f"pic/{p.name}", "image/webp") for p in (ROOT / "static" / "pic").glob("*.webp")}}
-OURS = {lang: {w[lang]: w["id"] for w in WORDS} for lang in LANGS}  # signs whose English word needs no model
+OURS = {lang: {w[lang]: w["id"] for w in WORDS + UNSEEN} for lang in LANGS}  # signs whose English word needs no model
 # action: (for everyone, for one visitor) per day.
-LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80), "say": (200, 15)}  # keeps a public link from spending all the credits
+LIMITS = {"listen": (500, 80), "photo": (120, 10), "sound": (400, 80), "say": (200, 15), "call": (40, 4)}  # keeps a public link from spending all the credits
 
 
-def api_key():
-    if os.environ.get("SARVAM_API_KEY"):
-        return os.environ["SARVAM_API_KEY"].strip()
+def setting(name):
+    """From the server's settings, or from .env on your own computer."""
+    if os.environ.get(name):
+        return os.environ[name].strip()
     env = ROOT / ".env"
     if env.exists():
         for line in env.read_text().splitlines():
-            if line.startswith("SARVAM_API_KEY="):
+            if line.startswith(name + "="):
                 return line.split("=", 1)[1].strip().strip("\"'")
-    sys.exit("Add your key first: copy .env.example to .env and paste it after SARVAM_API_KEY=")
+    return ""
+
+
+def api_key():
+    return setting("SARVAM_API_KEY") or sys.exit("Add your key first: copy .env.example to .env and paste it after SARVAM_API_KEY=")
 
 
 def trials(lang):
@@ -218,6 +229,47 @@ def translate_ui(code):
     return [k for k in UI if k not in done or done[k][0] != UI[k]]
 
 
+def can_call():
+    return all(map(setting, CALL_NEEDS))
+
+
+class CallError(RuntimeError):
+    """Why a call did not start. Its text goes to the server's log, so it never holds a key, an id, an address or Sarvam's own words."""
+
+
+CALL_HINTS = {401: "Check SARVAM_VOICE_KEY. It starts with sk_samvaad_", 403: "This key may not use the agent. Check SARVAM_VOICE_KEY",
+              404: "Check the three ids, and that the agent has a saved version", 429: "Sarvam's own limit is reached"}
+
+
+def reason(e):
+    """Sarvam's short name for the error, such as invalid_api_key. Its longer message can hold anything, so it is left out."""
+    try:
+        code = json.loads(e.read(10_000))["error"]["code"]
+        return f" ({code})" if re.fullmatch(r"[a-z]+(_[a-z]+){1,6}", code) and len(code) <= 60 else ""
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+
+
+def voice_agent():
+    """A one-time address for one call with our Sarvam voice agent. The page talks to Sarvam with it, and never sees the key."""
+    org, space, agent = (quote(setting(n), safe="") for n in CALL_IDS)
+    ask = urllib.request.Request(f"{CALL_API}/orgs/{org}/workspaces/{space}/apps/{agent}/url?interaction_type=call",
+                                 headers={"X-API-Key": setting("SARVAM_VOICE_KEY")})
+    try:
+        with urllib.request.urlopen(ask, timeout=15) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise CallError(f"Sarvam returned {e.code}{reason(e)}. {CALL_HINTS.get(e.code, 'Try again later')}") from None
+    except (OSError, ValueError) as e:  # no answer, or not JSON
+        raise CallError(f"Sarvam gave no usable answer ({type(getattr(e, 'reason', e)).__name__})") from None
+    if not isinstance(out, dict) or not all(isinstance(out.get(k), str) and out[k] for k in ("url", "reference_id")):
+        raise CallError("Sarvam's answer has no address in it. Does the agent have a saved version?")
+    if not out["url"].startswith("wss://apps.sarvam.ai/"):  # the page opens this with the microphone on
+        host = re.match(r"wss?://([a-z0-9.-]{1,80})(?=[:/?]|$)", out["url"])
+        raise CallError(f"The address is at {host[1] if host else 'an unknown place'}, not at apps.sarvam.ai")
+    return {"url": out["url"], "reference_id": out["reference_id"]}
+
+
 def bulbul(text, lang):
     out = call(TTS_URL, json.dumps({"text": text, "language_code": lang + "-IN", "model": "bulbul:v4-flash",
                                     "pace": 0.9, "speech_sample_rate": 24000}).encode(), "application/json")
@@ -292,7 +344,7 @@ def check_reading(lang, sign, also, wav, visitor, known="en"):
     if not fold(text):
         return {"status": "quiet"}
     english = next((w["also"] for w in WORDS if w[lang] == sign), [])
-    own = bridge_word("".join(c for c in text if c.isalpha() or ord(c) > 0x900), known) if known != "en" else ""
+    own = bridge_word("".join(c for c in text if c.isalpha() or ord(c) > 0x900), known) if known != "en" else OURS[lang].get(only(text, lang), "")
     if heard(text, [sign, *english, *also]):
         return {"status": "right", "sounds": own or friendly(text), "seconds": secs}
     return {"status": "wrong", "sounds": own or friendly(text), "slips": slips(split(sign), split(only(text, lang))), "seconds": secs}
@@ -325,7 +377,7 @@ def read_photo(lang, known, jpg, visitor):
         english, twin, meaning = meanings.get(w, ("", "", ""))
         english = english or OURS[lang].get(w, "")
         twin = twin if known != "en" and same_word(w, twin, known) else ""
-        out.append({"sign": w, "parts": describe_all(w, symbols, known), "english": english, "meaning": meaning,
+        out.append({"sign": w, **lay_out(w, symbols, known), "english": english, "meaning": meaning,
                     "familiar": bool(english or twin),  # the learner knows this word already, only the letters are new
                     "known": twin or (bridge_word(w, known) if english and known != "en" else english)})
     return {"status": "ok", "words": out, "symbols": symbols}
@@ -337,10 +389,10 @@ def say_word(lang, known, wav, visitor):
         return {"status": "quiet"}
     if not allowed("say", visitor):
         return {"status": "limit"}
-    words, symbols = spoken(dictate(wav, known if known != "en" else lang), lang, known), {}
+    words, symbols = spoken(dictate(wav, heard_in(lang, known)), lang, known), {}
     if not words:
         return {"status": "none"}
-    return {"status": "ok", "words": [{"sign": s, "known": own, "parts": describe_all(s, symbols, known)} for s, own in words],
+    return {"status": "ok", "words": [{"sign": s, "known": own, **lay_out(s, symbols, known)} for s, own in words],
             "symbols": symbols}
 
 
@@ -388,6 +440,10 @@ def check_products():
             "Prism": lambda: "right claim, wrong claim: " + str([bool(prism(["టీ"], "te", {"టీ": (c, "", "")}, "en")["టీ"][0]) for c in ("tea", "umbrella")]),
             "Gemma 4": lambda: "a Hindi sign when Telugu was asked for: " + repr(gemma(pic("hi"), "te")),
             "Translate": lambda: sarvam_translate(UI["left_many"], "hi")}
+    if can_call():
+        jobs["Voice Agents"] = lambda: voice_agent() and "a one-time address, not shown here"
+    else:
+        print(f"SKIP  Voice Agents: not set up yet. It still needs {', '.join(n for n in CALL_NEEDS if not setting(n))}")
     bad = 0
     for product, job in jobs.items():
         try:
@@ -397,7 +453,7 @@ def check_products():
         except Exception as e:
             bad += 1
             print(f"FAIL  {product}: {e!r}")
-    print("All 8 products answered." if not bad else f"{bad} of 8 need a look.")
+    print(f"All {len(jobs)} products answered." if not bad else f"{bad} of {len(jobs)} need a look.")
 
 
 MONTH = 30 * 86400  # fonts, pictures and sounds. Their addresses carry a version, so a corrected one is fetched at once
@@ -439,7 +495,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/ui":
             return self.send(200, ui(self.known("")))
         if path == "/lesson" and lang in LANGS:
-            return self.send(200, lesson(lang, self.known(lang)))
+            return self.send(200, lesson(lang, self.known(lang)) | {"calls": can_call() or ("setup" if LOCAL else False)})  # on your own computer the call can be seen before it is set up
+        if path.startswith("/call/") and path.endswith("/url") and can_call():
+            return self.call()
         if path == "/sound" and lang in LANGS and readable(text, lang) and len(split(text)) <= 12:
             try:
                 return self.send(200, sound(lang, text, self.visitor()), "audio/wav", MONTH)
@@ -453,6 +511,27 @@ class Handler(BaseHTTPRequestHandler):
                                    "summary": summary(lang, "verbatim")})
         self.send(404, {"error": "Not found"})
 
+    def call(self):
+        if not self.headers.get("X-Streetscript"):  # another site's page cannot add this, so it cannot start calls here
+            return self.send(403, {"error": "Calls start on the page"})
+        if not allowed("call", self.visitor()):
+            return self.send(429, {"error": "Today's calls are used up"})
+        try:
+            self.send(200, voice_agent())
+        except Exception as e:
+            print("Call failed:", e if isinstance(e, CallError) else type(e).__name__, flush=True)
+            self.send(502, {"error": "The call did not connect"})
+
+    def mcp(self):
+        """The connector for Sarvam Cowork."""
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            msg = json.loads(self.rfile.read(size)) if 0 < size < 100_000 else None
+        except ValueError:
+            return self.send(400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Not JSON"}})
+        out = connector.answer(msg)
+        self.send(200, out) if out else self.send(202, b"")
+
     def do_HEAD(self):
         self.send_response(200)
         self.end_headers()
@@ -460,6 +539,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         lang, tid = self.args()
         path = urlparse(self.path).path
+        if path == "/mcp":
+            return self.mcp()
         if path == "/check":
             return self.check(lang)
         if path == "/photo":

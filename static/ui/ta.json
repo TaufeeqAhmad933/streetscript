@@ -1,0 +1,786 @@
+{
+"name_en": [
+"English",
+"ஆங்கிலம்"
+],
+"name_te": [
+"Telugu",
+"தெலுங்கு"
+],
+"name_kn": [
+"Kannada",
+"கன்னடம்"
+],
+"name_hi": [
+"Hindi",
+"இந்தி"
+],
+"name_mr": [
+"Marathi",
+"மராத்தி"
+],
+"name_gu": [
+"Gujarati",
+"குஜராத்தி"
+],
+"name_bn": [
+"Bengali",
+"வங்காளம்"
+],
+"name_ml": [
+"Malayalam",
+"மலையாளம்"
+],
+"name_or": [
+"Odia",
+"ஒடியா"
+],
+"name_ta": [
+"Tamil",
+"தமிழ்"
+],
+"name_pa": [
+"Punjabi",
+"பஞ்சாபி"
+],
+"back": [
+"Back",
+"பின்செல்"
+],
+"my_street": [
+"My street",
+"என் தெரு"
+],
+"clear": [
+"Clear my signs",
+"என் பலகைகளை அழி"
+],
+"clear_sure": [
+"Tap again to clear",
+"அழிக்க மீண்டும் தட்டவும்"
+],
+"ask_h": [
+"What can you already read?",
+"உங்களுக்கு எதைப் படிக்கத் தெரியும்?"
+],
+"pre_h": [
+"Can you read these {lang} signs?",
+"இந்த {lang} பலகைகளைப் படிக்க முடியுமா?"
+],
+"pre_p": [
+"Streetscript will never teach you these six. Learn {n} other signs, then come back and read them.",
+"இந்த ஆறு பலகைகளை ஸ்ட்ரீட்ஸ்கிரிப்ட் ஒருபோதும் கற்றுத்தராது. வேறு {n} பலகைகளைக் கற்று, திரும்பி வந்து இவற்றைப் படியுங்கள்."
+],
+"try_now": [
+"Try them now",
+"இப்போது முயற்சி செய்"
+],
+"not_yet": [
+"Not yet, teach me",
+"இன்னும் இல்லை, கற்றுக்கொடு"
+],
+"let_me": [
+"Let me try them",
+"நான் முயற்சி செய்கிறேன்"
+],
+"quiz_p": [
+"Sign {n} of {all}. What does it say?",
+"{all} இல் {n} ஆம் பலகை. இதில் என்ன எழுதியிருக்கிறது?"
+],
+"cant": [
+"I can't read this",
+"இதைப் படிக்க முடியவில்லை"
+],
+"started_h": [
+"You read {n} of {all}",
+"{all} இல் {n} படித்தீர்கள்"
+],
+"started_p": [
+"Now learn {n} other signs. Then you will try these again.",
+"இப்போது வேறு {n} பலகைகளைக் கற்றுக்கொள்ளுங்கள். பிறகு இவற்றை மீண்டும் முயற்சி செய்வீர்கள்."
+],
+"teach": [
+"Teach me",
+"கற்றுக்கொடு"
+],
+"res_h": [
+"You read {n} of {all} signs nobody taught you",
+"யாரும் கற்றுத்தராத {all} பலகைகளில் {n} படித்தீர்கள்"
+],
+"res_good": [
+"You worked them out from the symbols you know.",
+"உங்களுக்குத் தெரிந்த எழுத்துகளை வைத்துக் கண்டுபிடித்தீர்கள்."
+],
+"res_low": [
+"These are hard at first. A few more signs will help.",
+"முதலில் இவை கடினம்தான். இன்னும் சில பலகைகள் உதவும்."
+],
+"res_said": [
+"At the start you said you could not read them.",
+"தொடக்கத்தில் இவற்றைப் படிக்க முடியவில்லை என்றீர்கள்."
+],
+"res_before": [
+"At the start you read {n}.",
+"தொடக்கத்தில் {n} படித்தீர்கள்."
+],
+"tap_hear": [
+"Tap a sign to hear it.",
+"ஒரு பலகையைத் தட்டினால் அதைக் கேட்கலாம்."
+],
+"keep": [
+"Keep learning",
+"தொடர்ந்து கற்றுக்கொள்"
+],
+"copy": [
+"Share my result",
+"என் முடிவைப் பகிர்"
+],
+"copied": [
+"Copied",
+"நகலெடுக்கப்பட்டது"
+],
+"real_sign": [
+"Now try a real sign",
+"இப்போது உண்மையான பலகையை முயற்சி செய்"
+],
+"h_one": [
+"You can read 1 sign",
+"உங்களால் 1 பலகையைப் படிக்க முடியும்"
+],
+"h_many": [
+"You can read {n} signs",
+"உங்களால் {n} பலகைகளைப் படிக்க முடியும்"
+],
+"h_start": [
+"Read the signs on your street",
+"உங்கள் தெருவில் உள்ள பலகைகளைப் படியுங்கள்"
+],
+"home_got": [
+"{n} {lang} symbols did all of this. Tap a painted sign to hear it.",
+"{n} {lang} எழுத்துகள்தான் இதையெல்லாம் செய்தன. வண்ணப் பலகையைத் தட்டினால் அதைக் கேட்கலாம்."
+],
+"start_en": [
+"They are full of words you already know. Learn two symbols and open the first shop.",
+"இவற்றில் நிறைய சொற்கள் உங்களுக்கு ஏற்கனவே தெரியும். இரண்டு எழுத்துகளைக் கற்று முதல் கடையைத் திறக்கவும்."
+],
+"start_own": [
+"They are full of words you already know. You learn each new letter from its {from} twin.",
+"இவற்றில் நிறைய சொற்கள் உங்களுக்கு ஏற்கனவே தெரியும். ஒவ்வொரு புதிய எழுத்தையும் அதற்கு இணையான {from} எழுத்து மூலம் கற்கிறீர்கள்."
+],
+"left_one": [
+"1 more sign, then read six nobody taught you",
+"இன்னும் 1 பலகை, பிறகு யாரும் கற்றுத்தராத ஆறைப் படியுங்கள்"
+],
+"left_many": [
+"{n} more signs, then read six nobody taught you",
+"இன்னும் {n} பலகைகள், பிறகு யாரும் கற்றுத்தராத ஆறைப் படியுங்கள்"
+],
+"challenge": [
+"Read six signs nobody taught you",
+"யாரும் கற்றுத்தராத ஆறு பலகைகளைப் படி"
+],
+"challenge_seen": [
+"See your result: {n} of {all}",
+"உங்கள் முடிவைப் பார்: {all} இல் {n}"
+],
+"can_read": [
+"I can read",
+"எனக்குப் படிக்கத் தெரிந்தது"
+],
+"learn_one": [
+"Learn 1 symbol, read a sign",
+"1 எழுத்தைக் கற்று, ஒரு பலகையைப் படி"
+],
+"learn_many": [
+"Learn {n} symbols, read a sign",
+"{n} எழுத்துகளைக் கற்று, ஒரு பலகையைப் படி"
+],
+"read_next": [
+"Read the next sign",
+"அடுத்த பலகையைப் படி"
+],
+"cam": [
+"Take a photo",
+"படம் எடு"
+],
+"say": [
+"Say a word",
+"ஒரு சொல் சொல்"
+],
+"read_this": [
+"You read this one",
+"இதைப் படித்துவிட்டீர்கள்"
+],
+"step": [
+"Symbol {n} of {all}",
+"{all} இல் {n} ஆம் எழுத்து"
+],
+"is_written": [
+"is written",
+"இப்படி எழுதப்படும்"
+],
+"becomes": [
+"becomes",
+"இப்படி மாறும்"
+],
+"before": [
+"before",
+"முன்பு"
+],
+"in_lang": [
+"in {lang}",
+"{lang} மொழியில்"
+],
+"closest_in": [
+"closest in {lang}",
+"{lang} மொழியில் மிக அருகில்"
+],
+"sound_know": [
+"a sound you know",
+"உங்களுக்குத் தெரிந்த ஒலி"
+],
+"next_symbol": [
+"Next symbol",
+"அடுத்த எழுத்து"
+],
+"now_read": [
+"Now read the sign",
+"இப்போது பலகையைப் படி"
+],
+"hear": [
+"Hear it",
+"கேள்"
+],
+"read_p": [
+"Sound out each symbol, then say the whole word.",
+"ஒவ்வொரு எழுத்தாக ஒலித்துப் பார்த்து, பிறகு முழுச் சொல்லையும் சொல்லுங்கள்."
+],
+"aloud": [
+"Read it aloud",
+"சத்தமாகப் படி"
+],
+"show_parts": [
+"Give me a hint",
+"ஒரு குறிப்பு கொடு"
+],
+"learn_again": [
+"Learn them again",
+"மீண்டும் கற்றுக்கொள்"
+],
+"no_talk": [
+"I can't talk now",
+"இப்போது பேச முடியாது"
+],
+"what": [
+"What does it say?",
+"இதில் என்ன எழுதியிருக்கிறது?"
+],
+"not_this": [
+"Not {word}. Sound out the parts and try again.",
+"{word} இல்லை. ஒவ்வொரு எழுத்தாக ஒலித்து மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"done_h": [
+"You read it",
+"படித்துவிட்டீர்கள்"
+],
+"in_english": [
+"In English: {word}",
+"ஆங்கிலத்தில்: {word}"
+],
+"f_aloud_knew": [
+"You read it aloud and knew what it meant.",
+"சத்தமாகப் படித்தீர்கள், அதன் பொருளும் உங்களுக்குத் தெரிந்திருந்தது."
+],
+"f_aloud": [
+"You read it aloud.",
+"சத்தமாகப் படித்தீர்கள்."
+],
+"f_wrong": [
+"You worked it out. Hear it once, then say it again.",
+"நீங்களே கண்டுபிடித்தீர்கள். ஒருமுறை கேளுங்கள், பிறகு மீண்டும் சொல்லுங்கள்."
+],
+"f_knew": [
+"You knew what it meant.",
+"அதன் பொருள் உங்களுக்குத் தெரிந்திருந்தது."
+],
+"f_new": [
+"Hear it, then try reading it aloud.",
+"இதைக் கேளுங்கள், பிறகு சத்தமாகப் படித்துப் பாருங்கள்."
+],
+"back_photo": [
+"Back to your photo",
+"உங்கள் படத்துக்குத் திரும்பு"
+],
+"back_words": [
+"Back to your words",
+"உங்கள் சொற்களுக்குத் திரும்பு"
+],
+"next_sign": [
+"Next sign",
+"அடுத்த பலகை"
+],
+"see_street": [
+"See your street",
+"உங்கள் தெருவைப் பார்"
+],
+"ph_h": [
+"Learn a sign you pass every day",
+"தினமும் கடந்து செல்லும் பலகையைப் படிக்கக் கற்றுக்கொள்ளுங்கள்"
+],
+"ph_p": [
+"Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
+"ஒரு {lang} பலகையை நேராக, தெளிவாகப் படம் எடுங்கள். ஸ்ட்ரீட்ஸ்கிரிப்ட் அதில் உள்ள சொற்களைக் கண்டுபிடித்து, அவற்றின் எழுத்துகளைக் கற்றுத்தரும்."
+],
+"ph_take": [
+"Take or choose a photo",
+"படம் எடு அல்லது தேர்ந்தெடு"
+],
+"ph_sample": [
+"Try our sample sign",
+"எங்கள் மாதிரிப் பலகையை முயற்சி செய்"
+],
+"ph_priv": [
+"Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
+"உங்கள் படம் படிக்கப்படுவதற்காக சர்வமுக்குச் செல்கிறது. சர்வம் அதை 45 நாட்கள் வரை வைத்திருக்கலாம். ஸ்ட்ரீட்ஸ்கிரிப்ட் அதை வைத்திருக்காது. முகங்களும் வண்டி எண்களும் வராமல் பார்த்துக்கொள்ளுங்கள்."
+],
+"ph_file": [
+"That file could not be opened. Choose a JPEG or PNG photo.",
+"அந்தக் கோப்பைத் திறக்க முடியவில்லை. JPEG அல்லது PNG படத்தைத் தேர்ந்தெடுங்கள்."
+],
+"ph_sample_fail": [
+"The sample did not load. Try again.",
+"மாதிரி ஏற்றப்படவில்லை. மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"ph_reading": [
+"Reading the sign. This can take up to a minute.",
+"பலகையைப் படிக்கிறது. இதற்கு ஒரு நிமிடம் வரை ஆகலாம்."
+],
+"cancel": [
+"Cancel",
+"வேண்டாம்"
+],
+"ph_fail": [
+"The photo could not be read right now. Try again in a minute.",
+"இப்போது படத்தைப் படிக்க முடியவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"ph_limit": [
+"Today's photo limit is used up. The street still has signs to learn.",
+"இன்றைய பட வரம்பு முடிந்துவிட்டது. தெருவில் கற்க இன்னும் பலகைகள் உள்ளன."
+],
+"ph_none": [
+"No {lang} words were found. Fill the frame with the sign, or choose another script on your street.",
+"{lang} சொற்கள் எதுவும் கிடைக்கவில்லை. பலகை படம் முழுவதும் தெரியும்படி எடுங்கள், அல்லது உங்கள் தெருவில் வேறு லிபியைத் தேர்ந்தெடுங்கள்."
+],
+"ph_net": [
+"The photo could not be read. Check your connection and try again.",
+"படத்தைப் படிக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"why_dark": [
+"The photo looks too dark. Try again in better light.",
+"படம் மிகவும் இருட்டாகத் தெரிகிறது. நல்ல வெளிச்சத்தில் மீண்டும் எடுங்கள்."
+],
+"why_blurry": [
+"The photo looks blurred. Hold the phone still and try again.",
+"படம் மங்கலாகத் தெரிகிறது. போனை அசைக்காமல் பிடித்து மீண்டும் எடுங்கள்."
+],
+"why_far": [
+"The sign looks too small. Move closer and try again.",
+"பலகை மிகச் சிறியதாகத் தெரிகிறது. அருகில் சென்று மீண்டும் எடுங்கள்."
+],
+"why_tilted": [
+"The sign is at an angle. Stand straight in front of it and try again.",
+"பலகை சாய்வாக உள்ளது. அதற்கு நேராக நின்று மீண்டும் எடுங்கள்."
+],
+"why_script": [
+"This sign seems to be in another script. Choose that script on your street, or try another sign.",
+"இந்தப் பலகை வேறு லிபியில் இருப்பதுபோல் தெரிகிறது. உங்கள் தெருவில் அந்த லிபியைத் தேர்ந்தெடுங்கள், அல்லது வேறு பலகையை முயற்சி செய்யுங்கள்."
+],
+"why_no_sign": [
+"No sign was seen in this photo. Fill the frame with the sign.",
+"இந்தப் படத்தில் பலகை எதுவும் தெரியவில்லை. பலகை படம் முழுவதும் தெரியும்படி எடுங்கள்."
+],
+"why_fancy": [
+"The letters on this sign are drawn in an unusual way. Try a plainer sign.",
+"இந்தப் பலகையின் எழுத்துகள் வித்தியாசமான வடிவில் உள்ளன. எளிமையான பலகையை முயற்சி செய்யுங்கள்."
+],
+"your_photo": [
+"Your photo",
+"உங்கள் படம்"
+],
+"old_one": [
+"1 word you already know when you hear it",
+"கேட்டால் உங்களுக்கு ஏற்கனவே தெரிந்த 1 சொல்"
+],
+"old_many": [
+"{n} words you already know when you hear them",
+"கேட்டால் உங்களுக்கு ஏற்கனவே தெரிந்த {n} சொற்கள்"
+],
+"found_one": [
+"Found 1 word.",
+"1 சொல் கிடைத்தது."
+],
+"found_many": [
+"Found {n} words.",
+"{n} சொற்கள் கிடைத்தன."
+],
+"new_one": [
+"1 new word",
+"1 புதிய சொல்"
+],
+"new_many": [
+"{n} new words",
+"{n} புதிய சொற்கள்"
+],
+"sym_one": [
+"1 new symbol",
+"1 புதிய எழுத்து"
+],
+"sym_many": [
+"{n} new symbols",
+"{n} புதிய எழுத்துகள்"
+],
+"sym_none": [
+"You know these symbols",
+"இந்த எழுத்துகள் உங்களுக்குத் தெரியும்"
+],
+"read_done": [
+"Read",
+"படித்தது"
+],
+"word_one": [
+"Learn 1 symbol, read a word",
+"1 எழுத்தைக் கற்று, ஒரு சொல்லைப் படி"
+],
+"word_many": [
+"Learn {n} symbols, read a word",
+"{n} எழுத்துகளைக் கற்று, ஒரு சொல்லைப் படி"
+],
+"first_word": [
+"Read the word",
+"சொல்லைப் படி"
+],
+"another": [
+"Use another photo",
+"வேறு படத்தைப் பயன்படுத்து"
+],
+"say_h": [
+"Say your name or any word",
+"உங்கள் பெயரையோ ஏதேனும் ஒரு சொல்லையோ சொல்லுங்கள்"
+],
+"say_p": [
+"Say it the way you always do. Then learn to read it in {lang} letters.",
+"நீங்கள் வழக்கமாகச் சொல்வதுபோலவே சொல்லுங்கள். பிறகு அதை {lang} எழுத்துகளில் படிக்கக் கற்றுக்கொள்ளுங்கள்."
+],
+"say_go": [
+"Say it",
+"சொல்"
+],
+"say_priv": [
+"Your voice goes to Sarvam to be written down. Streetscript does not keep it.",
+"உங்கள் குரல் எழுதப்படுவதற்காக சர்வமுக்குச் செல்கிறது. ஸ்ட்ரீட்ஸ்கிரிப்ட் அதை வைத்திருக்காது."
+],
+"say_got": [
+"Here it is in {lang} letters",
+"{lang} எழுத்துகளில் இதோ"
+],
+"say_note": [
+"This is your own word, spelled by its sound. {lang} may have a different word for it.",
+"இது உங்கள் சொல்தான், அதன் ஒலிப்படி எழுதப்பட்டது. {lang} மொழியில் இதற்கு வேறு சொல் இருக்கலாம்."
+],
+"say_again": [
+"Say another word",
+"வேறு ஒரு சொல் சொல்"
+],
+"say_none": [
+"No word was understood. Say one word, slowly.",
+"எந்தச் சொல்லும் புரியவில்லை. ஒரே ஒரு சொல்லை மெதுவாகச் சொல்லுங்கள்."
+],
+"say_limit": [
+"Today's limit for spoken words is used up. The street still has signs to learn.",
+"பேசும் சொற்களுக்கான இன்றைய வரம்பு முடிந்துவிட்டது. தெருவில் கற்க இன்னும் பலகைகள் உள்ளன."
+],
+"say_fail": [
+"Your word could not be written down right now. Try again in a minute.",
+"இப்போது உங்கள் சொல்லை எழுத முடியவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"mic": [
+"Allow the microphone for this page, or choose “I can't talk now”.",
+"இந்தப் பக்கத்துக்கு மைக்கை அனுமதியுங்கள், அல்லது “இப்போது பேச முடியாது” என்பதைத் தேர்ந்தெடுங்கள்."
+],
+"mic_say": [
+"Allow the microphone for this page, then try again.",
+"இந்தப் பக்கத்துக்கு மைக்கை அனுமதித்து, மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"listening": [
+"Listening",
+"கேட்கிறது"
+],
+"checking": [
+"Checking",
+"சரிபார்க்கிறது"
+],
+"speak_sign": [
+"Read the sign",
+"பலகையைப் படியுங்கள்"
+],
+"speak_word": [
+"Say one word",
+"ஒரு சொல் சொல்லுங்கள்"
+],
+"quiet": [
+"No word was heard. Hold the phone closer and try again.",
+"எந்தச் சொல்லும் கேட்கவில்லை. போனை அருகில் வைத்து மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"l_fail": [
+"Listening is unavailable right now. What does the sign say?",
+"இப்போது கேட்க முடியவில்லை. பலகையில் என்ன எழுதியிருக்கிறது?"
+],
+"l_limit": [
+"Today's listening limit is used up. What does the sign say?",
+"கேட்பதற்கான இன்றைய வரம்பு முடிந்துவிட்டது. பலகையில் என்ன எழுதியிருக்கிறது?"
+],
+"l_right": [
+"That matches the sign. What does it mean?",
+"பலகையில் இருப்பதும் அதுதான். அதன் பொருள் என்ன?"
+],
+"l_wrong": [
+"That sounded like “{word}”. Look at each part again.",
+"அது “{word}” என்று கேட்டது. ஒவ்வொரு எழுத்தையும் மீண்டும் பாருங்கள்."
+],
+"l_wrong2": [
+"That sounded like “{word}”. What do you think the sign means?",
+"அது “{word}” என்று கேட்டது. பலகையின் பொருள் என்னவென்று நினைக்கிறீர்கள்?"
+],
+"no_sound": [
+"Sound is unavailable. You can still carry on.",
+"ஒலி இப்போது கிடைக்கவில்லை. ஆனாலும் நீங்கள் தொடரலாம்."
+],
+"no_load": [
+"The lesson did not load. Check your connection and try again.",
+"பாடம் ஏற்றப்படவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"sign_learn": [
+"A {lang} sign you can learn to read",
+"நீங்கள் படிக்கக் கற்கக்கூடிய {lang} பலகை"
+],
+"hear_word": [
+"{word}, hear it",
+"{word}, இதைக் கேள்"
+],
+"controls": [
+"Controls",
+"பொத்தான்கள்"
+],
+"pool_1": [
+"School",
+"பள்ளி"
+],
+"pool_2": [
+"Medicine",
+"மருந்து"
+],
+"pool_3": [
+"Temple",
+"கோவில்"
+],
+"pool_4": [
+"Market",
+"சந்தை"
+],
+"pool_5": [
+"Water",
+"தண்ணீர்"
+],
+"pool_6": [
+"Clothes",
+"துணி"
+],
+"tip_letter": [
+"This is how {lang} writes the {now} you know from {from}.",
+"{from} மொழியில் உங்களுக்குத் தெரிந்த {now} எழுத்து, {lang} மொழியில் இப்படி எழுதப்படும்."
+],
+"tip_mark": [
+"You know that {a} becomes {b}. In the same way, {c} becomes {d}.",
+"{a} என்பது {b} ஆக மாறும் என்று உங்களுக்குத் தெரியும். அதேபோல் {c} என்பது {d} ஆக மாறும்."
+],
+"tip_closest": [
+"{now} is the closest you know from {from}. The new one is the sound in {word}.",
+"{from} மொழியில் உங்களுக்குத் தெரிந்ததில் {now} மிக அருகில் உள்ளது. புதிய ஒலி {word} என்ற சொல்லில் வருகிறது."
+],
+"tip_near": [
+"{now} is the closest you know from {from}.",
+"{from} மொழியில் உங்களுக்குத் தெரிந்ததில் {now} மிக அருகில் உள்ளது."
+],
+"tip_vowel": [
+"This is how {lang} writes the {now} you know from {from}. With nothing added, it carries a short {b}, not {a}.",
+"{from} மொழியில் உங்களுக்குத் தெரிந்த {now} எழுத்து, {lang} மொழியில் இப்படி எழுதப்படும். எதுவும் சேர்க்காதபோது அதில் {a} இல்லை, குறுகிய {b} உள்ளது."
+],
+"settings": [
+"Settings",
+"அமைப்புகள்"
+],
+"practise_one": [
+"Practise 1 symbol you missed",
+"தவறவிட்ட 1 எழுத்தைப் பயிற்சி செய்"
+],
+"practise_many": [
+"Practise {n} symbols you missed",
+"தவறவிட்ட {n} எழுத்துகளைப் பயிற்சி செய்"
+],
+"l_slip_one": [
+"That sounded like “{word}”. Look again at {now}.",
+"அது “{word}” என்று கேட்டது. {now} எழுத்தை மீண்டும் பாருங்கள்."
+],
+"l_slip_many": [
+"That sounded like “{word}”. Look again at {now} and {b}.",
+"அது “{word}” என்று கேட்டது. {now}, {b} ஆகியவற்றை மீண்டும் பாருங்கள்."
+],
+"f_fixed": [
+"You missed {now} before. This time you read it.",
+"முன்பு {now} எழுத்தைத் தவறவிட்டீர்கள். இந்த முறை படித்துவிட்டீர்கள்."
+],
+"voice_priv": [
+"Your voice goes to Sarvam to be checked. Streetscript does not keep it.",
+"உங்கள் குரல் சரிபார்க்கப்படுவதற்காக சர்வமுக்குச் செல்கிறது. ஸ்ட்ரீட்ஸ்கிரிப்ட் அதை வைத்திருக்காது."
+],
+"skip": [
+"Skip this sign",
+"இந்தப் பலகையைத் தவிர்"
+],
+"sounds": [
+"Sound effects",
+"ஒலி விளைவுகள்"
+],
+"call": [
+"Talk to someone",
+"ஒருவரிடம் பேசுங்கள்"
+],
+"who_h": [
+"Who do you want to talk to?",
+"நீங்கள் யாரிடம் பேச விரும்புகிறீர்கள்?"
+],
+"who_p": [
+"Each person asks about three signs on their own street. You can start now.",
+"ஒவ்வொருவரும் தங்கள் தெருவில் உள்ள மூன்று பலகைகளைப் பற்றிக் கேட்பார்கள். நீங்கள் இப்போதே தொடங்கலாம்."
+],
+"who_shop": [
+"A shopkeeper",
+"கடைக்காரர்"
+],
+"who_clinic": [
+"The clinic front desk",
+"மருத்துவமனை வரவேற்பாளர்"
+],
+"who_teacher": [
+"A teacher",
+"ஆசிரியர்"
+],
+"who_auto": [
+"An auto driver",
+"ஆட்டோ ஓட்டுநர்"
+],
+"who_tea": [
+"A tea shop owner",
+"தேநீர்க் கடை உரிமையாளர்"
+],
+"who_friend": [
+"A friend",
+"நண்பர்"
+],
+"call_p": [
+"They will ask what these signs say. Read them aloud. If you are stuck, tap a sign to see its letters.",
+"இந்தப் பலகைகளில் என்ன எழுதியிருக்கிறது என்று அவர்கள் கேட்பார்கள். சத்தமாகப் படியுங்கள். தெரியாவிட்டால், எழுத்துகளைப் பார்க்கப் பலகையைத் தொடுங்கள்."
+],
+"call_go": [
+"Call",
+"அழை"
+],
+"call_priv": [
+"This is an AI caller. Your voice goes to Sarvam, and the call is recorded there.",
+"இது ஒரு ஏஐ அழைப்பாளர். உங்கள் குரல் சர்வமுக்குச் செல்கிறது, அழைப்பு அங்கே பதிவு செய்யப்படுகிறது."
+],
+"call_wait": [
+"Connecting",
+"அழைப்பு இணைகிறது"
+],
+"call_on": [
+"On the call",
+"அழைப்பில் உள்ளீர்கள்"
+],
+"call_end": [
+"End the call",
+"அழைப்பை முடி"
+],
+"call_you": [
+"You",
+"நீங்கள்"
+],
+"call_done": [
+"The call is over",
+"அழைப்பு முடிந்தது"
+],
+"call_done_p": [
+"A caller can guess what you meant. To check every letter, read the signs on your street.",
+"நீங்கள் சொல்ல வந்ததை அழைப்பவர் ஊகிக்கலாம். ஒவ்வொரு எழுத்தையும் சரிபார்க்க, உங்கள் தெருவில் உள்ள பலகைகளைப் படியுங்கள்."
+],
+"call_again": [
+"Talk to someone else",
+"வேறு ஒருவரிடம் பேசுங்கள்"
+],
+"call_fail": [
+"The call did not connect. Try again in a minute.",
+"அழைப்பு இணையவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயற்சி செய்யுங்கள்."
+],
+"call_limit": [
+"Today's calls are used up. The street still has signs to read.",
+"இன்றைய அழைப்புகள் முடிந்துவிட்டன. தெருவில் படிக்க இன்னும் பலகைகள் உள்ளன."
+],
+"call_mic": [
+"Allow the microphone for this page, then answer again.",
+"இந்தப் பக்கத்துக்கு மைக்கை அனுமதித்து, மீண்டும் அழைப்பை எடுங்கள்."
+],
+"before_h": [
+"You met these in earlier signs. Forgot one? Tap it.",
+"இவற்றை முந்தைய பலகைகளில் பார்த்தீர்கள். ஏதாவது மறந்துவிட்டதா? அதைத் தொடுங்கள்."
+],
+"from_word": [
+"from {word}",
+"{word} இலிருந்து"
+],
+"back_sign": [
+"Back to the sign",
+"பலகைக்குத் திரும்பு"
+],
+"maker_h": [
+"Who made this",
+"இதை உருவாக்கியவர்"
+],
+"maker_p": [
+"Shaik Taufeeq Ahmad, a computer science student in Hyderabad. He built Streetscript for the Sarvam AI Year-End Hackathon.",
+"ஷேக் தௌஃபீக் அஹ்மத், ஹைதராபாத்தில் கணினி அறிவியல் மாணவர். சர்வம் ஏஐ இயர்-எண்ட் ஹேக்கத்தானுக்காக ஸ்ட்ரீட்ஸ்கிரிப்ட்டை உருவாக்கினார்."
+],
+"maker_site": [
+"Portfolio",
+"போர்ட்ஃபோலியோ"
+],
+"foot_p": [
+"Read the signs around you, through the letters you already know.",
+"உங்களுக்கு ஏற்கனவே தெரிந்த எழுத்துகள் மூலம் உங்களைச் சுற்றியுள்ள பலகைகளைப் படியுங்கள்."
+],
+"foot_about": [
+"About",
+"பற்றி"
+],
+"foot_code": [
+"The code on GitHub",
+"GitHub இல் குறியீடு"
+],
+"foot_test": [
+"What 15 testers told us",
+"15 சோதனையாளர்கள் சொன்னது"
+],
+"foot_by": [
+"Reading, speech and translation run on Sarvam AI.",
+"படித்தல், பேச்சு, மொழிபெயர்ப்பு ஆகியவை சர்வம் ஏஐயில் இயங்குகின்றன."
+]
+}

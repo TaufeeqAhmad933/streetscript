@@ -12,3 +12,11 @@ services:
         value: 3.12.7
       - key: SARVAM_API_KEY
         sync: false
+      - key: SARVAM_ORG_ID
+        sync: false
+      - key: SARVAM_WORKSPACE_ID
+        sync: false
+      - key: SARVAM_AGENT_ID
+        sync: false
+      - key: SARVAM_VOICE_KEY
+        sync: false

@@ -6,7 +6,8 @@ These Indian scripts share one Unicode layout, so one table covers them all.
 import difflib
 import re
 
-BLOCKS = (0x0900, 0x0980, 0x0A80, 0x0B00, 0x0C00, 0x0C80, 0x0D00)  # Devanagari, Bengali, Gujarati, Odia, Telugu, Kannada, Malayalam
+BLOCKS = (0x0900, 0x0980, 0x0A00, 0x0A80, 0x0B00, 0x0B80, 0x0C00, 0x0C80, 0x0D00)  # Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam
+AE = lambda text: any(0x0900 <= ord(c) < 0x0980 or 0x0A00 <= ord(c) < 0x0A80 for c in text)  # Hindi and Punjabi: "ai" sounds as in "bank", and a last "a" is dropped
 
 VOWELS = {0x05: "a", 0x06: "aa", 0x07: "i", 0x08: "ii", 0x09: "u", 0x0A: "uu", 0x0B: "ru",
           0x0E: "e", 0x0F: "ee", 0x10: "ai", 0x11: "o", 0x12: "o", 0x13: "oo", 0x14: "au"}
@@ -19,13 +20,15 @@ CONSONANTS = {0x15: "k", 0x16: "kh", 0x17: "g", 0x18: "gh", 0x19: "n", 0x1A: "c"
               0x2B: "ph", 0x2C: "b", 0x2D: "bh", 0x2E: "m", 0x2F: "y", 0x30: "r", 0x31: "r",
               0x32: "l", 0x33: "l", 0x35: "v", 0x36: "sh", 0x37: "sh", 0x38: "s", 0x39: "h"}
 VIRAMA, ANUSVARA = 0x4D, 0x02
-# Letters only some scripts have: a second y and r, and the Malayalam letters that already have no vowel.
-EXTRA = {0x5F: "y", 0x5C: "d", 0x5D: "dh"}
+# Letters only some scripts have: a second y and r, two Tamil letters, and the Malayalam letters that already have no vowel.
+EXTRA = {0x5F: "y", 0x5C: "d", 0x5D: "dh", 0x29: "n", 0x34: "l"}
 CHILLU = {0x7A: 0x23, 0x7B: 0x28, 0x7C: 0x30, 0x7D: 0x32, 0x7E: 0x33, 0x7F: 0x15}
 
 
 def romanise(text):
     out, pending = [], False  # pending = a consonant still waiting for its vowel
+    text = text.replace("\u0b83\u0baa", "\u0bab")  # Tamil writes f as two letters
+    text = text.replace("\u0a70", "\u0a02").replace("\u0a71", "")  # Punjabi has a second n mark, and one that doubles the next letter
     for ch in text:
         base = next((b for b in BLOCKS if b <= ord(ch) < b + 0x80), None)
         off = ord(ch) - base if base is not None else None
@@ -35,8 +38,9 @@ def romanise(text):
             out.append(SIGNS[off]); pending = False
         elif off == VIRAMA:
             pending = False
-        elif ch in "\u200c\u200d" or off == 0x3C:  # joiners, nukta
-            continue
+        elif ch in "\u200c\u200d" or off == 0x3C:  # joiners, and the dot below that turns j into z
+            if off == 0x3C and out and out[-1] == "j":
+                out[-1] = "z"
         else:
             if pending:
                 out.append("a")
@@ -60,18 +64,18 @@ def friendly(text):
     """The same sounds, spelled the way an English reader would say them."""
     say = {"ii": "ee", "uu": "oo", "ee": "ay", "oo": "oh", "ph": "f", "c": "ch"}
     s = romanise(text)
-    if any(0x0900 <= ord(c) < 0x0980 for c in text):  # Hindi: "ai" sounds as in "bank", and a last "a" is dropped
+    if AE(text):
         s = s.replace("ai", "ae")
         s = re.sub(r"(?<=[aeiou])([^aeiou\s]+)a(?=\s|$)", r"\1", s)
-    return re.sub(r"ii|uu|ee|oo|ph|ch|c", lambda m: say.get(m[0], m[0]), s)
+    return re.sub(r"ii|uu|ee|oo|ph|ch|c", lambda m: say.get(m[0], m[0]), s).replace("gay", "gey")
 
 
 def fold(text):
-    """Ignore differences that are only spelling: vowel length, doubled letters, a final -u."""
+    """Ignore differences that are only spelling: vowel length, doubled letters, z for j, a final -u."""
     s = re.sub(r"[^a-z]", "", romanise(text).lower())
-    if any(0x0900 <= ord(c) < 0x0980 for c in text):
+    if AE(text):
         s = re.sub(r"(?<=[^aeiou])a$", "", s)  # Hindi drops the last "a": बस is "bas"
-    s = s.replace("ph", "f").replace("w", "v")
+    s = s.replace("ph", "f").replace("w", "v").replace("z", "j")
     s = re.sub(r"(.)\1+", r"\1", s)
     return re.sub(r"(?<=[^aeiou])u$", "", s)
 

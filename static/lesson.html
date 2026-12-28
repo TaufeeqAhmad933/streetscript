@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://streetscript-oaji.onrender.com/share.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A tea stall in evening light. Its Telugu sign says tea.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23790b13'/><path d='M7 11h18M7 17h18M7 23h11' stroke='%23fff0dc' stroke-width='3'/></svg>">
+<link rel="icon" type="image/svg+xml" href="/icon.svg?v=1">
 <style>
 @font-face{font-family:SignTe;src:url(/fonts/sign-te.woff2?v=1);font-weight:700}
 @font-face{font-family:SignKn;src:url(/fonts/sign-kn.woff2?v=1);font-weight:700}
@@ -18,8 +18,10 @@
 @font-face{font-family:SignBn;src:url(/fonts/sign-bn.woff2?v=1);font-weight:700}
 @font-face{font-family:SignMl;src:url(/fonts/sign-ml.woff2?v=1);font-weight:700}
 @font-face{font-family:SignOr;src:url(/fonts/sign-or.woff2?v=1);font-weight:700}
+@font-face{font-family:SignTa;src:url(/fonts/sign-ta.woff2?v=1);font-weight:700}
+@font-face{font-family:SignPa;src:url(/fonts/sign-pa.woff2?v=1);font-weight:700}
 @font-face{font-family:UI;src:url(/fonts/ui.woff2?v=1);font-weight:100 800;font-display:swap}
-:lang(en){--script:UI}:lang(te){--script:SignTe}:lang(kn){--script:SignKn}:lang(hi),:lang(mr){--script:SignHi}:lang(gu){--script:SignGu}:lang(bn){--script:SignBn}:lang(ml){--script:SignMl}:lang(or){--script:SignOr}
+:lang(en){--script:UI}:lang(te){--script:SignTe}:lang(kn){--script:SignKn}:lang(hi),:lang(mr){--script:SignHi}:lang(gu){--script:SignGu}:lang(bn){--script:SignBn}:lang(ml){--script:SignMl}:lang(or){--script:SignOr}:lang(ta){--script:SignTa}:lang(pa){--script:SignPa}
 /* One list for every colour and size. Burgundy is what to press, sage is what you know, marigold is where to look. */
 :root{--bur:#790b13;--bur-deep:#5f070e;--ivory:#fff0dc;--paper:#fffaf1;--sage:#e5e8ce;--sage-deep:#d5dab8;--leaf:#3f5a3d;--gold:#f2a71b;--ink:#2a1512;--soft:#6a4f45;--edge:#e3cfae;--road:#5d5145;--curb:#a08469;--cream:#fbead0;--blue:#1f5673;--amber:#eda63c;--wood:#6b3f24;--bare:#dccab2;
 --t1:16px;--t2:18px;--t3:20px;--t4:28px;--t5:clamp(32px,8.6vw,46px);--out:cubic-bezier(.22,1,.36,1);--roll:cubic-bezier(.65,0,.25,1);color-scheme:light;accent-color:var(--bur)}
@@ -35,7 +37,7 @@ button,label,select{font:inherit;cursor:pointer;-webkit-tap-highlight-color:tran
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:4px 20px}
 header b{font-size:var(--t3);font-weight:760;color:var(--bur)}
 header button{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--bur);font-weight:700;padding:10px 0;min-height:44px;text-align:start}
-header .back{margin-inline-start:-6px;padding-inline-end:12px}header .back+b{display:none}
+header .back{margin-inline-start:-6px;padding-inline-end:12px}header b{display:flex;align-items:center;gap:10px}header b img{height:40px;width:auto;display:block}header .back+b{display:none}.home header .back+b{display:flex}@media(max-width:699px){.home header .back+b span{display:none}}@media(max-width:379px){.home header .back+b{display:none}}
 .wall{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;padding:4px 20px 20px;gap:14px;width:100%}
 h1{font-size:var(--t5);line-height:1.05;font-weight:740;letter-spacing:-.025em;margin:0;color:var(--bur);text-wrap:balance;font-family:UI,var(--script),system-ui,sans-serif}
 h1:not(:lang(en)){--t5:clamp(28px,7.2vw,38px);letter-spacing:0;line-height:1.28}
@@ -87,21 +89,39 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 
 /* The new letter starts as the one you know, then turns over. */
 .change{display:grid;grid-template-columns:1fr 1fr;width:100%;row-gap:8px}.change>*{min-width:0;overflow-wrap:anywhere}
-.symbol{display:grid;place-items:center;height:clamp(108px,33vw,200px);border-radius:8px 0 0 8px;font:700 clamp(58px,17.5vw,132px)/1.35 var(--script),system-ui,sans-serif;background:var(--sage);color:var(--ink)}
+.symbol{display:grid;grid-template:100%/100%;place-items:center;height:clamp(108px,33vw,200px);border-radius:8px 0 0 8px;font:700 clamp(58px,17.5vw,132px)/1.35 var(--script),system-ui,sans-serif;background:var(--sage);color:var(--ink)}
 .symbol span{display:block}.symbol.latin{font:740 clamp(48px,15vw,104px)/1 UI,system-ui,sans-serif;letter-spacing:-.03em}.symbol.new{background:var(--bur);color:var(--ivory)}.turn .symbol{border-radius:0 8px 8px 0}
-.says{font-size:var(--t4);font-weight:740;line-height:1.2;margin-top:8px}.change small{display:block;font-size:var(--t1);font-weight:600;margin-top:6px;padding-inline-end:8px;line-height:1.3}.says+small{margin-top:0}
+.says{font-size:clamp(20px,5.6vw,28px);padding-inline-end:8px;font-weight:740;line-height:1.2;margin-top:8px}.change small{display:block;font-size:var(--t1);font-weight:600;margin-top:6px;padding-inline-end:8px;line-height:1.3}.says+small{margin-top:0}
 .turn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;perspective:900px}
 .turn>span{position:relative;display:block;transform-style:preserve-3d;animation:turn .55s var(--out) .55s backwards}@keyframes turn{from{transform:rotateY(-180deg)}}
 .turn .symbol{backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn .symbol+.symbol{position:absolute;inset:0;transform:rotateY(180deg)}
 .parts{display:flex;flex-wrap:wrap;gap:8px}
-.parts button{background:var(--sage);border:0;border-radius:8px;min-width:clamp(56px,17vw,84px);padding:6px 8px 8px;color:inherit;line-height:1.2}
+.parts .tile{background:var(--sage);border:0;border-radius:8px;min-width:clamp(56px,17vw,84px);padding:6px 8px 8px;color:inherit;line-height:1.2}
 .parts i{display:block;font:600 20px/1.4 UI,var(--script),system-ui,sans-serif}.parts i.latin{font:600 18px/1.55 UI,system-ui,sans-serif}
-.parts button span{display:block;font:700 34px/1.75 var(--script),system-ui,sans-serif}
+.parts .tile span{display:block;font:700 34px/1.75 var(--script),system-ui,sans-serif}
 .parts .slip{background:var(--gold);animation:lift .6s var(--out) .25s}@keyframes lift{40%{transform:translateY(-10px)}}
-.trio+.parts button{padding:2px 6px 4px;min-width:clamp(44px,13vw,72px)}.trio+.parts button span{font-size:28px;line-height:1.5}.trio+.parts i{font-size:17px;line-height:1.35}
+.trio+.parts .tile{padding:2px 6px 4px;min-width:clamp(44px,13vw,72px)}.trio+.parts .tile span{font-size:28px;line-height:1.5}.trio+.parts i{font-size:17px;line-height:1.35}
 .trio{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:26px;font-weight:700;line-height:1.35}.trio .sign{font-size:36px}.trio .known{font-family:UI,var(--script),system-ui,sans-serif}
 
 /* Every control. */
+.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three .alt{flex-direction:column;gap:3px;padding:8px 4px;font-size:var(--t1);line-height:1.2}
+@media(max-width:700px){.ask .pick{min-height:48px}.ask .reads{gap:6px}}
+.pic.three{display:flex;justify-content:center;align-items:flex-end;min-height:0;height:auto;--road:max(30px,8.6vw);padding:10px 0 var(--road);background:linear-gradient(0deg,#5d5145 calc(var(--road) - 7px),var(--curb) 0 calc(var(--road) + 1px),var(--ivory) 0)}
+.shop3{position:relative;flex:none;width:34.4%;aspect-ratio:560/773;margin:0 -.7%;padding:0;border:0;background:none;color:var(--cream)}.shop3:focus-visible{outline-offset:-3px}.shop3>i{position:absolute}.shop3 .open,.shop3 .paint,.roller i{background:center/100% 100% no-repeat}
+.shop3 .open,.shop3 .paint{inset:0}.shop3 .paint{clip-path:inset(0 0 52.3% 0);opacity:0}.roller{left:10.7%;top:47.7%;width:78.6%;height:45.6%;overflow:hidden}.roller i{position:absolute;left:-13.61%;top:-104.6%;width:127.23%;height:219.3%;clip-path:inset(0 0 6.7% 0);transform:translateY(-47%)}
+.s-hotel .open{background-image:url(/pic/shop-hotel.webp?v=1)}.s-bus .open{background-image:url(/pic/shop-blue-open.webp?v=1)}.s-school .open{background-image:url(/pic/shop-school.webp?v=1)}
+.s-hotel .paint,.s-hotel .roller i{background-image:url(/pic/shop-red-shut.webp?v=1)}.s-bus .paint,.s-bus .roller i{background-image:url(/pic/shop-blue-shut.webp?v=1)}.s-school .paint,.s-school .roller i{background-image:url(/pic/shop-yellow-shut.webp?v=1)}.s-school{color:var(--ink)}
+.shop3 .face{position:absolute;left:13.5%;top:17.5%;width:73.5%;height:25%;backface-visibility:hidden;transition:transform .55s var(--out);transform:perspective(600px)}.shop3 .rear{transform:perspective(600px) rotateX(-180deg)}.told .face{transform:perspective(600px) rotateX(180deg)}.told .rear{transform:perspective(600px)}
+.shop3 b{position:absolute;left:0;right:0;top:100%;margin-top:calc(var(--road)*.24);line-height:calc(var(--road)*.6);color:var(--ivory);font-size:clamp(14px,1.3vw,20px);font-weight:700}
+.rear .sign{font-family:UI,sans-serif}.shop3{margin-bottom:-.7%}.ask .dado{position:static}.ask .pick{padding-inline:4px}
+.s-bus{z-index:1}.bus{left:-.5%;top:53.8%;width:100.5%;height:43.2%;background:url(/pic/ride-bus.webp?v=1) center/100% 100% no-repeat}
+.opening .roller i{animation:roll3 1s var(--roll) calc(.35s + var(--i)*.28s) backwards}.opening .paint{animation:paint3 .5s ease-in calc(.75s + var(--i)*.28s) backwards}.opening .face:not(.rear) .sign{animation:word3 .4s ease-out calc(1.05s + var(--i)*.28s) backwards}.opening .bus{animation:bus3 1.5s var(--out) 1.1s backwards}
+@keyframes roll3{from{transform:none}}@keyframes paint3{from{opacity:1}}@keyframes word3{from{opacity:0}}@keyframes bus3{from{transform:translateX(-260%)}75%{transform:translateX(1.5%)}}
+@media(hover:hover){.shop3:hover .open{filter:brightness(1.05)}}
+.talk{display:grid;gap:8px;max-height:34vh;overflow-y:auto}.talk:empty{display:none}.talk p{margin:0;max-width:88%;background:var(--paper);border-radius:8px;padding:8px 12px;font-size:var(--t2);line-height:1.35}.talk .mine{justify-self:end;background:var(--sage)}.talk b{display:block;font-size:var(--t1);font-weight:700;color:var(--soft)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(124px,100%),1fr));gap:12px;width:100%}@media(min-width:700px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}.people button{border:0;background:var(--sage);color:inherit;border-radius:8px;padding:0 0 10px;text-align:start;display:grid;gap:4px;align-content:start;overflow:hidden;min-width:0}
+.people img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 88%;display:block}.people b,.people span{padding:0 12px;font-size:var(--t2);line-height:1.3}.people span{font:600 16px/1.5 var(--script),system-ui,sans-serif;color:var(--soft);overflow-wrap:anywhere}
+.boards .on .face{outline:3px solid var(--amber);outline-offset:2px}.help:empty{display:none}.help{scroll-margin-bottom:260px}.help .tile{text-align:center}
 .quiet{background:none;border:0;color:var(--soft);font-weight:700;font-size:var(--t1);min-height:44px;margin:-4px 0;text-decoration:underline;text-underline-offset:4px}
 .dado{position:sticky;bottom:0;z-index:2;background:var(--ivory);padding:10px 20px max(18px,env(safe-area-inset-bottom))}
 .dado>div{display:grid;gap:10px}
@@ -123,6 +143,24 @@ select{font-weight:700;color:var(--ink);background:var(--paper);border:1px solid
 .steps{display:grid;gap:8px;width:100%;font-weight:700;font-size:var(--t1)}.steps>span:first-child{display:flex;gap:4px}.steps i{display:block;flex:1;max-width:36px;height:7px;border-radius:4px;background:var(--edge)}.steps i.on{background:var(--bur)}
 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .busy{animation:busy 1.2s ease-in-out infinite alternate}@keyframes busy{to{opacity:.45}}
+
+/* Letters met in earlier signs. */
+.earlier{display:grid;gap:8px;width:100%}.wall .earlier p{font-size:var(--t1);color:var(--soft);font-weight:600}.earlier>div{display:flex;flex-wrap:wrap;gap:8px}
+.earlier button{display:flex;align-items:center;gap:10px;background:none;border:2px solid var(--sage-deep);border-radius:8px;color:inherit;padding:2px 14px 2px 10px;min-height:48px}.earlier button span{font:700 26px/1.5 var(--script),system-ui,sans-serif}.earlier small{font-size:var(--t1);font-weight:700;font-family:UI,var(--script),system-ui,sans-serif}
+#app:has(.earlier) .pic{height:27vh;height:27svh}
+@media(hover:hover){.earlier button:hover{background:var(--sage)}}
+
+/* Under the first screen and under the street. A little of it shows, so people see that there is more. */
+.more #app{min-height:calc(100vh - 44px);min-height:calc(100dvh - 44px)}#below{--pad:clamp(20px,4.4vw,64px)}#below section{padding:clamp(36px,7vh,72px) var(--pad)}#below h2{margin:0;color:var(--bur);font-size:clamp(26px,3.4vw,44px);font-weight:740;line-height:1.15;text-wrap:balance}#below p{margin:0;max-width:52ch;text-wrap:pretty}
+.talkto{display:grid;gap:14px;background:var(--ivory)}.talkto .people{margin-top:8px}
+.maker{background:var(--sage);display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(110px,190px) minmax(0,1fr);align-items:center}.maker>img{width:100%;border-radius:8px;background:var(--gold);display:block}.maker>div{display:grid;gap:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;background:var(--bur);color:var(--ivory);font-weight:700;text-decoration:none}
+footer{background:var(--bur);color:var(--ivory);padding:0 var(--pad) max(28px,env(safe-area-inset-bottom));display:grid;gap:28px}
+.awning{height:34px;margin:0 calc(var(--pad)*-1);background:radial-gradient(circle at 50% 0,var(--c) 0 26px,transparent 27px) 0 0/104px 34px,radial-gradient(circle at 50% 0,var(--ivory) 0 26px,transparent 27px) 52px 0/104px 34px;--c:var(--gold)}
+.cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cols b{font-size:var(--t4);font-weight:760}.brand{display:flex;align-items:center;gap:14px;margin-bottom:10px}.brand img{height:60px}.cols nav{display:grid;justify-items:start;align-content:start}.cols h3{margin:0 0 4px;font-size:var(--t2);font-weight:740;color:var(--gold)}
+.cols nav a,.cols nav button{display:flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:inherit;font-weight:600;text-align:start;text-decoration:none}.last{border-top:2px solid #96343a;padding-top:20px;max-width:none!important;font-size:var(--t1)}
+@media(hover:hover){.links a:hover{background:var(--bur-deep)}.cols nav a:hover,.cols nav button:hover{text-decoration:underline;text-underline-offset:4px}}footer :focus-visible{outline-color:var(--ivory)}
+@media(max-width:639px){.maker{grid-template-columns:1fr}.maker>img{width:132px}}@media(min-width:1000px){#below .people{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* My street. A shop opens when its sign has been read. */
 .home{grid-template-rows:auto auto minmax(230px,1fr) auto auto!important}.home>*{min-width:0}
@@ -148,20 +186,22 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 
 @media(max-height:760px){.wall .extra{display:none}.shop em{font-size:12.5px;padding:3px 7px;max-width:84%}}
 @media(max-height:600px){.shop:not(.six) em{display:none}}
-@media(max-height:700px){.view.first{background:url(/pic/day.webp?v=1) 72% 30%/cover}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:41svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
+@media(max-height:700px){.shop3{width:27%}.pic.three{--road:26px}.ask .pick{font-size:17px}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:41svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
 /* A wide screen: picture left, panel right. */
 @media(min-width:640px) and (min-aspect-ratio:23/20){
 :root{--t5:clamp(34px,4vw,60px)}h1:not(:lang(en)){--t5:clamp(30px,3.2vw,46px)}
-#app{grid-template:minmax(0,1fr)/53fr 47fr}#app.solo{grid-template:auto/1fr}.pic,.pic.far,.view.small{height:auto;min-height:0}.pic:not(.full){position:sticky;top:0;height:100vh;height:100svh}
+#app{grid-template:minmax(0,1fr)/53fr 47fr}#app.solo{grid-template:auto/1fr}.pic,.pic.far,.view.small,#app:has(.earlier) .pic{height:auto;min-height:0}.pic:not(.full),#app:has(.earlier) .pic:not(.full){position:sticky;top:0;height:100vh;height:100svh}
 .panel{max-width:760px;margin:0;padding:clamp(12px,4vh,36px) clamp(12px,3.2vw,44px) clamp(8px,3vh,36px)}
 .wall{align-content:center;gap:clamp(12px,2.6vh,24px)}h1.note,h1.note:not(:lang(en)){font-size:clamp(22px,2.3vw,34px)}.wall .heard{font-size:clamp(26px,2.9vw,42px)}
 .symbol{height:clamp(110px,32vh,280px);font-size:clamp(60px,11.5vw,170px)}.symbol.latin{font-size:clamp(54px,10vw,150px)}
-.trio{font-size:clamp(26px,2.6vw,38px)}.trio .sign{font-size:clamp(36px,3.6vw,54px)}.parts button{min-width:clamp(64px,7vw,108px)}.parts button span{font-size:clamp(36px,3.6vw,56px);line-height:1.6}
+.trio{font-size:clamp(26px,2.6vw,38px)}.trio .sign{font-size:clamp(36px,3.6vw,54px)}.parts .tile{min-width:clamp(64px,7vw,108px)}.parts .tile span{font-size:clamp(36px,3.6vw,56px);line-height:1.6}
+#app:has(.earlier) .symbol{height:clamp(96px,24vh,250px)}#app:has(.earlier) .wall{gap:clamp(8px,1.8vh,20px)}
 /* A picture that fills the screen, with the words on its empty wall. */
 #app.wide{display:block;position:relative}.wide .pic.full{position:absolute;inset:0;height:auto;background-image:url(/pic/day.webp?v=1);background-position:72% 40%}
 .wide .pic.full:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,240,220,.72),rgba(255,240,220,.64) 40%,rgba(255,240,220,0) 54%)}
 .wide .panel{position:relative;z-index:2;width:47%;grid-template-rows:auto auto auto;padding-left:clamp(12px,3.2vw,44px)}.wide .dado{position:static;background:none}.night .dado{position:static}
 .night{background:linear-gradient(90deg,rgba(12,16,30,.5),rgba(12,16,30,.34) 48%,rgba(12,16,30,0) 60%),url(/pic/night.webp?v=1) 72% 40%/cover}.night .panel{width:50%;grid-template-rows:auto auto auto}
+#app.ask{grid-template-columns:41fr 59fr}.ask .pic.three{order:2;position:static;height:auto;--road:clamp(90px,19vh,190px);padding-top:0;align-items:flex-end}.ask .panel{padding-inline:clamp(12px,3.6vw,64px) clamp(12px,1.6vw,28px)}.ask .reads{max-width:none}@media(min-width:1100px){.ask .reads{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .plank .face{height:clamp(70px,13vh,116px)}.reads{max-width:560px}.scripts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(8px,3vh,28px)}.scripts .face{height:clamp(84px,19vh,170px)}.pick{min-height:clamp(48px,7.4vh,62px)}
 #app.home{grid-template:auto auto 1fr auto auto/minmax(0,1fr) minmax(300px,34%)!important}.home header{grid-area:1/1/2/3;padding:clamp(8px,3vh,32px) clamp(24px,4.4vw,64px) 0}.home .wall{grid-area:2/1;padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0;align-content:start}.home .dado{position:static;grid-area:2/2;background:none;color:var(--ink);padding:clamp(4px,1.6vh,16px) clamp(24px,4.4vw,64px) 0 0}
 .home .go{background:var(--bur);color:var(--ivory)}.home .go:hover{background:var(--bur-deep)}.home h1{font-size:clamp(34px,5vw,72px)}.home .street{grid-area:4/1/5/3;height:min(57vh,600px);padding-inline:clamp(12px,3vw,48px)}.way{grid-area:5/1/6/3;padding:18px clamp(24px,4.4vw,64px) 22px}.way .steps{grid-template-columns:1fr auto;align-items:center;gap:20px;font-size:var(--t2)}
@@ -171,11 +211,11 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 @media(min-width:640px) and (min-aspect-ratio:23/20) and (max-height:560px){h1,h1:not(:lang(en)){font-size:28px}.go,.pick{min-height:44px}.alt,.duo .alt{min-height:44px}.dado>div{gap:8px}.home .street{height:44vh}}
 /* Less motion: nothing moves, things only fade in. */
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.busy,.who{animation:none!important}.petal{display:none}.fresh,.turn{animation:fade .3s!important}}@keyframes fade{from{opacity:.3}}
-</style></head><body><div id="app"></div>
+</style></head><body><div id="app"></div><div id="below"></div>
 <script>
-const app=document.getElementById("app"),KEY="streetscript-3",SOUNDS=1,player=new Audio();
-const TEACH=["te","kn","hi"],ENGLISH={en:"English",hi:"Hindi",te:"Telugu",kn:"Kannada",mr:"Marathi",gu:"Gujarati",bn:"Bengali",ml:"Malayalam",or:"Odia"};
-const NATIVE={en:"English",hi:"हिन्दी",te:"తెలుగు",kn:"ಕನ್ನಡ",mr:"मराठी",gu:"ગુજરાતી",bn:"বাংলা",ml:"മലയാളം",or:"ଓଡ଼ିଆ"};
+const app=document.getElementById("app"),KEY="streetscript-3",SOUNDS=2,player=new Audio();
+const TEACH=["te","kn","hi"],ENGLISH={en:"English",hi:"Hindi",te:"Telugu",kn:"Kannada",mr:"Marathi",gu:"Gujarati",bn:"Bengali",ml:"Malayalam",or:"Odia",ta:"Tamil",pa:"Punjabi"};
+const NATIVE={en:"English",hi:"हिन्दी",te:"తెలుగు",kn:"ಕನ್ನಡ",mr:"मराठी",gu:"ગુજરાતી",bn:"বাংলা",ml:"മലയാളം",or:"ଓଡ଼ିଆ",ta:"தமிழ்",pa:"ਪੰਜਾਬੀ"};
 const lessons={},lines={},clash=(l,f)=>l==f||l=="hi"&&f=="mr";
 let quiet=false,passed=new Set(),L,lang="te",from=null,done={},checks={},weak={},reads={},round,tries,said,taught=[],busy=false,found=null,shot,base=1;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&TEACH.includes(s.lang)&&ENGLISH[s.from]){lang=s.lang;from=s.from;done=s.done||{};checks=s.checks||{};weak=s.weak||{};reads=s.reads||{};quiet=!!s.quiet}}catch(e){}
@@ -188,7 +228,7 @@ const missed=()=>weak[lang]||(weak[lang]={}),count=()=>reads[lang]||0;
 function miss(list,on,n,at=count()){const w=missed();for(const p of new Set(list))w[p]={n:Math.max(n,(w[p]||{n:0}).n),on,at}}
 function hit(r){const w=missed(),won=[];reads[lang]=count()+1;
   for(const p of new Set(r.parts)){const d=w[p];if(!d||d.on==r.id)continue;if(--d.n<1){delete w[p];won.push(p)}else Object.assign(d,{on:r.id,at:count()-1})}return won}
-const own=()=>Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>({id,...d.photo,answer:d.photo.from==from?d.photo.answer:d.photo.english}));
+const own=()=>Object.entries(mine()).filter(([,d])=>d.photo).map(([id,d])=>{const p=d.photo,same=p.from==from;return{id,...p,own:same?p.own||p.symbols:null,units:same?p.units:null,answer:same?p.answer:p.english}});
 /* The next practice: a sign the learner can already read, but not the one where the symbol slipped. One other sign comes in between. */
 function practice(now){
   const w=missed(),due=Object.keys(w).filter(p=>L.symbols[p]&&(now||count()-w[p].at>1)),all=[...L.rounds,...own()],known=met();if(!due.length)return null;
@@ -200,10 +240,11 @@ function practice(now){
 function guess(r){const seen=p=>[...L.rounds,...own()].filter(x=>mine()[x.id]&&x.parts.includes(p)).length;
   return taught.length?taught:[...new Set(r.parts)].sort((a,b)=>seen(a)-seen(b)).slice(0,2)}
 /* Every line comes from ui.json, in the language the learner reads. */
-const t=(k,v={})=>((lines[from]||lines.en||{})[k]||"").replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+let plain=false;  /* the first screen is always in English */
+const t=(k,v={})=>(((!plain&&lines[from])||lines.en||{})[k]||"").replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 const many=(k,n,v)=>t(k+(n==1?"_one":"_many"),{n,...v}),name=code=>t("name_"+code);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
-const ICONS={mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6"/>',yes:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',no:'<path d="M7 7l10 10M17 7L7 17"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v11H3V8Z"/><circle cx="12" cy="13" r="3.5"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+const ICONS={person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/>',sound:'<path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6"/>',yes:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',no:'<path d="M7 7l10 10M17 7L7 17"/>',camera:'<path d="M3 8h4l2-3h6l2 3h4v11H3V8Z"/><circle cx="12" cy="13" r="3.5"/>',back:'<path d="M15 5l-7 7 7 7"/>',phone:'<path d="M6 3h3l1.5 5L8 10a12 12 0 0 0 6 6l2-2.5 5 1.5v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/>'};
 const icon=n=>{const s=document.createElement("span");s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;return s.firstChild};
 const btn=(cls,text,fn,pic)=>el("button",{className:cls,onclick:fn,type:"button"},pic?icon(pic):null,el("span",{textContent:text}));
 const steps=(on,all,text)=>el("div",{className:"steps"},el("span",{ariaHidden:"true"},...Array.from({length:all},(_,i)=>el("i",{className:i<on?"on":""}))),el("span",{textContent:text}));
@@ -242,14 +283,14 @@ const view=(cls="small")=>el("div",{className:"pic view "+cls});
 /* kind: "" = picture and panel, "wide" = the picture fills a wide screen, "night" = before sunrise, "home" = the street */
 function draw(wall,dado,focus=true,pic=null,kind=""){
   const inner=stack.length>1,street=L&&(checks[lang]||Object.keys(mine()).length);
-  document.documentElement.lang=from||"en";app.style.setProperty("--target","Sign"+lang[0].toUpperCase()+lang[1]);
+  document.documentElement.lang=plain?"en":from||"en";app.style.setProperty("--target","Sign"+lang[0].toUpperCase()+lang[1]);
   app.className=kind+(kind=="night"?" dark solo":"");
-  const leave=inner?btn("back",t("back"),back,"back"):null;
-  const head=el("header",{},leave,el("b",{textContent:"Streetscript"}),inner?street?btn("",t("my_street"),()=>go(home,0)):null:street?btn("",t("settings"),()=>go(settings)):null),
+  const leave=inner?btn("back",t("back"),back,"back"):kind=="home"?btn("back",t("back"),()=>go(ask,0),"back"):null;  /* the street goes back to the first screen */
+  const head=el("header",{},leave,el("b",{},el("img",{src:"/logo.svg?v=1",alt:""}),el("span",{textContent:"Streetscript"})),inner||plain?street?btn("",t("my_street"),()=>go(home,0)):null:street?btn("",t("settings"),()=>go(settings)):null),
     main=el("main",{className:"wall"},...wall.filter(Boolean)),foot=el("section",{className:"dado"},el("div",{},...dado.filter(Boolean)));
   if(kind=="home")app.replaceChildren(head,main,...pic,foot);
   else{const p=kind=="night"?null:pic||view();if(p&&kind.startsWith("wide"))p.classList.add("full");app.replaceChildren(...[p,el("div",{className:"panel"},head,main,foot)].filter(Boolean))}
-  foot.setAttribute("aria-label",t("controls"));fit();scrollTo(0,0);if(focus){const f=app.querySelector(".go,.pick");f&&f.focus({preventScroll:true})}}
+  foot.setAttribute("aria-label",t("controls"));under(kind);fit();scrollTo(0,0);if(focus){const f=app.querySelector(".go,.pick");f&&f.focus({preventScroll:true})}}
 const pen=document.createElement("canvas").getContext("2d");
 const ink=(n,text=n.textContent)=>{const c=getComputedStyle(n);pen.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const m=pen.measureText(text);return{w:m.width,up:m.actualBoundingBoxAscent,down:m.actualBoundingBoxDescent,off:((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)-(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent))/2||0}};
 /* Where the shop front sits in its picture. near = the board fills it, far = the whole shop shows. */
@@ -271,11 +312,11 @@ function fit(){
   const pair=[...app.querySelectorAll(".change .symbol")];pair.forEach(n=>n.style.fontSize="");
   const k=Math.min(1,...pair.map(n=>(n.clientWidth-16)/n.firstChild.offsetWidth),...pair.map(n=>{const m=ink(n.firstChild);return(n.clientHeight-20)/(m.up+m.down)}));if(k<1)pair.forEach(n=>n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*k*.96+"px");
   /* Fonts place their letters at different heights. Centre the ink, so a letter and its twin sit side by side. */
-  for(const n of app.querySelectorAll(".change .symbol span,.trio .sign,.parts button>span"))n.style.transform=`translateY(${ink(n).off}px)`}
+  for(const n of app.querySelectorAll(".change .symbol span,.trio .sign,.parts .tile>span"))n.style.transform=`translateY(${ink(n).off}px)`}
 addEventListener("resize",fit);document.fonts&&document.fonts.addEventListener("loadingdone",fit);
 const msg=x=>el("p",{className:"msg",id:"msg",role:"status",textContent:x||""});
 const tell=x=>{const m=document.getElementById("msg");if(m)m.textContent=x};
-async function hear(text){player.src=`/sound?v=${SOUNDS}&lang=${lang}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell(t("no_sound"))}}
+async function hear(text,l=lang){player.src=`/sound?v=${SOUNDS}&lang=${l}&text=${encodeURIComponent(text)}`;try{await player.play()}catch(e){if(e.name!="AbortError"&&e.name!="NotAllowedError")tell(t("no_sound"))}}
 let bell;const TUNE={right:[[659,0],[988,.11]],slip:[[262,0],[233,.12]],done:[[523,0],[659,.12],[784,.24],[1047,.38]]};
 function ping(kind){if(quiet)return;try{bell??=new AudioContext();bell.resume();for(const[f,at]of TUNE[kind]){const o=bell.createOscillator(),g=bell.createGain(),s=bell.currentTime+at;o.type=kind=="slip"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(kind=="slip"?.09:.13,s+.012);g.gain.exponentialRampToValueAtTime(.0008,s+(kind=="slip"?.22:.6));o.connect(g).connect(bell.destination);o.start(s);o.stop(s+.65)}}catch(e){}}
 const get=async url=>{const r=await fetch(url);if(!r.ok)throw 0;return r.json()};
@@ -286,10 +327,22 @@ async function load(l,f=from){const id=l+f;try{
   catch(e){tell(t("no_load"));return false}}
 const inKnown=(tag,text,props={})=>el(tag,{...props,className:[props.className,from=="en"?"latin":"known"].filter(Boolean).join(" "),textContent:text,lang:from});
 
+/* Three shops, one for each script we teach, with words that everyone knows. The shops open, the bus arrives, and each sign turns over once to say
+   its word in English. This plays on the first visit only. After that, and for people who asked for less movement, a sign turns when it is pressed. */
+const SHOPS=[["hi","hotel","होटल","Hotel"],["kn","bus","ಬಸ್","Bus"],["te","school","స్కూల్","School"]];let opened=false;
+function three(){const box=el("div",{className:"pic three"}),still=opened||matchMedia("(prefers-reduced-motion:reduce)").matches,at=turn;opened=true;if(!still)box.classList.add("opening");
+  const turned=(n,on)=>n.classList.toggle("told",on);let auto=!still;
+  const shops=SHOPS.map(([l,id,sign,word],i)=>{const n=el("button",{type:"button",className:`shop3 s-${id}`},el("i",{className:"open"}),el("i",{className:"paint"}),el("i",{className:"roller"},el("i")),
+      el("div",{className:"face"},el("span",{className:"sign",lang:l,textContent:sign})),el("div",{className:"face rear"},el("span",{className:"sign",lang:"en",textContent:word})),id=="bus"?el("i",{className:"bus"}):null,el("b",{textContent:ENGLISH[l]}));
+    n.style.setProperty("--i",i);n.setAttribute("aria-label",`${ENGLISH[l]} sign: ${word}. Hear it`);
+    n.onclick=()=>{auto=false;shops.forEach(x=>turned(x,x==n&&!n.classList.contains("told")));if(n.classList.contains("told"))hear(sign,l)};return n});
+  box.append(...shops);
+  if(!still)shops.forEach((n,i)=>{const when=(ms,on)=>setTimeout(()=>{if(auto&&at==turn)turned(n,on)},ms+i*1700);when(2700,true);when(4250,false)});
+  return box}
 /* Everything is taught from something the learner already reads, so that is the first question. */
-function ask(){  /* no language has been chosen yet, so this one screen is always in English */
-  draw([el("h1",{textContent:"You're two letters away from reading this Telugu sign"}),el("p",{textContent:t("ask_p")})],
-    [el("h2",{textContent:t("ask_h")}),el("div",{className:"reads"},...Object.entries(NATIVE).map(([k,x])=>{const b=btn("pick",x,async()=>{if(await load(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k))TESTING?start():go(learn)});b.lang=k;b.title=ENGLISH[k];return b})),msg()],false,view("first"),"wide ask")}
+function ask(){plain=true;  /* always in English: a visitor has not said yet what they read */
+  draw([el("h1",{textContent:"You know all three words. Now learn to read them"}),el("p",{textContent:"Streetscript teaches you to read Telugu, Kannada and Hindi street signs, through the letters you already know."})],
+    [el("h2",{textContent:t("ask_h")}),el("div",{className:"reads"},...Object.entries(NATIVE).map(([k,x])=>{const b=btn("pick",x,async()=>{if(await load(clash(lang,k)?TEACH.find(n=>!clash(n,k)):lang,k))TESTING?start():go(learn)});b.lang=k;b.title=ENGLISH[k];return b})),msg()],false,three(),"ask");plain=false}
 /* Then what they want to learn: the same word, tea, in each script they can't read yet. */
 const TEA={te:"టీ",kn:"ಟೀ",hi:"टी"};
 function learn(){
@@ -335,16 +388,75 @@ function next(rounds,label,at=stack.length,street=false){
   return btn("go",label||(n?many("learn",n):t("read_next")),()=>open(r,at))}
 function home(){found=null;
   const ids=Object.keys(mine()),got=ids.length,most=L.rounds.slice(0,L.first).filter(r=>mine()[r.id]).length>=12?L.rounds.length:L.first,street=L.rounds.filter((r,i)=>i<most||mine()[r.id]);
-  const first=upNext(street),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after;
+  const first=upNext(street),after=(checks[lang]||{}).after,togo=left(),all=L.unseen.after,rings=L.calls;
   const tile=r=>{const ok=mine()[r.id];return shop(r,ok,()=>ok?(hear(r.sign),tell(r.answer||t("read_this"))):open(r),ok?t("hear_word",{word:r.answer||r.sign}):t("sign_learn",{lang:name(lang)}),r==first?"next":"")};
   const six=el("button",{type:"button",className:`shop v2 six ${after?"done on":!togo?"on":""}`,onclick:()=>after?go(result):togo?tell(many("left",togo)):quiz("after")},el("div",{className:"face"},el("span",{className:"sign",textContent:after?`${after.right.length}/${L.unseen.signs.length}`:"? ? ?"})),el("em",{textContent:after?t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}):t("challenge")}));
   const path=L.rounds.slice(0,all),rest=street.filter(r=>!path.includes(r)&&(after||mine()[r.id]));  /* the signs after it appear once it is done, so every open shop counts */
   const row=el("div",{className:"street"},...own().map(tile),...path.map(tile),six,...rest.map(tile));
   draw([el("h1",{textContent:got?many("h",got):t("h_start")}),
     el("p",{textContent:got?t("home_got",{n:met().size,lang:name(lang)}):from=="en"?t("start_en"):t("start_own",{from:name(from)})})],
-    [next(street,"",stack.length,true),el("div",{className:"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic")),msg()],false,
+    [next(street,"",stack.length,true),el("div",{className:rings?"two three":"two"},btn("alt",t("cam"),()=>go(photo),"camera"),btn("alt",t("say"),()=>go(speak),"mic"),rings?btn("alt",t("call"),()=>go(people),"phone"):null),msg()],false,
     [row,el("div",{className:"way"},...[togo?steps(all-togo,all,many("left",togo)):after?btn("alt",t("challenge_seen",{n:after.right.length,all:L.unseen.signs.length}),()=>go(result)):null].filter(Boolean))],"home");
   const spot=row.querySelector(ready()?".six":".next");if(spot)row.scrollLeft=spot.offsetLeft-row.clientWidth/2+spot.offsetWidth*(innerWidth<640?.35:-.4)}
+/* A practice call with a Sarvam voice agent, which plays the person the learner picks. Each one asks about three signs of their own street.
+   A voice agent guesses, as people do, so nothing here counts as read. The street and its fixed rules do that. */
+const PEOPLE=[["who_shop","market",["shop","market","bakery"],"a shopkeeper in a busy market, who is waiting for the learner to come and buy something"],
+  ["who_clinic","doctor",["doctor","lab","gate"],"the person at the front desk of a clinic, who is telling the learner where to go"],
+  ["who_teacher","school",["school","college","bus"],"a teacher who is meeting the learner at the school"],
+  ["who_auto","station",["auto","station","petrol"],"an auto driver who has come to pick up the learner"],
+  ["who_tea","coffee",["tea","coffee","juice"],"the owner of a small tea shop, who is keeping a table for the learner"],
+  ["who_friend","cinema",["cinema","mall","pizza"],"a friend who is waiting for the learner to eat and see a film"]];
+const signsOf=ids=>ids.map(id=>L.rounds.find(r=>r.id==id));
+const faces=()=>el("div",{className:"people"},...PEOPLE.map(p=>
+    el("button",{type:"button",onclick:()=>go(phone(p))},el("img",{src:`/pic/in-${p[1]}.webp?v=1`,alt:"",loading:"lazy"}),el("b",{textContent:t(p[0])}),el("span",{lang,textContent:signsOf(p[2]).map(r=>r.sign).join("  ")}))));
+function people(){draw([el("h1",{textContent:t("who_h")}),el("p",{textContent:t("who_p")}),faces()],[],true,view("small"),"wide")}
+/* Under the first screen: who made this, and the foot of the page. Under the street: someone to talk to. Under nothing else. */
+const SITE="https://github.com/TaufeeqAhmad933",link=(text,href,pic)=>el("a",{href,target:"_blank",rel:"noopener"},pic?icon(pic):null,el("span",{textContent:text}));
+function under(kind){const first=kind.includes("ask"),talk=kind=="home"&&L.calls,box=document.getElementById("below");box.replaceChildren();document.body.classList.toggle("more",Boolean(first||talk));
+  if(talk)box.append(el("section",{className:"talkto"},el("h2",{textContent:t("who_h")}),el("p",{textContent:t("who_p")}),faces()));
+  if(first)box.append(el("section",{className:"maker"},el("img",{src:"/pic/maker.webp?v=1",alt:"Shaik Taufeeq Ahmad",loading:"lazy"}),el("div",{},el("h2",{textContent:t("maker_h")}),el("p",{textContent:t("maker_p")}),
+      el("div",{className:"links"},link("LinkedIn","https://www.linkedin.com/in/taufeeqahmadshaik","person"),link("GitHub",SITE,"code"),link(t("maker_site"),"https://taufeeqahmad933.github.io/My-Portfolio","globe")))),
+    el("footer",{},el("div",{className:"awning"}),el("div",{className:"cols"},
+      el("div",{},el("div",{className:"brand"},el("img",{src:"/logo.svg?v=1",alt:""}),el("b",{textContent:"Streetscript"})),el("p",{textContent:t("foot_p")})),
+      el("nav",{},el("h3",{textContent:t("foot_about")}),link(t("foot_code"),SITE+"/streetscript"),link(t("foot_test"),SITE+"/streetscript#what-15-testers-told-us"))),
+      el("p",{className:"last",textContent:t("foot_by")})))}
+const phone=p=>()=>{
+  const signs=signsOf(p[2]),talk=el("div",{className:"talk",role:"log"}),on=el("p",{className:"small",textContent:t("call_priv")}),help=el("div",{className:"help"});
+  const show=r=>{help.replaceChildren(parts([],r,true));fit();boards.childNodes.forEach((n,i)=>n.classList.toggle("on",signs[i]==r));help.scrollIntoView({block:"nearest"})};  /* shown only when asked for, so the sign is tried first. No sound: the call would hear it */
+  const boards=el("div",{className:"boards"},...signs.map(r=>plank(r,false,()=>show(r),t("show_parts"))));
+  const said=(mine,text)=>{talk.append(el("p",{className:mine?"mine":""},el("b",{textContent:t(mine?"call_you":p[0])}),el("span",{textContent:text})));talk.scrollTop=talk.scrollHeight};
+  const answer=async()=>{
+    if(L.calls=="setup")return tell("The call is not set up on this computer yet. See docs/voice-agent.md.");
+    const at=turn,b=app.querySelector(".go");b.disabled=true;tell(t("call_wait"));talk.replaceChildren();
+    const stuck=k=>{if(at==turn){b.disabled=false;tell(t(k))}};
+    try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(x=>x.stop())}catch(e){return stuck("call_mic")}  /* asked first, so a no costs nothing */
+    let agent,ear,over=false,joined=false,hears=false,live=false,bye=0,quiet=0;const began=Date.now();
+    const gone=()=>over||at!=turn,stop=()=>{over=true;clearInterval(watch);agent&&agent.stop().catch(()=>{})};
+    const end=()=>{if(over)return;stop();if(at==turn)swap(()=>rung(p,talk))},fail=k=>{if(over)return;stop();stuck(k)};
+    const ready=()=>{if(live||gone()||!joined||!hears)return;live=true;  /* the caller has answered and the microphone is on. An open line alone is neither */
+      tell("");on.textContent=t("call_on");app.querySelector(".wall p").hidden=true;b.disabled=false;b.lastChild.textContent=t("call_end");b.onclick=end};
+    const hungUp=()=>{if(over||bye)return;if(!live)return fail("call_fail");bye=Date.now();ear.mediaStream&&ear.mediaStream.getTracks().forEach(x=>x.stop())};  /* nothing more is heard, but the goodbye plays to its end */
+    const watch=setInterval(()=>{const now=Date.now();
+      if(at!=turn||now-began>120000)return end();
+      if(!live&&now-began>20000)return fail(joined?"call_mic":"call_fail");
+      if(bye){quiet=agent.agent.audioQueue.length||ear.activeSources.size?0:quiet+1;if(quiet>2||now-bye>15000)end()}},200);
+    try{
+      const S=await import("/voice-agents.js?v=1");if(gone())return end();
+      ear=new S.BrowserAudioInterface(16000);const listen=ear.start.bind(ear);
+      ear.start=async give=>{if(gone())return;
+        try{await listen(give)}catch(e){await ear.stop().catch(()=>{});return fail("call_mic")}
+        if(gone())return ear.stop();hears=true;ready()};  /* left while the microphone was starting: it goes off again */
+      agent=new S.ConversationAgent({apiKey:"",baseUrl:location.origin+"/call/",customHeaders:{"X-Streetscript":"1"},audioInterface:ear,
+        config:{org_id:"o",workspace_id:"w",app_id:"a",user_identifier:"learner-"+crypto.randomUUID(),user_identifier_type:"custom",interaction_type:S.InteractionType.CALL,input_sample_rate:16000,output_sample_rate:16000,
+          initial_language_name:ENGLISH[from],agent_variables:{caller:p[3],language:ENGLISH[from],...Object.fromEntries(signs.flatMap((r,i)=>[[`sign_${i+1}`,r.en],[`hint_${i+1}`,r.units.map(u=>u.sound).join("-")]]))}},  /* our server puts in the real agent and the key */
+        stateCallback:now=>{if(["connected","listening","speaking"].includes(now)){joined=true;ready()}},
+        transcriptCallback:async m=>{const x=(m.content||"").trim();x&&!gone()&&said(m.role=="user",x)},endCallback:async()=>hungUp()});
+      await agent.start();if(gone())return stop();  /* left before the line existed, when there was nothing to stop yet */
+      agent.waitForDisconnect().then(hungUp)
+    }catch(e){fail(e.statusCode==429?"call_limit":"call_fail")}};
+  draw([el("h1",{textContent:t(p[0])}),el("p",{textContent:t("call_p")}),boards,help,talk],[on,btn("go",t("call_go"),answer,"phone"),msg()],true,view("small"),"wide")};
+function rung(p,talk){const left=signsOf(p[2]).filter(r=>!mine()[r.id]);
+  draw([el("h1",{textContent:t("call_done")}),el("p",{textContent:t("call_done_p")}),talk],[left.length?next(left):btn("go",t("see_street"),()=>go(home,0)),btn("alt",t("call_again"),()=>swap(people),"phone")],true,view("small"),"wide")}
 /* Everything that is not learning lives here, so the street has one thing to do. */
 function settings(){
   const choose=(text,list,now,fn)=>el("label",{},text,el("select",{onchange:e=>fn(e.target.value)},...list.map(([k,v])=>el("option",{value:k,textContent:v,selected:k==now}))));
@@ -361,21 +473,26 @@ function clear(e){const b=e.currentTarget;if(b.dataset.sure){done[lang]={};weak[
 const ahead=r=>{if(SCENES.includes(r.id))new Image().src=`/pic/in-${r.id}.webp?v=1`};
 /* One lesson: the new symbols, then the whole sign, then what it means. */
 function open(r,under=stack.length,again=[]){ahead(r);base=under;tries=0;said=null;taught=fresh(r);const list=[...new Set([...again,...taught])];go(list.length?symbol(r,list,0):read(r),under)}
-const symbol=(r,list,i)=>()=>{const s=L.symbols[list[i]],english=from=="en",silent=english&&s.sound=="silent";round=r;
+/* The letters of this sign that came in earlier signs. Each one says where from, and opens its card again. */
+const earlier=(r,list)=>{const from1=p=>[...L.rounds,...own()].filter(x=>mine()[x.id]&&x.id!=r.id&&x.parts.includes(p)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id))[0],order=Object.keys(mine());
+  const old=[...new Set(r.parts)].filter(p=>!list.includes(p)).map(p=>[p,from1(p)]).filter(x=>x[1]);if(!old.length)return null;
+  return el("div",{className:"earlier"},el("p",{textContent:t("before_h")}),el("div",{},...old.map(([p,x])=>el("button",{type:"button",onclick:()=>go(symbol(r,[p],0,true))},el("span",{lang,textContent:L.symbols[p].show}),el("small",{textContent:t("from_word",{word:x.answer||x.sign})})))))};
+const symbol=(r,list,i,again=false)=>()=>{const s=(r.own||{})[list[i]]||L.symbols[list[i]],english=from=="en",silent=english&&s.sound=="silent";round=r;
   const card=(x,cls,code)=>el("div",{className:"symbol "+cls,lang:code},el("span",{textContent:x})),under=(says,sub)=>[english&&says?el("div",{className:"says",textContent:says}):null,el("small",{textContent:sub||"\u00a0"})].filter(Boolean);
   const old=()=>silent?card(s.was,"",lang):card(s.knownNow,english?"latin":"",from),face=old();face.setAttribute("aria-hidden","true");
   const turn=el("button",{type:"button",className:"turn",onclick:()=>{const x=turn.firstChild;x.style.animation="none";x.offsetWidth;x.style.animation="";if(s.speak)hear(s.speak)}},el("span",{},card(s.now||s.show,"new",lang),face));turn.setAttribute("aria-label",`${s.now||s.show}, ${t("hear")}`);
   const v=s.tip?{...s.tip[1],from:name(from),lang:name(lang)}:{};
-  draw([steps(i+1,list.length,t("step",{n:i+1,all:list.length})),el("div",{className:"change"},
+  draw([again?null:steps(i+1,list.length,t("step",{n:i+1,all:list.length})),el("div",{className:"change"},
       el("div",{},old(),...under(silent?s.wasSays:s.knownSays,silent?t("before"):english?t("sound_know"):t(s.closest?"closest_in":"in_lang",{lang:name(from)}))),
       el("span",{className:"sr",textContent:t(silent?"becomes":"is_written")}),
-      el("div",{},turn,...under(s.nowSays||s.sound+(s.sound.length<3&&!/[aeiou]/.test(s.sound)?"a":""),t("in_lang",{lang:name(lang)})))),el("h1",{className:"note",textContent:s.tip?t(s.tip[0],v):s.note})],
-    [el("div",{className:s.speak?"duo":""},s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r)))),msg()],true,front(r,{look:r.parts.flatMap((p,k)=>p==list[i]?[k]:[]).slice(0,1),who:"look"}));
+      el("div",{},turn,...under(s.nowSays||s.sound+(s.sound.length<3&&!/[aeiou]/.test(s.sound)?"a":""),t("in_lang",{lang:name(lang)})))),el("h1",{className:"note",textContent:s.tip?t(s.tip[0],v):s.note}),again?null:earlier(r,list)],
+    [el("div",{className:s.speak?"duo":""},s.speak?btn("alt",t("hear"),()=>hear(s.speak),"sound"):null,again?btn("go",t("back_sign"),back):btn("go",t(i+1<list.length?"next_symbol":"now_read"),()=>go(i+1<list.length?symbol(r,list,i+1):read(r)))),msg()],true,front(r,{look:r.parts.flatMap((p,k)=>p==list[i]?[k]:[]).slice(0,1),who:"look"}));
   if(s.speak)hear(s.speak)};
-const parts=(slip=[])=>el("div",{className:"parts"},...round.parts.map((p,i)=>{const s=L.symbols[p],b=el("button",{type:"button",className:slip.includes(i)?"slip":"",onclick:()=>s.speak&&hear(s.speak)},el("span",{textContent:s.show,lang}),inKnown("i",s.known));b.setAttribute("aria-label",s.sound);return b}));
+/* A letter and its marks stay together, as on the sign. Words saved before version 4.6 only have loose symbols. */
+const parts=(slip=[],r=round,mute=false)=>el("div",{className:"parts"},...(r.units||r.parts.map((p,i)=>({...L.symbols[p],at:[i]}))).map(s=>{const b=el(mute?"div":"button",{className:"tile"+(s.at.some(i=>slip.includes(i))?" slip":""),...(mute?{}:{type:"button",onclick:()=>s.speak&&hear(s.speak)})},el("span",{textContent:s.show,lang}),inKnown("i",s.known));if(!mute)b.setAttribute("aria-label",s.sound);return b}));
 const heard=x=>el("p",{className:"heard",role:"status",textContent:x});
 const read=(r,note,help,slip,wrong)=>()=>{round=r;
-  draw([wrong?heard(wrong):el("h1",{className:"note",textContent:t("read_p")}),help?parts(slip):null],
+  draw([wrong?heard(wrong):el("h1",{className:"note",textContent:t("read_p")}),help?parts(slip):earlier(r,taught)],
     [btn("go",t("aloud"),listen,"mic"),el("div",{className:"level",hidden:true},el("i")),
      el("div",{className:"two"},help?btn("alt",t("learn_again"),()=>go(symbol(r,[...new Set(slip&&slip.length?slip.map(i=>r.parts[i]):r.parts)],0))):btn("alt",t("show_parts"),()=>swap(read(r,note,true))),btn("alt",t("no_talk"),()=>r.choices?go(mean(r,t("what"))):finish(r))),msg(note||(help||Object.values(mine()).some(d=>d.aloud)?"":t("voice_priv"))),
      !mine()[r.id]&&!r.photo&&!help&&!wrong?el("button",{type:"button",className:"quiet",textContent:t("skip"),onclick:()=>{passed.add(lang+r.id);const n=upNext();n&&n!=r?open(n,base):go(home,0)}}):null],true,front(r,{look:slip,who:wrong?"look":"hello",oops:!!wrong}))};
@@ -415,10 +532,11 @@ async function scan(blob,at){
     const pool=[...new Set([...j.words.map(own).filter(Boolean),...[1,2,3,4,5,6].map(i=>t("pool_"+i))].map(cap))];
     found=j.words.map((w,i)=>{const mineToo=L.rounds.find(r=>r.sign==w.sign);if(mineToo)return mineToo;
       const answer=cap(own(w)),others=pool.filter(x=>x!=answer).slice(i%2,i%2+3),choices=answer?mix([...others,answer]):null;
-      return keep({id:"photo:"+w.sign,sign:w.sign,parts:w.parts,answer,choices,english:w.english,meaning:cap(w.meaning),known:w.known,familiar:w.familiar,paint:PAINT[i%5]},j.symbols)});
+      return keep({id:"photo:"+w.sign,sign:w.sign,parts:w.parts,units:w.units,own:w.own,answer,choices,english:w.english,meaning:cap(w.meaning),known:w.known,familiar:w.familiar,paint:PAINT[i%5]},j.symbols)});
     swap(results)}catch(e){if(turn==here)again("ph_net")}}
 /* Words the learner brought are saved with everything needed to draw them again. */
-function keep(r,symbols){const {id,...rest}=r;r.photo={...rest,from,symbols:Object.fromEntries(r.parts.map(p=>[p,symbols[p]]))};return r}
+function keep(r,symbols){r.own={...Object.fromEntries(r.parts.map(p=>[p,symbols[p]])),...r.own};  /* its own cards, or a mark would be shown on the letter of another lesson */
+  const {id,...rest}=r;r.photo={...rest,from,symbols:Object.fromEntries(r.parts.map(p=>[p,symbols[p]]))};return r}
 function results(){
   const list=[...found].sort((a,b)=>!!mine()[a.id]-!!mine()[b.id]||!!b.familiar-!!a.familiar||fresh(a).length-fresh(b).length),first=list.find(r=>!mine()[r.id]);
   const old=list.filter(r=>r.familiar),fresher=list.filter(r=>!r.familiar);
@@ -436,7 +554,7 @@ async function tellUs(at){const here=turn,again=k=>go(()=>speakPage(t(k)),at),cl
     if(!r.ok)return again("say_fail");
     if(j.status!="ok")return again({quiet:"quiet",limit:"say_limit"}[j.status]||"say_none");
     for(const[k,v]of Object.entries(j.symbols))L.symbols[k]??=v;
-    found=j.words.map((w,i)=>keep({id:"word:"+w.sign,sign:w.sign,parts:w.parts,answer:w.known,choices:null,english:"",known:w.known,paint:PAINT[(i+2)%5]},j.symbols));go(spelled)}
+    found=j.words.map((w,i)=>keep({id:"word:"+w.sign,sign:w.sign,parts:w.parts,units:w.units,own:w.own,answer:w.known,choices:null,english:"",known:w.known,paint:PAINT[(i+2)%5]},j.symbols));go(spelled)}
   catch(e){if(turn==here)again("say_fail")}}
 function spelled(){const first=found.find(r=>!mine()[r.id]);
   draw([el("h1",{textContent:t("say_got",{lang:name(lang)})}),el("div",{className:"boards few found"},...found.map(r=>plank(r,!mine()[r.id],()=>open(r),"",inKnown("small",r.answer,{className:"own"})))),el("p",{textContent:t("say_note",{lang:name(lang)})})],

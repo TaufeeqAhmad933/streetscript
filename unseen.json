@@ -1,8 +1,6 @@
-[
- {"id": "sale", "kn": "ಸೇಲ್", "te": "సేల్", "hi": "सेल", "mr": "सेल", "gu": "સેલ", "ml": "സെയിൽ", "bn": "সেল", "or": "ସେଲ୍", "others": ["Soap", "Mail", "Cell"], "paint": "red", "near": ["mall", "school", "game"]},
- {"id": "gas", "kn": "ಗ್ಯಾಸ್", "te": "గ్యాస్", "hi": "गैस", "mr": "गॅस", "gu": "ગેસ", "ml": "ഗ്യാസ്", "bn": "গ্যাস", "or": "ଗ୍ୟାସ୍", "others": ["Glass", "Bag", "Gate"], "paint": "blue", "near": ["bus", "bag", "gate"]},
- {"id": "bag", "kn": "ಬ್ಯಾಗ್", "te": "బ్యాగ్", "hi": "बैग", "mr": "बॅग", "gu": "બેગ", "ml": "ബാഗ്", "bn": "ব্যাগ", "or": "ବ୍ୟାଗ୍", "others": ["Bus", "Gas", "Bank"], "paint": "yellow", "near": ["bus", "gas", "bank"]},
- {"id": "toll", "kn": "ಟೋಲ್", "te": "టోల్", "hi": "टोल", "mr": "टोल", "gu": "ટોલ", "ml": "ടോൾ", "bn": "টোল", "or": "ଟୋଲ୍", "others": ["Tool", "Ball", "Toast"], "paint": "blue", "near": ["mall", "hotel", "boat"]},
- {"id": "game", "kn": "ಗೇಮ್", "te": "గేమ్", "hi": "गेम", "mr": "गेम", "gu": "ગેમ", "ml": "ഗെയിം", "bn": "গেম", "or": "ଗେମ୍", "others": ["Gate", "Name", "Gum"], "paint": "red", "near": ["gate", "gas", "sale"]},
- {"id": "boat", "kn": "ಬೋಟ್", "te": "బోట్", "hi": "बोट", "mr": "बोट", "gu": "બોટ", "ml": "ബോട്ട്", "bn": "বোট", "or": "ବୋଟ୍", "others": ["Bat", "Goat", "Book"], "paint": "yellow", "near": ["bus", "toll", "gate"]}
-]
+[{"id": "sale", "kn": "ಸೇಲ್", "te": "సేల్", "hi": "सेल", "mr": "सेल", "gu": "સેલ", "ml": "സെയിൽ", "bn": "সেল", "or": "ସେଲ୍", "ta": "சேல்", "pa": "ਸੇਲ", "others": ["Soap", "Mail", "Cell"], "paint": "red", "near": ["mall", "school", "game"]},
+ {"id": "gas", "kn": "ಗ್ಯಾಸ್", "te": "గ్యాస్", "hi": "गैस", "mr": "गॅस", "gu": "ગેસ", "ml": "ഗ്യാസ്", "bn": "গ্যাস", "or": "ଗ୍ୟାସ୍", "ta": "கேஸ்", "pa": "ਗੈਸ", "others": ["Glass", "Bag", "Gate"], "paint": "blue", "near": ["bus", "bag", "gate"]},
+ {"id": "bag", "kn": "ಬ್ಯಾಗ್", "te": "బ్యాగ్", "hi": "बैग", "mr": "बॅग", "gu": "બેગ", "ml": "ബാഗ്", "bn": "ব্যাগ", "or": "ବ୍ୟାଗ୍", "ta": "பேக்", "pa": "ਬੈਗ", "others": ["Bus", "Gas", "Bank"], "paint": "yellow", "near": ["bus", "gas", "bank"]},
+ {"id": "toll", "kn": "ಟೋಲ್", "te": "టోల్", "hi": "टोल", "mr": "टोल", "gu": "ટોલ", "ml": "ടോൾ", "bn": "টোল", "or": "ଟୋଲ୍", "ta": "டோல்", "pa": "ਟੋਲ", "others": ["Tool", "Ball", "Toast"], "paint": "blue", "near": ["mall", "hotel", "boat"]},
+ {"id": "game", "kn": "ಗೇಮ್", "te": "గేమ్", "hi": "गेम", "mr": "गेम", "gu": "ગેમ", "ml": "ഗെയിം", "bn": "গেম", "or": "ଗେମ୍", "ta": "கேம்", "pa": "ਗੇਮ", "others": ["Gate", "Name", "Gum"], "paint": "red", "near": ["gate", "gas", "sale"]},
+ {"id": "boat", "kn": "ಬೋಟ್", "te": "బోట్", "hi": "बोट", "mr": "बोट", "gu": "બોટ", "ml": "ബോട്ട്", "bn": "বোট", "or": "ବୋଟ୍", "ta": "போட்", "pa": "ਬੋਟ", "others": ["Bat", "Goat", "Book"], "paint": "yellow", "near": ["bus", "toll", "gate"]}]

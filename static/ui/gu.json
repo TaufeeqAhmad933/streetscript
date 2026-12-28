@@ -35,6 +35,14 @@
 "Odia",
 "ઓડિયા"
 ],
+"name_ta": [
+"Tamil",
+"તમિલ"
+],
+"name_pa": [
+"Punjabi",
+"પંજાબી"
+],
 "back": [
 "Back",
 "પાછળ"
@@ -54,10 +62,6 @@
 "ask_h": [
 "What can you already read?",
 "તમે પહેલેથી જ શું વાંચી શકો છો?"
-],
-"ask_p": [
-"Streetscript teaches you to read street signs in a new script, through the letters you already know.",
-"તમે જાણો છો તે અક્ષરોથી સ્ટ્રીટસ્ક્રિપ્ટ તમને નવી લિપિનાં બોર્ડ વાંચતાં શીખવે છે."
 ],
 "pre_h": [
 "Can you read these {lang} signs?",
@@ -646,5 +650,137 @@
 "sounds": [
 "Sound effects",
 "ધ્વનિ અસરો"
+],
+"call": [
+"Talk to someone",
+"કોઈની સાથે વાત કરો"
+],
+"who_h": [
+"Who do you want to talk to?",
+"તમે કોની સાથે વાત કરવા માંગો છો?"
+],
+"who_p": [
+"Each person asks about three signs on their own street. You can start now.",
+"દરેક વ્યક્તિ પોતાની શેરીનાં ત્રણ બોર્ડ વિશે પૂછે છે. તમે અત્યારે જ શરૂ કરી શકો છો."
+],
+"who_shop": [
+"A shopkeeper",
+"દુકાનદાર"
+],
+"who_clinic": [
+"The clinic front desk",
+"ક્લિનિકનું રિસેપ્શન"
+],
+"who_teacher": [
+"A teacher",
+"શિક્ષક"
+],
+"who_auto": [
+"An auto driver",
+"રિક્ષાચાલક"
+],
+"who_tea": [
+"A tea shop owner",
+"ચાની દુકાનના માલિક"
+],
+"who_friend": [
+"A friend",
+"મિત્ર"
+],
+"call_p": [
+"They will ask what these signs say. Read them aloud. If you are stuck, tap a sign to see its letters.",
+"તેઓ પૂછશે કે આ બોર્ડ પર શું લખ્યું છે. તેમને મોટેથી વાંચો. અટકી જાઓ, તો અક્ષરો જોવા માટે બોર્ડ પર ટૅપ કરો."
+],
+"call_go": [
+"Call",
+"કૉલ કરો"
+],
+"call_priv": [
+"This is an AI caller. Your voice goes to Sarvam, and the call is recorded there.",
+"આ એઆઈ કૉલર છે. તમારો અવાજ સર્વમ પાસે જાય છે અને કૉલ ત્યાં રેકોર્ડ થાય છે."
+],
+"call_wait": [
+"Connecting",
+"કૉલ જોડાઈ રહ્યો છે"
+],
+"call_on": [
+"On the call",
+"કૉલ ચાલુ છે"
+],
+"call_end": [
+"End the call",
+"કૉલ પૂરો કરો"
+],
+"call_you": [
+"You",
+"તમે"
+],
+"call_done": [
+"The call is over",
+"કૉલ પૂરો થયો"
+],
+"call_done_p": [
+"A caller can guess what you meant. To check every letter, read the signs on your street.",
+"તમે શું કહેવા માંગતા હતા તે કૉલર ધારી શકે છે. દરેક અક્ષર ચકાસવા માટે તમારી શેરીનાં બોર્ડ વાંચો."
+],
+"call_again": [
+"Talk to someone else",
+"બીજા કોઈની સાથે વાત કરો"
+],
+"call_fail": [
+"The call did not connect. Try again in a minute.",
+"કૉલ જોડાયો નહીં. એક મિનિટ પછી ફરી પ્રયાસ કરો."
+],
+"call_limit": [
+"Today's calls are used up. The street still has signs to read.",
+"આજના કૉલ પૂરા થઈ ગયા. શેરીમાં વાંચવા માટે હજી બોર્ડ છે."
+],
+"call_mic": [
+"Allow the microphone for this page, then answer again.",
+"આ પેજ માટે માઇકની પરવાનગી આપો, પછી ફરી કૉલ ઉપાડો."
+],
+"before_h": [
+"You met these in earlier signs. Forgot one? Tap it.",
+"આ તમે અગાઉનાં બોર્ડમાં જોયાં છે. કોઈ ભૂલી ગયા? તેના પર ટૅપ કરો."
+],
+"from_word": [
+"from {word}",
+"{word} માંથી"
+],
+"back_sign": [
+"Back to the sign",
+"બોર્ડ પર પાછા જાઓ"
+],
+"maker_h": [
+"Who made this",
+"આ કોણે બનાવ્યું"
+],
+"maker_p": [
+"Shaik Taufeeq Ahmad, a computer science student in Hyderabad. He built Streetscript for the Sarvam AI Year-End Hackathon.",
+"શેખ તૌફીક અહમદ, હૈદરાબાદમાં કમ્પ્યુટર સાયન્સના વિદ્યાર્થી. તેમણે સર્વમ એઆઈ યર-એન્ડ હેકાથોન માટે સ્ટ્રીટસ્ક્રિપ્ટ બનાવ્યું."
+],
+"maker_site": [
+"Portfolio",
+"પોર્ટફોલિયો"
+],
+"foot_p": [
+"Read the signs around you, through the letters you already know.",
+"તમે પહેલેથી જાણો છો તે અક્ષરો દ્વારા તમારી આસપાસનાં બોર્ડ વાંચો."
+],
+"foot_about": [
+"About",
+"વિશે"
+],
+"foot_code": [
+"The code on GitHub",
+"GitHub પર કોડ"
+],
+"foot_test": [
+"What 15 testers told us",
+"15 પરીક્ષકોએ અમને શું કહ્યું"
+],
+"foot_by": [
+"Reading, speech and translation run on Sarvam AI.",
+"વાંચન, અવાજ અને અનુવાદ સર્વમ એઆઈ પર ચાલે છે."
 ]
 }

@@ -3,9 +3,9 @@ from http.server import ThreadingHTTPServer
 from unittest import mock
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import app
+import app, connector
 from app import check_reading, has_voice, same_word
-from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, WORDS, bridge_word, describe_all, lesson, readable, split, spoken, words_in
+from lessons import BASE, KNOWN, LANGS, UI, UNSEEN, WORDS, bridge_word, describe_all, lay_out, lesson, readable, split, spoken, words_in
 from script_rules import fold, slips
 
 def clip(level, seconds=1.0, noise=0):
@@ -56,11 +56,84 @@ class Lessons(unittest.TestCase):
         for w in WORDS:
             for a, b in (("te", "hi"), ("kn", "hi"), ("te", "kn"), ("kn", "te")):
                 self.assertEqual(fold(bridge_word(w[a], b)), fold(w[a]), (w["id"], a, b))
+    def test_tamil_and_punjabi_are_written_their_own_way(self):
+        for sign, ta, pa in (("బస్", "பஸ்", "ਬਸ"), ("ఆటో", "ஆட்டோ", "ਆਟੋ"), ("హోటల్", "ஹோட்டல்", "ਹੋਟਲ"), ("టికెట్", "டிக்கெட்", "ਟਿਕੇਟ"),
+                             ("స్టేషన్", "ஸ்டேஷன்", "ਸਟੇ\u0a36ਨ"), ("ఫోన్", "ஃபோன்", "ਫੋਨ"), ("మందుల", "மந்துல", "ਮੰਦੁਲ"), ("పుస్తకం", "புஸ்தக்கம்", "ਪੁਸਤਕੰ")):
+            self.assertEqual((bridge_word(sign, "ta"), bridge_word(sign, "pa")), (ta, pa))
+        self.assertEqual(bridge_word("गेट", "ta"), "கேட்")
+        self.assertEqual(bridge_word("बस", "te"), "బస్")
     def test_close_sounds_are_not_called_the_same(self):
         close = lambda lang, known: {k[-1] for k, d in lesson(lang, known)["symbols"].items() if d["closest"]}
         self.assertEqual(close("te", "hi"), set("ెొై"))
         self.assertEqual(close("hi", "te"), set("ऑॉै"))
+        self.assertEqual(close("te", "ta"), set("గబడ"))  # Tamil has one letter for each of these pairs
+        self.assertEqual(close("te", "pa"), close("te", "hi"))
         self.assertEqual(close("te", "kn") | close("kn", "te") | close("te", "ml") | close("kn", "ml"), set())
+    def test_tamil_and_punjabi_readers_get_whole_lessons(self):
+        for known in ("ta", "pa"):
+            for lang in LANGS:
+                data = lesson(lang, known)
+                self.assertEqual((data["lang"], data["from"], len(data["rounds"]), len(data["unseen"]["signs"])), (lang, known, 25, 6))
+                for r in data["rounds"] + data["unseen"]["signs"]:
+                    self.assertEqual("".join(r["parts"]), r["sign"])
+                    self.assertTrue(readable(r["sign"], lang), (lang, r["sign"]))
+                    self.assertTrue(all(p in data["symbols"] for p in r["parts"]), (lang, known, r["id"]))
+                for sym, d in data["symbols"].items():
+                    self.assertTrue(d["sound"] and d["knownSays"] and d["note"], (lang, known, sym))
+                    self.assertTrue(readable(d["knownNow"], known), (lang, known, sym))
+                    self.assertEqual({ord(c) & ~0x7F for c in d["known"] if c != "\u25cc"}, {BASE[known]}, (lang, known, sym))
+    def test_a_script_that_is_not_taught_is_refused_clearly(self):
+        """These are read by the learner, not taught. Before, lesson("ta") stopped at an unexplained KeyError: 41."""
+        for lang in [k for k in KNOWN if k not in LANGS]:
+            with self.assertRaisesRegex(ValueError, f"does not teach {KNOWN[lang]}"):
+                lesson(lang)
+    def test_a_sign_is_divided_the_way_it_is_read(self):
+        """Reported on 28 December 2026: gate and hotel fell apart into loose symbols."""
+        cut = lambda lang, known, wid: [(u["show"], u["known"]) for r in lesson(lang, known)["rounds"] if r["id"] == wid for u in r["units"]]
+        self.assertEqual(cut("te", "en", "gate"), [("గే", "gey"), ("ట్", "t")])
+        self.assertEqual(cut("te", "en", "hotel"), [("హో", "hoh"), ("ట", "ta"), ("ల్", "l")])
+        self.assertEqual(cut("te", "hi", "hotel"), [("హో", "हो"), ("ట", "ट"), ("ల్", "ल")])
+        self.assertEqual(cut("te", "ta", "station"), [("స్టే", "ஸ்டே"), ("ష", "ஷ"), ("న్", "ன்")])
+        self.assertEqual(cut("te", "en", "metro"), [("మె", "me"), ("ట్రో", "troh")])
+        self.assertEqual(cut("kn", "en", "hotel"), [("ಹೋ", "hoh"), ("ಟೆ", "te"), ("ಲ್", "l")])
+        self.assertEqual(cut("hi", "en", "hotel"), [("हो", "hoh"), ("ट", "ta"), ("ल", "l")])
+        for lang in LANGS:
+            for known in KNOWN:
+                if BASE.get(known) != BASE[lang]:
+                    for r in lesson(lang, known)["rounds"]:
+                        self.assertEqual("".join(u["show"] for u in r["units"]), "".join(r["parts"]))
+                        self.assertEqual([i for u in r["units"] for i in u["at"]], list(range(len(r["parts"]))))
+                        self.assertTrue(all(u["known"] and u["sound"] for u in r["units"]), (lang, known, r["id"]))
+    def test_a_mark_is_shown_on_the_letter_it_has_on_this_sign(self):
+        """The silent mark of గేట్ was shown on స, which is not on that sign."""
+        card = lambda r, data, p: r["own"].get(p, data["symbols"][p])
+        data = lesson("te")
+        at = {r["id"]: r for r in data["rounds"]}
+        self.assertEqual([card(at["gate"], data, p).get("now") for p in at["gate"]["parts"]], [None, "గే", None, "ట్"])
+        self.assertEqual([card(at["hotel"], data, p).get("now") for p in at["hotel"]["parts"]], [None, "హో", None, None, "ల్"])
+        for lang in LANGS:
+            for known in KNOWN:
+                if BASE.get(known) != BASE[lang]:
+                    data = lesson(lang, known)
+                    for r in data["rounds"]:
+                        for p in r["parts"]:
+                            self.assertIn(card(r, data, p).get("now") or p, r["sign"], (lang, known, r["id"], p))
+        self.assertIn("ట్", lay_out("గేట్", {"్": {"now": "స్"}}, "hi")["own"]["్"]["now"])  # and so in a photo with several words
+    def test_both_halves_of_a_card_say_the_same_for_an_english_reader(self):
+        """Reported on 28 December 2026: the card for ऑटो had "oh" on one side and टो on the other."""
+        for lang in LANGS:
+            data = lesson(lang)
+            for d in [*data["symbols"].values(), *(o for r in data["rounds"] for o in r["own"].values())]:
+                if d.get("now") and d["sound"] != "silent":
+                    self.assertEqual(d["knownNow"], d["nowSays"])
+        auto = next(r for r in lesson("hi")["rounds"] if r["id"] == "auto")
+        card = auto["own"].get("ो") or lesson("hi")["symbols"]["ो"]
+        self.assertEqual((card["now"], card["knownNow"], card["knownSays"]), ("टो", "toh", "oh, as in go"))
+    def test_a_dot_below_turns_j_into_z(self):
+        pizza = next(r for r in lesson("hi")["rounds"] if r["id"] == "pizza")
+        self.assertEqual([u["sound"] for u in pizza["units"]], ["pi", "zzaa"])
+        card = pizza["own"].get("ज़") or lesson("hi")["symbols"]["ज़"]
+        self.assertEqual((card["sound"], card["knownSays"]), ("z", "as in zoo"))
     def test_answers_are_in_the_language_the_learner_reads(self):
         for lang in LANGS:
             for known in KNOWN:
@@ -86,6 +159,7 @@ class Lessons(unittest.TestCase):
         self.assertEqual(spoken("തൗഫീഖ്", "te", "ml"), [("తౌఫీఖ్", "തൗഫീഖ്")])
         self.assertEqual(spoken("রাহুল।", "kn", "bn"), [("ರಾಹುಲ್", "রাহুল")])
         self.assertEqual(spoken("ప్రియ", "te", "en"), [("ప్రియ", "Priya")])
+        self.assertEqual(spoken("ప్రియ", "te", "ta"), [("ప్రియ", "ப்ரிய")])  # written down in Telugu, because Tamil would hide a b or a p
         self.assertEqual(spoken("Taufeeq 24", "te", "hi"), [])
         self.assertEqual(len(spoken("एक दो तीन चार पाँच", "te", "hi")), 3)
     def test_unseen_signs_are_never_taught_but_can_be_read(self):
@@ -164,6 +238,30 @@ class Models(unittest.TestCase):
             for k, (english, text) in json.loads(path.read_text(encoding="utf-8")).items():
                 self.assertEqual(sorted(re.findall(r"\{\w+\}", english)), sorted(re.findall(r"\{\w+\}", text)), (path.name, k))
 
+class Connector(unittest.TestCase):
+    """What Sarvam Cowork gets when it asks for a plan."""
+    ask = staticmethod(lambda method, **params: connector.answer({"jsonrpc": "2.0", "id": 7, "method": method, "params": params}))
+    def test_it_says_what_it_can_do(self):
+        self.assertEqual(self.ask("initialize", protocolVersion="2025-03-26")["result"]["protocolVersion"], "2025-03-26")
+        self.assertEqual([t["name"] for t in self.ask("tools/list")["result"]["tools"]], ["plan_signs"])
+        self.assertIsNone(connector.answer({"jsonrpc": "2.0", "method": "notifications/initialized"}))
+        self.assertIn("error", self.ask("tools/call", name="other"))
+        for bad in (None, [], {}, {"jsonrpc": "2.0", "id": 1}):
+            self.assertIn("error", connector.answer(bad))
+    def test_a_plan_teaches_every_letter_once_and_starts_easy(self):
+        for reader in KNOWN.values():
+            if reader == "Telugu":
+                continue
+            made = self.ask("tools/call", name="plan_signs", arguments={"signs": ["మెడికల్స్", "టీ", "Cafe"], "language": "Telugu", "reader": reader})["result"]["structuredContent"]
+            self.assertEqual([s["sign"] for s in made["signs"]], ["టీ", "మెడికల్స్"])
+            letters = [x["letter"] for s in made["signs"] for x in s["new_letters"]]
+            self.assertEqual(len(letters), len(set(letters)))
+            self.assertEqual(made["letters_in_all"], len(letters))
+            self.assertEqual(made["not_readable"], ["Cafe"])
+    def test_a_wrong_question_gets_a_reason(self):
+        for given in ({}, {"signs": ["టీ"], "language": "French"}, {"signs": "టీ", "language": "Telugu"}, {"signs": ["टी"], "language": "Hindi", "reader": "Marathi"}):
+            self.assertTrue(self.ask("tools/call", name="plan_signs", arguments=given)["result"]["isError"])
+
 class Slips(unittest.TestCase):
     """Which letter was read wrong. A wrong answer here would teach the wrong thing, so silence is better than a guess."""
     def slip(self, sign, said):
@@ -232,6 +330,64 @@ class Server(unittest.TestCase):
                 slow.set(); [t.join() for t in both]
                 self.assertEqual(app.sound("te", "బస్"), b"new")
             self.assertEqual(made, ["బస్"])  # two people asked, one clip was paid for
+    def test_a_call_needs_our_agent_our_page_and_a_turn_left(self):
+        url, mine = "/call/orgs/o/workspaces/w/apps/a/url", {"X_Streetscript": "1"}
+        ids = dict.fromkeys(app.CALL_NEEDS, "x")
+        with mock.patch.dict(app.os.environ, dict.fromkeys(app.CALL_NEEDS, "")):
+            self.assertEqual(self.get(url, **mine)[0], 404)
+            self.assertEqual(json.loads(self.get("/lesson?lang=te")[2])["calls"], "setup")  # on your own computer it can be seen
+            with mock.patch.object(app, "LOCAL", False):
+                self.assertFalse(json.loads(self.get("/lesson?lang=te")[2])["calls"])
+        with mock.patch.dict(app.os.environ, ids), mock.patch.object(app, "voice_agent", return_value={"url": "wss://apps.sarvam.ai/x", "reference_id": "r"}) as made:
+            self.assertEqual(self.get(url)[0], 403)
+            self.assertEqual(self.get(url, **mine)[0], 200)
+            with mock.patch.object(app, "allowed", return_value=False):
+                self.assertEqual(self.get(url, **mine)[0], 429)
+            self.assertEqual(made.call_count, 1)
+    def failed_call(self, answer):
+        """What the server's log and the page get when Sarvam gives this answer."""
+        secret = {**dict(zip(app.CALL_IDS, ("org-77", "space-88", "agent-99"))), "SARVAM_VOICE_KEY": "sk_private_1"}
+        with mock.patch.dict(app.os.environ, secret), mock.patch.object(app.urllib.request, "urlopen", side_effect=[answer]), mock.patch("builtins.print") as log:
+            code, page = self.direct("/call/orgs/o/workspaces/w/apps/a/url")
+        said = " ".join(str(a) for c in log.call_args_list for a in c.args)
+        for private in ("org-77", "space-88", "agent-99", "sk_private_1", "token", "9876543210", "ravi@example.com"):
+            self.assertNotIn(private, said + page)
+        self.assertEqual((code, json.loads(page)), (502, {"error": "The call did not connect"}))
+        return said
+    def direct(self, path):
+        import http.client
+        c = http.client.HTTPConnection("127.0.0.1", self.server.server_port)
+        c.request("GET", path, headers={"X-Streetscript": "1"})
+        r = c.getresponse()
+        try:
+            return r.status, r.read().decode()
+        finally:
+            c.close()
+    def test_a_failed_call_says_why_in_the_log_and_nothing_private(self):
+        refused = lambda code, body: urllib.error.HTTPError("https://apps.sarvam.ai/orgs/org-77?token=1", code, "No", {}, io.BytesIO(body))
+        long = json.dumps({"error": {"code": "invalid_api_key", "message": "sk_private_1 of ravi@example.com, 9876543210, at org-77"}}).encode()
+        self.assertEqual(self.failed_call(refused(401, long)), "Call failed: Sarvam returned 401 (invalid_api_key). Check SARVAM_VOICE_KEY. It starts with sk_samvaad_")
+        self.assertIn("saved version", self.failed_call(refused(404, b"agent-99 of ravi@example.com")))
+        for odd in (b'{"error": {"code": "sk_private_1"}}', b'{"error": {"code": "agent-99"}}', b'{"error": "token"}', b"[]", b"\xff"):
+            self.assertEqual(self.failed_call(refused(500, odd)), "Call failed: Sarvam returned 500. Try again later")
+        self.assertIn("TimeoutError", self.failed_call(urllib.error.URLError(TimeoutError("wss://apps.sarvam.ai/?token=1"))))
+        self.assertIn("no address", self.failed_call(io.BytesIO(b'{"detail": "agent-99"}')))
+        self.assertIn("no usable answer", self.failed_call(io.BytesIO(b"<html>token")))
+    def test_an_address_that_is_not_at_sarvam_is_refused_and_only_its_host_is_logged(self):
+        for url, host in (("wss://voice.sarvam.ai/live?token=1", "voice.sarvam.ai"), ("wss://apps.sarvam.ai.evil.example/token", "apps.sarvam.ai.evil.example"),
+                          ("wss://token@evil.example/", "an unknown place"), ("https://apps.sarvam.ai/token", "an unknown place")):
+            self.assertIn(f"The address is at {host}, not", self.failed_call(io.BytesIO(json.dumps({"url": url, "reference_id": "r"}).encode())))
+    def test_the_check_command_does_not_print_the_address_of_a_call(self):
+        ids = dict.fromkeys(app.CALL_NEEDS, "x")
+        with mock.patch.dict(app.os.environ, ids), mock.patch.object(app, "voice_agent", return_value={"url": "wss://apps.sarvam.ai/private-1?token=2", "reference_id": "r"}), \
+             mock.patch.object(app, "bulbul", side_effect=RuntimeError("off")), mock.patch.object(app, "call", side_effect=RuntimeError("off")), mock.patch("builtins.print") as out:
+            app.check_products()
+        said = " ".join(str(a) for c in out.call_args_list for a in c.args)
+        self.assertIn("OK    Voice Agents", said)
+        self.assertNotIn("private-1", said); self.assertNotIn("token", said)
+    def test_a_misheard_sign_keeps_its_real_name(self):
+        with mock.patch.object(app, "saaras", return_value=("గేమ్", 0.3)):
+            self.assertEqual(check_reading("te", "గేట్", [], clip(6000), "test")["sounds"], "game")
     def test_our_own_words_keep_their_english_name(self):
         with mock.patch.object(app, "document_ai", return_value="టీ బస్"), mock.patch.object(app, "prism", side_effect=lambda w, l, m, k: m), \
              mock.patch.object(app, "sarvam_105b", return_value={"టీ": ("", "टी", "चाय का प्याला")}):

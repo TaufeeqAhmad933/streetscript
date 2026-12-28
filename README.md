@@ -6,9 +6,9 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.4](https://img.shields.io/badge/Version-4.4-blue)
+![Version 4.9](https://img.shields.io/badge/Version-4.9-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
-![Languages](https://img.shields.io/badge/Interface%20Languages-8-orange)
+![Languages](https://img.shields.io/badge/Interface%20Languages-11-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
@@ -48,7 +48,7 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 
 ### 1. Start with a language you already know
 
-Choose from eight Indian languages, or English, as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
+Choose from ten Indian languages, or English, as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
 
 ### 2. Connect a new symbol to a familiar one
 
@@ -154,7 +154,7 @@ Tester M liked it as it was.
 
 ## Language support
 
-Streetscript supports eight Indian languages as familiar starting languages.
+Streetscript supports ten Indian languages as familiar starting languages.
 
 | Language | Interface | Learn as target script |
 |---|:---:|:---:|
@@ -166,16 +166,18 @@ Streetscript supports eight Indian languages as familiar starting languages.
 | Bengali | ✓ | Not yet |
 | Malayalam | ✓ | Not yet |
 | Odia | ✓ | Not yet |
+| Tamil | ✓ | Not yet |
+| Punjabi | ✓ | Not yet |
 
 English is also available as a starting interface language.
 
-The interface, instructions, hints and answers are translated into the eight supported Indian languages. Telugu, Kannada and Hindi are currently available as target scripts.
+The interface, instructions, hints and answers are translated into the ten supported Indian languages. Telugu, Kannada and Hindi are currently available as target scripts.
 
 ## Technology
 
 ### Sarvam AI integrations
 
-Streetscript uses eight Sarvam products for different parts of the experience.
+Nine Sarvam products run in the app. Dubbing in Content Studio makes the demo video for people who do not follow English, and Sarvam Cowork can use our letter rules through a connector.
 
 | Product | How it is used |
 |---|---|
@@ -187,6 +189,21 @@ Streetscript uses eight Sarvam products for different parts of the experience.
 | Gemma 4 via Token Factory | Helps identify why a photograph could not be read |
 | Dictate | Transcribes a word spoken by the learner |
 | Sarvam Translate | Generates the initial interface translations |
+| Voice Agents | A practice call with a shopkeeper, a clinic, a teacher, an auto driver, a tea shop owner or a friend. Each one asks what three signs on their street say, and the learner reads them aloud. [How it is set up](docs/voice-agent.md) |
+| Cowork | Adds Streetscript as a connector, to turn the signs on someone's real route into a reading plan, in [`connector.py`](connector.py) |
+| Content Studio (dubbing) | Dubs the demo video's narrator into Hindi and Telugu, in [`tools/dub.py`](tools/dub.py). Only the narrator is sent, so the Telugu signs being taught are never translated |
+
+### Use it from Sarvam Cowork
+
+In [Sarvam Cowork](https://indus.sarvam.ai/indus), open **Connectors**, add a connector and give it this address:
+
+```text
+https://streetscript-oaji.onrender.com/mcp
+```
+
+Then ask for something like: *"These shops are on my way to work: టీ, మెడికల్స్, బస్ స్టాప్. I read Tamil. Make me a one-page sheet to learn them by Friday."*
+
+The connector has one tool, `plan_signs`. It puts the signs in the easiest order and ties each new letter to one the reader knows. It uses the same fixed rules as the lessons, stores nothing and needs no key.
 
 ### Architecture
 
@@ -322,6 +339,7 @@ streetscript/
 ├── app.py
 ├── lessons.py
 ├── script_rules.py
+├── connector.py
 ├── words.json
 ├── unseen.json
 ├── render.yaml
@@ -338,11 +356,17 @@ streetscript/
 │
 ├── tests/
 │   ├── test_rules.py
-│   └── test_lessons.py
+│   ├── test_lessons.py
+│   └── test_call_browser.py
+│
+├── tools/
+│   ├── narrate.py
+│   └── dub.py
 │
 ├── docs/
 │   ├── screens.png
-│   └── hindi.png
+│   ├── hindi.png
+│   └── voice-agent.md
 │
 └── results/
     └── te-verbatim.json
@@ -410,6 +434,8 @@ http://localhost:8000
 python -m unittest discover tests -v
 ```
 
+The tests of the practice call run in a real Chrome, with Sarvam's end of the line played by the test. They need `pip install playwright` and are skipped without it. The app itself still needs no packages.
+
 ### Speech experiment
 
 The listening test is available at:
@@ -462,6 +488,12 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.9 | A first screen with a sign in each of the three scripts, which open and turn over to say a word everyone knows |
+| 4.8 | A logo, a way back from the street to the first screen, and clear steps for setting up the practice call |
+| 4.7 | Every lesson shows the letters that came in earlier signs, and a tap opens one again. A word from a photo is always shown with its own letters. Clearer cards for English readers, six recordings that had the wrong vowel or were unclear replaced, and a page foot with who made this |
+| 4.6 | Signs are divided the way they are read, so గేట్ is గే and ట్. Every mark is shown on the letter it has on that sign. The practice call lets you choose who to talk to, and can be used from the start |
+| 4.5 | Tamil and Punjabi as starting languages, a practice phone call, and a connector for Sarvam Cowork |
+| 4.4.1 | Tools that add a voice-over to the demo video and dub it into Hindi and Telugu. The app itself has not changed |
 | 4.4 | A picture for each of the 25 words, the challenge and its result as a stop on the street, and pictures that fit low laptop windows |
 | 4.3 | Changes asked for by [15 testers](#what-15-testers-told-us): the thing a word names appears when you read it, a shopkeeper who reacts, soft sounds, a hint and a skip button, clearer words for the challenge, and a button to share the result. Fixes a bug that could keep offering the same practice and block the challenge |
 | 4.2 | Missed-symbol reinforcement, a new look for phones and laptops with a street rendered in Blender, letters that turn over, shutters that roll up, a choice of script at the start and photo-retention information |

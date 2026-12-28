@@ -13,14 +13,14 @@ WORDS = json.loads((Path(__file__).parent / "words.json").read_text(encoding="ut
 UNSEEN = json.loads((Path(__file__).parent / "unseen.json").read_text(encoding="utf-8"))  # never taught, only used to check that the learner can really read
 UI = json.loads((Path(__file__).parent / "static" / "ui.json").read_text(encoding="utf-8"))  # every line the app shows, in English
 LANGS = {"te": "Telugu", "kn": "Kannada", "hi": "Hindi"}
-BASE = {"hi": 0x0900, "mr": 0x0900, "bn": 0x0980, "gu": 0x0A80, "or": 0x0B00, "te": 0x0C00, "kn": 0x0C80, "ml": 0x0D00}
+BASE = {"hi": 0x0900, "mr": 0x0900, "bn": 0x0980, "gu": 0x0A80, "or": 0x0B00, "pa": 0x0A00, "ta": 0x0B80, "te": 0x0C00, "kn": 0x0C80, "ml": 0x0D00}
 RA, NUKTA, ZWNJ = 0x30, 0x3C, "\u200c"
 FIRST = ["tea", "auto", "bus"]
 
 LIKE = {"k": "kite", "g": "go", "c": "chai", "j": "jam", "t": "tea", "d": "day", "n": "net", "p": "pen",
         "ph": "fan", "b": "bus", "m": "man", "y": "yes", "r": "run", "l": "lamp", "v": "van", "s": "sun",
         "h": "hat", "sh": "shop", "aa": "car", "a": "up", "i": "sit", "ii": "see", "u": "put", "uu": "moon",
-        "e": "bed", "ee": "day", "ai": "bike", "o": "hotel", "oo": "go", "au": "cow"}
+        "e": "bed", "ee": "day", "ai": "bike", "o": "hotel", "oo": "go", "au": "cow", "z": "zoo"}
 WRITE = {"c": "ch", "ph": "f", "ii": "ee", "uu": "oo", "ee": "ay", "oo": "oh"}
 
 
@@ -52,12 +52,16 @@ def split(sign):
 
 
 # Scripts a learner may already read. Each one is a way in: every new symbol is tied to a letter from here.
-KNOWN = {"en": "English", **LANGS, "mr": "Marathi", "gu": "Gujarati", "bn": "Bengali", "ml": "Malayalam", "or": "Odia"}
+KNOWN = {"en": "English", **LANGS, "mr": "Marathi", "gu": "Gujarati", "bn": "Bengali", "ml": "Malayalam", "or": "Odia", "ta": "Tamil", "pa": "Punjabi"}
 LONG = {0x0E: 0x0F, 0x12: 0x13, 0x46: 0x47, 0x4A: 0x4B}  # short e and o, which only the southern scripts write
 BALL = {0x11: 0x06, 0x49: 0x3E, 0x0D: 0x0E, 0x45: 0x46}  # the vowels of "ball" and "lab", which only three scripts write
-STAND_IN = {0x35: 0x2C, 0x33: 0x32, 0x31: 0x30, 0x34: 0x33}  # a neighbour for a letter that a script does not have
+STAND_IN = {0x35: 0x2C, 0x33: 0x32, 0x31: 0x30, 0x34: 0x33, 0x37: 0x36, 0x0B: 0x30,  # a neighbour for a letter that a script does not have
+            0x16: 0x15, 0x17: 0x15, 0x18: 0x17, 0x1B: 0x1A, 0x1D: 0x1C, 0x20: 0x1F, 0x21: 0x1F, 0x22: 0x21,  # Tamil writes g with k, d with t and b with p
+            0x25: 0x24, 0x26: 0x24, 0x27: 0x26, 0x2C: 0x2A, 0x2D: 0x2C}
+TAMIL_N = {0x15: 0x19, 0x16: 0x19, 0x17: 0x19, 0x1A: 0x1E, 0x1C: 0x1E, 0x1F: 0x23, 0x21: 0x23, 0x24: 0x28, 0x26: 0x28, 0x2A: 0x2E, 0x2C: 0x2E}  # its n changes with the next letter
+SPELLS_LESS = {"ta", "pa"}  # Tamil writes b and p alike, and Punjabi leaves out the silent mark, so their spelling does not give the whole sound
 PLAIN = {0x01: ANUSVARA, 0x57: 0x4C, 0x5F: 0x2F, 0x5C: 0x21, 0x5D: 0x22}
-DROPS_LAST_A = ("hi", "mr", "gu", "bn")
+DROPS_LAST_A = ("hi", "mr", "gu", "bn", "pa")
 
 
 def has(script, off):
@@ -67,7 +71,8 @@ def has(script, off):
 def bridge(text, known):
     """The same sounds in another script. A Hindi reader gets ट for the Telugu ట."""
     out = []
-    for c in unicodedata.normalize("NFC", text):
+    text = unicodedata.normalize("NFC", text)
+    for i, c in enumerate(text):
         off, base = offset(c)
         if off is None or off == NUKTA:
             continue
@@ -79,20 +84,41 @@ def bridge(text, known):
         off = PLAIN.get(off, off)
         if known not in ("hi", "mr", "gu"):
             off = BALL.get(off, off)
-        if known not in ("te", "kn", "ml"):
+        if known not in ("te", "kn", "ml", "ta"):
             off = LONG.get(off, off)
         if known == "ml" and off == 0x4C:
             off = 0x57
+        if known == "ta":
+            if off == ANUSVARA:
+                off, extra = TAMIL_N.get(offset(text[i + 1])[0] if i + 1 < len(text) else None, 0x29), [VIRAMA]
+            elif off == 0x2B:
+                off, extra = 0x03, [0x2A]  # Tamil writes f as two letters
+            elif off == 0x36:
+                off = 0x37
+            elif i and off == 0x28 and [offset(x)[0] for x in text[i + 1:i + 3]] not in ([VIRAMA, 0x24], [VIRAMA, 0x26]):
+                off = 0x29  # n has a second letter inside a word
+            elif 0 < i < len(text) - 1 and off in (0x15, 0x1A, 0x1F, 0x24, 0x2A) and VIRAMA not in (offset(text[i - 1])[0], offset(text[i + 1])[0]):
+                out += [chr(BASE["ta"] + off), chr(BASE["ta"] + VIRAMA)]  # one alone would be read as d or b here, so it is doubled
+        if off == 0x43 and not has(known, off):
+            out += [chr(BASE[known] + VIRAMA), chr(BASE[known] + RA)]
+            off = 0x41
         while not has(known, off) and off in STAND_IN:
             off = STAND_IN[off]
         if off == 0x2F and (known == "or" or known == "bn" and out[-1:] != [chr(BASE["bn"] + VIRAMA)]):
             off = 0x5F  # Bengali and Odia keep a separate letter for the y sound
         out += [chr(BASE[known] + o) for o in (off, *extra)]
-    return "".join(out)
+    out = "".join(out)
+    return re.sub("(?<=[\u0a15-\u0a39\u0a3f\u0a41\u0a42])\u0a02", "\u0a70", out) if known == "pa" else out  # Punjabi has two marks for n
 
 
 def bridge_word(sign, known):
     word = bridge(sign, known)
+    if known not in DROPS_LAST_A and offset(sign[-1:] or " ")[1] == BASE["hi"] and offset(word[-1])[0] in {*CONSONANTS, 0x29}:
+        word += chr(BASE[known] + VIRAMA)  # Hindi ends without an "a" and does not write that
+    if known == "ta" and offset(sign[-1:] or " ") in ((ANUSVARA, BASE["te"]), (ANUSVARA, BASE["kn"])):
+        word = word[:-2] + "\u0bae\u0bcd"  # at the end of a word this mark is an m
+    if known == "pa":  # only h, r and v are joined below a letter
+        word = re.sub("\u0a4d(?=[\u0a15-\u0a2f\u0a32-\u0a33\u0a36\u0a38])", "", word)
     if len(word) > 1 and offset(word[-1])[0] == VIRAMA:
         if known in DROPS_LAST_A:
             return word[:-1]
@@ -116,9 +142,11 @@ def same_sound(sym, known):
         off, base = offset(c)
         if off is None or off == NUKTA:
             continue
+        if off in (0x36, 0x37) or known == "ta" and off in (0x2B, ANUSVARA):
+            continue
         if PLAIN.get(o := offset(bridge(c, known))[0], o) != off:
             return False
-        if off in (0x10, 0x48) and (base == BASE["hi"]) != (known == "hi"):  # ai is "ae" in Hindi
+        if off in (0x10, 0x48) and (base == BASE["hi"]) != (known in ("hi", "pa")):  # ai is "ae" in Hindi and Punjabi
             return False
     return True
 
@@ -139,6 +167,8 @@ def link(d, sym, known):
     if known == "en":
         d["known"], d["knownNow"] = d["sound"], d["sound"]
         d["knownSays"] = f"as in {d['like']}" if d["like"] else ""
+        if d.get("now") and d["sound"] != "silent":  # the card shows टो, so its twin is "toh" and not only the "oh" of the mark
+            d["knownNow"], d["knownSays"] = d["nowSays"], f"{d['sound']}, {d['knownSays']}".rstrip(", ")
         return d
     now = bridge(d.get("now") or sym, known)
     mark = bool(d.get("now"))
@@ -164,7 +194,7 @@ def link(d, sym, known):
 
 def readable(sign, lang):
     """True if fixed rules cover every character, so nothing has to be guessed."""
-    ya = {0x5F} if lang in ("bn", "or") else set()
+    ya = {0x5F} if lang in ("bn", "or") else {0x03, 0x29} if lang == "ta" else {0x70} if lang == "pa" else set()
     known = set(CONSONANTS) | set(VOWELS) | set(SIGNS) | {VIRAMA, ANUSVARA, NUKTA} | ya
     if not sign or not all(c == ZWNJ or (offset(c)[1] == BASE[lang] and offset(c)[0] in known) for c in sign):
         return False
@@ -180,6 +210,7 @@ def describe(sym, before=None):
     core = [c for c in sym if offset(c)[0] != NUKTA]
     off, base = offset(core[-1])
     hindi = base == 0x0900
+    letters = {**CONSONANTS, 0x1C: "z"} if off == 0x1C and core[-1] != sym[-1] else CONSONANTS  # with its dot below, j is z
     d = {"id": sym, "show": sym, "speak": None, "note": ""}
     if len(core) == 3:
         s = CONSONANTS[off]
@@ -188,7 +219,7 @@ def describe(sym, before=None):
         d.update(speak=core[2], sound="r" + w, like=None,
                  note=f"{core[0]} and {core[2]} together. You see the {w} first, and the r {where}.")
     elif len(core) == 1 and off in CONSONANTS:
-        s = CONSONANTS[off]
+        s = letters[off]
         w = WRITE.get(s, s)
         d.update(speak=sym, sound=w, like=LIKE.get(s))
         d["note"] = f"With nothing added, it says \u201c{w}a\u201d."
@@ -212,7 +243,7 @@ def describe(sym, before=None):
         elif off == ANUSVARA:
             d.update(sound="n", like=None, note="This mark adds an \u201cn\u201d sound, as in bank.")
         else:
-            s = CONSONANTS[off]
+            s = letters[off]
             w = WRITE.get(s, s)
             d.update(sound=w, like=LIKE.get(s), note=f"The first letter loses its \u201ca\u201d and joins the \u201c{w}\u201d."
                      if hindi else f"A small \u201c{w}\u201d is joined underneath.")
@@ -224,12 +255,39 @@ def describe_all(sign, into, known="en"):
     for s in parts:
         if s not in into:
             into[s] = link(describe(s, letter), s, known)
-        last = [c for c in s if offset(c)[0] in CONSONANTS]
-        if last:
-            letter = s if len(s) <= 2 and offset(s[0])[0] in CONSONANTS else last[-1]
-        elif offset(s[0])[0] in VOWELS:
-            letter = s
+        letter = letter + s if letter and unicodedata.category(s[0]).startswith("M") else s  # with all its marks so far, as on the sign
     return parts
+
+
+def units(sign, known="en"):
+    """The sign the way a reader sees it: every letter together with its marks. గేట్ is గే and ట్, not four loose symbols."""
+    out = []
+    for i, p in enumerate(split(sign)):
+        if out and unicodedata.category(p[0]).startswith("M"):
+            out[-1]["show"] += p; out[-1]["at"].append(i)
+        else:
+            out.append({"show": p, "at": [i]})
+    for u in out:
+        show, last = u["show"], u is out[-1]
+        off, base = offset(show[-1])
+        u["sound"] = friendly(show)
+        if base == BASE["hi"] and last and len(out) > 1 and off in {*CONSONANTS, NUKTA}:
+            u["sound"] = re.sub("a$", "", u["sound"])  # Hindi does not say the "a" of the last letter
+        u["known"] = u["sound"] if known == "en" else (bridge_word if last or known == "pa" else bridge)(show, known)
+        if known == "ta" and u is not out[0]:
+            u["known"] = re.sub("\u0ba8(?!\u0bcd[\u0ba4\u0ba8])", "\u0ba9", u["known"])  # its n has a second letter inside a word
+        u["speak"] = None if off == VIRAMA else show  # no voice can say a letter without its vowel well
+    return out
+
+
+def lay_out(sign, symbols, known="en"):
+    """Everything the page needs for one sign. symbols keeps the first card of each symbol. own has the cards that differ here:
+    in గేట్ the silent mark is shown on ట, which is on the sign, and not on the స of బస్, where it was first met."""
+    own = {}
+    parts = describe_all(sign, own, known)
+    for p, d in own.items():
+        symbols.setdefault(p, d)
+    return {"parts": parts, "units": units(sign, known), "own": {p: d for p, d in own.items() if d != symbols[p]}}
 
 
 def order(lang):
@@ -251,11 +309,13 @@ def label(word):
 
 
 def lesson(lang, known="en"):
-    """Answers and choices are in the language the learner reads."""
+    """Teach the script of lang to someone who reads known. Answers and choices are in the language the learner reads."""
+    if lang not in LANGS:
+        raise ValueError(f"Streetscript does not teach {KNOWN.get(lang, lang)}. It teaches {', '.join(LANGS.values())}. "
+                         f"For a learner who already reads it, pass it second: lesson('te', '{lang}')")
     rounds, symbols, names = [], {}, {w["id"]: w for w in WORDS + UNSEEN}
     say = lambda wid: label(wid) if known == "en" else names[wid][known]
     for w in order(lang):
-        parts = describe_all(w[lang], symbols, known)
         rng = random.Random(lang + w["id"])
         others = sorted((x["id"] for x in WORDS if x["id"] != w["id"]), key=lambda o: o[0] != w["id"][0])[:5]
         if known == "en":
@@ -264,22 +324,27 @@ def lesson(lang, known="en"):
             choices = [say(w["id"]), *map(say, rng.sample(others, 3))]
         rng.shuffle(choices)
         rounds.append({"id": w["id"], "sign": w[lang], "paint": w["paint"], "answer": say(w["id"]), "en": label(w["id"]),
-                       "known": w[known] if known != "en" else w["id"], "familiar": True, "parts": parts, "choices": choices})
+                       "known": w[known] if known != "en" else w["id"], "familiar": True, "choices": choices, **lay_out(w[lang], symbols, known)})
     unseen = [{"id": w["id"], "sign": w[lang], "parts": split(w[lang]), "paint": w["paint"], "answer": say(w["id"]), "en": label(w["id"]),
                "choices": [say(w["id"]), *(w["others"] if known == "en" else map(say, w["near"]))]} for w in UNSEEN]
     return {"lang": lang, "from": known, "name": LANGS[lang], "rounds": rounds, "symbols": symbols, "first": 15,
             "unseen": {"after": unseen_after(lang), "signs": unseen}}
 
 
+def heard_in(lang, known):
+    """The script a spoken word is written down in: the learner's own, unless its spelling would lose part of the sound."""
+    return lang if known == "en" or known in SPELLS_LESS else known
+
+
 def spoken(text, lang, known, most=3):
     """Words the learner said in their own language, ready to be learned in the new script."""
-    code = known if known != "en" else lang
+    code = heard_in(lang, known)
     lo, out = BASE[code], []
     for w in re.findall(f"[{chr(lo)}-{chr(lo + 0x7F)}{ZWNJ}]+", unicodedata.normalize("NFC", text)):
         w = w.strip(ZWNJ + "\u0964\u0965")
-        sign = write_in(w, lang, known) if w and known != "en" else w
+        sign = write_in(w, lang, known) if w and code == known else w
         if readable(sign, lang) and 2 <= len(split(sign)) <= 12 and all(sign != s for s, _ in out):
-            out.append((sign, w if known != "en" else label(friendly(sign))))
+            out.append((sign, w if code == known else label(friendly(sign)) if known == "en" else bridge_word(sign, known)))
     return out[:most]
 
 
@@ -308,5 +373,6 @@ def words_in(text, lang, most=8):
 def sounds(lang):
     """Every clip the built-in lesson plays."""
     data = lesson(lang)
-    return list(dict.fromkeys([s["speak"] for s in data["symbols"].values() if s["speak"]] +
+    here = [s["speak"] for r in data["rounds"] for s in [*r["own"].values(), *r["units"]] if s["speak"]]
+    return list(dict.fromkeys([s["speak"] for s in data["symbols"].values() if s["speak"]] + here +
                               [r["sign"] for r in data["rounds"] + data["unseen"]["signs"]]))
