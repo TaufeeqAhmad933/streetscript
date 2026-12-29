@@ -169,7 +169,9 @@ The interface, instructions, hints and answers are translated into the ten suppo
 
 ### Sarvam AI integrations
 
-**Eight Sarvam products run in the live app, each with one job.**
+**The code for all eleven Sarvam products is in this repository. Nine are in use today, each with one job. Two are ready, but not switched on.**
+
+**In use**
 
 | Product | How it is used |
 |---|---|
@@ -181,14 +183,14 @@ The interface, instructions, hints and answers are translated into the ten suppo
 | Gemma 4 via Token Factory | Helps identify why a photograph could not be read |
 | Dictate | Transcribes a word spoken by the learner |
 | Sarvam Translate | Generates the initial interface translations |
+| Cowork | Turns the signs on someone's real route into a reading plan, through our connector in [`connector.py`](connector.py). [Try it](#use-it-from-sarvam-cowork) |
 
-**Built, but not part of the live app yet.** We list these separately because we have not yet confirmed them with a real run.
+**Code ready, not switched on.** We list these separately because we have not confirmed them with a real run.
 
-| Product | What is built | What is left |
+| Product | What the code does | What is left |
 |---|---|---|
-| Voice Agents | A practice call with a shopkeeper, a clinic, a teacher, an auto driver, a tea shop owner or a friend. Each one asks what three signs on their street say, and the learner reads them aloud. [How it is set up](docs/voice-agent.md) | Create the agent, add its settings to the server and make a first real call |
-| Cowork | A connector that turns the signs on someone's real route into a reading plan, in [`connector.py`](connector.py) | Try it inside Cowork |
-| Content Studio (dubbing) | A tool that dubs the demo video's narrator into Hindi and Telugu, in [`tools/dub.py`](tools/dub.py). Only the narrator is sent, so the Telugu signs being taught are never translated | Publish a dubbed video |
+| Voice Agents | A practice call with a shopkeeper, a clinic, a teacher, an auto driver, a tea shop owner or a friend. Each one asks what three signs on their street say, and the learner reads them aloud. The live app hides the call until it is set up. [How to set it up](docs/voice-agent.md) | Create the agent, add its settings to the server and make a first real call |
+| Content Studio (dubbing) | Dubs the narrator of a demo video into Hindi and Telugu, in [`tools/dub.py`](tools/dub.py). Only the narrator is sent, so the Telugu signs being taught are never translated | Record a narrated demo, then dub and publish it |
 
 ### Use it from Sarvam Cowork
 
@@ -197,6 +199,8 @@ In [Sarvam Cowork](https://indus.sarvam.ai/indus), open **Connectors**, add a co
 ```text
 https://streetscript-oaji.onrender.com/mcp
 ```
+
+No sign-in is needed. Cowork may say "Couldn't save the MCP server" although it did save it, so look under **Connectors > Custom** before you add it again.
 
 Then ask for something like: *"These shops are on my way to work: టీ, మెడికల్స్, బస్ స్టాప్. I read Tamil. Make me a one-page sheet to learn them by Friday."*
 
@@ -525,7 +529,8 @@ Fonts are provided by Ek Type under the SIL Open Font License. See `static/fonts
 ---
 
 <p align="center">
-  Streetscript
+  Streetscript : 
   Read a new street through a language you already know.
-  [Try the live application](https://streetscript-oaji.onrender.com)
+      
+  Try the live application : https://streetscript-oaji.onrender.com
 </p>
