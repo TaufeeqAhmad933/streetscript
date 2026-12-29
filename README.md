@@ -2,7 +2,10 @@
 
 **Learn to read the signs on your own street, in a script you don't know. Through the words and letters you already know.**
 
-[🌐 Streetscript Live](https://streetscript-oaji.onrender.com) - https://streetscript-oaji.onrender.com
+[Streetscript Live](https://streetscript-oaji.onrender.com)
+[Final Demo](https://drive.google.com/file/d/1CtDWcGT4wmdbuDyWaYQE6LhvohndTjJR/view?usp=sharing)
+
+
 
 ![Streetscript project cover](static/share.jpg)
 
@@ -98,6 +101,55 @@ Remembering the signs from a lesson is not enough. Six signs are never taught, a
 The street begins with every shop closed. When a sign is read, its shutter rolls up and the thing it names appears: read "bus" and a bus pulls up. All 25 words have their own picture. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
 
 A sign can be skipped. It comes back before the challenge, because the challenge needs its letters.
+
+## What's special: small things you might miss
+
+None of these show up in a screenshot. We checked each one in the app or its code.
+
+### It remembers you
+
+| Try this | What happens |
+|---|---|
+| Refresh the page, or close it and come back later in the same browser | The signs you have read, your open shops, the symbols to practise and your challenge score are all still there, with no account. A lesson or challenge you were in the middle of starts again |
+| Change the language you read, for example from English to Hindi | Every sign you have read stays read. The lessons now start from Hindi letters |
+| Press Back on your phone | You go to the previous screen of the app instead of leaving it |
+| Photograph a sign or say a word, learn it, then go to your street | Your own word is now a shop on the street, and it is still there after a refresh |
+
+### The camera helps when a photo fails
+
+| Try this | What happens |
+|---|---|
+| Open the photo screen on a phone | **Take a photo** asks for the back camera and **Choose a photo** opens your pictures. Some newer Android phones hide the camera behind a single upload button, so there are two |
+| Send a photo that is blurred, dark, tilted or too far away | Gemma 4 looks at it once more, and the app tells you the likely reason, so that you know how to take the next one |
+| Photograph a sign with several words | The words you would already know by ear come first, such as "coffee" or "store". Only their letters are new |
+| You have no sign nearby | **Try our sample sign** runs the same steps on a sign we made |
+
+### It is fair when you make a mistake
+
+| Try this | What happens |
+|---|---|
+| Say nothing after tapping **Read it aloud** | It notices the silence and asks again. In our first test, silence came back as a letter, so our server now stops it before it reaches Saaras |
+| Read slowly, one letter at a time | It keeps listening until you stop, for up to 6 seconds |
+| Choose the wrong meaning | It crosses out that choice, shows you the letters again and does not give away the answer |
+| Misread one letter | When the transcript is clear enough, that letter is ringed. It comes back later on a different sign if there is one you can read, so remembering the picture is not enough |
+| Get one of the six final signs wrong | Letters you read correctly on the others are ruled out first, so you practise the ones you probably missed |
+| Forget a letter from an earlier sign | It is shown under the new sign with the place you met it, such as "from Bus". Tap it to see it again |
+
+### It fits where you are
+
+| Try this | What happens |
+|---|---|
+| Use it on a bus or in a quiet office | **I can't talk now** lets you finish a lesson by tapping, with no microphone |
+| Already read Telugu, Kannada or Hindi? | It never offers to teach you a script you said you can read |
+| Turn on reduced motion on your phone or laptop | The flips and falling petals become a simple fade |
+| Share your result | The message says how you did before and after, and which signs you missed |
+
+### AI does not guess the letters
+
+- Fixed rules match each new letter to one you know. No language model takes part in that step.
+- Sounds that are close but not the same are explained. An English reader is told that త is "as in tea, but softer", with the tongue touching the teeth.
+- Letters are split the way they are read. గేట్ is taught as గే and ట్, not as loose marks.
+- Sarvam 105B suggests what a word in your photo means, and Prism checks it. If those steps fail, you can still learn the letters.
 
 ## What 15 testers told us
 
