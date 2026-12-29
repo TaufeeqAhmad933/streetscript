@@ -145,7 +145,10 @@ def same_sound(sym, known):
             continue
         if off in (0x36, 0x37) or known == "ta" and off in (0x2B, ANUSVARA):
             continue
-        if PLAIN.get(o := offset(bridge(c, known))[0], o) != off:
+        twin = bridge(c, known)
+        if len(twin) != 1:  # Tamil and Punjabi need more than one letter to write ృ
+            return False
+        if PLAIN.get(o := offset(twin)[0], o) != off:
             return False
         if off in (0x10, 0x48) and (base == BASE["hi"]) != (known in ("hi", "pa")):  # ai is "ae" in Hindi and Punjabi
             return False
