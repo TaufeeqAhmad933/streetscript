@@ -489,6 +489,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, (lang, tid) = urlparse(self.path).path, self.args()
         text = parse_qs(urlparse(self.path).query).get("text", [""])[0]
+        if path == "/mcp":  # the connector has no stream to open, and the protocol asks for 405
+            self.send_response(405)
+            self.send_header("Allow", "POST")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
         if path in FILES:
             name, kind = FILES[path]
             return self.send(200, (ROOT / "static" / name).read_bytes(), kind, 0 if path == "/" else MONTH)

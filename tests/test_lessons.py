@@ -316,6 +316,22 @@ class Server(unittest.TestCase):
         self.assertEqual(seen(**{"CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "9.9.9.9, 1.1.1.1"}), "1.1.1.1")
         self.assertEqual(seen(**{"X-Forwarded-For": "9.9.9.9, 1.1.1.1"}), "1.1.1.1")
         self.assertEqual(seen(), "10.0.0.1")
+    def test_the_connector_takes_posts_and_offers_no_stream(self):
+        code, head, body = self.get("/mcp", Accept="text/event-stream")
+        self.assertEqual((code, head["Allow"], body), (405, "POST", b""))  # a 404 here makes some clients report a failed connection
+        def post(msg):
+            r = urllib.request.Request(f"http://127.0.0.1:{self.server.server_port}/mcp", json.dumps(msg).encode(), {"Content-Type": "application/json"})
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(r) as a:
+                return a.status, a.headers["Content-Type"], a.read()
+        ask = lambda method, **params: {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+        code, kind, body = post(ask("initialize", protocolVersion="2025-06-18"))
+        self.assertEqual((code, kind), (200, "application/json; charset=utf-8"))
+        self.assertEqual(json.loads(body)["result"]["serverInfo"]["name"], "streetscript")
+        self.assertEqual(json.loads(post(ask("tools/list"))[2])["result"]["tools"][0]["name"], "plan_signs")
+        made = json.loads(post(ask("tools/call", name="plan_signs", arguments={"signs": ["టీ", "మెడికల్స్", "బస్ స్టాప్"], "language": "Telugu", "reader": "Hindi"}))[2])["result"]
+        self.assertEqual(made["structuredContent"]["letters_in_all"], 15)
+        self.assertEqual(post({"jsonrpc": "2.0", "method": "notifications/initialized"})[::2], (202, b""))
+        self.assertEqual(self.get("/mcp-other")[0], 404)
     def test_a_new_sound_never_holds_up_a_stored_one(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(app, "ROOT", Path(d)):
             slow, made = threading.Event(), []
