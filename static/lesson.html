@@ -33,7 +33,7 @@ button,label,select{font:inherit;cursor:pointer;-webkit-tap-highlight-color:tran
 #app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .panel{display:grid;grid-template-rows:auto 1fr auto;min-width:0;width:100%;max-width:640px;margin:0 auto}
 .pic{position:relative;overflow:hidden;height:34vh;height:34svh;min-height:150px;background:var(--curb)}
-.pic.far{height:44vh;height:44svh}
+.pic.far{height:38vh;height:38svh}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:4px 20px}
 header b{font-size:var(--t3);font-weight:760;color:var(--bur)}
 header button{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--bur);font-weight:700;padding:10px 0;min-height:44px;text-align:start}
@@ -135,7 +135,7 @@ h1.note,h1.note:not(:lang(en)){font-size:clamp(21px,5.8vw,26px);line-height:1.32
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.duo .alt{min-height:60px;padding:8px 18px}
 .msg{margin:0;min-height:1.45em;text-wrap:pretty}.msg:empty{min-height:0;margin-top:-10px}
 .level{height:10px;background:var(--sage);border-radius:5px;overflow:hidden}.level i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
-.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.two .file label{height:100%}
 .set{display:grid;gap:16px;width:min(100%,420px)}.set label{display:grid;gap:4px;font-weight:700}.wall .set p{font-size:var(--t1)}
 select{font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--soft);border-radius:8px;min-height:52px;padding:0 12px;width:100%}
 .wall .alt{width:auto}.set label.tick{display:flex;align-items:center;gap:12px;min-height:48px}.tick input{width:24px;height:24px;margin:0}.group{margin:0;font-size:var(--t3);font-weight:740}
@@ -186,7 +186,7 @@ footer{background:var(--bur);color:var(--ivory);padding:0 var(--pad) max(28px,en
 
 @media(max-height:760px){.wall .extra{display:none}.shop em{font-size:12.5px;padding:3px 7px;max-width:84%}}
 @media(max-height:600px){.shop:not(.six) em{display:none}}
-@media(max-height:700px){.shop3{width:27%}.pic.three{--road:26px}.ask .pick{font-size:17px}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:41svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
+@media(max-height:700px){.shop3{width:27%}.pic.three{--road:26px}.ask .pick{font-size:17px}.view.small{height:15svh;min-height:84px}h1:not(:lang(en)){--t5:25px}.pic{height:26svh}.pic.far{height:34svh}.ask p{display:none}.symbol{height:clamp(92px,26vw,150px);font-size:clamp(50px,14.5vw,90px)}.go{min-height:52px}.pick{min-height:50px}.wall{gap:10px;padding-bottom:12px}}
 /* A wide screen: picture left, panel right. */
 @media(min-width:640px) and (min-aspect-ratio:23/20){
 :root{--t5:clamp(34px,4vw,60px)}h1:not(:lang(en)){--t5:clamp(30px,3.2vw,46px)}
@@ -513,9 +513,11 @@ function painted(r,how,won){round=r;ping("right");const here=turn;setTimeout(()=
 const PAINT=["blue","green","maroon","yellow","red"];
 const photo=()=>photoPage();
 function photoPage(note){const at=stack.length-1;
-  const file=el("input",{type:"file",id:"file",accept:"image/*",onchange:e=>e.target.files[0]&&scan(e.target.files[0],at)}),take=el("label",{className:"go"},icon("camera"),el("span",{textContent:t("ph_take")}));take.htmlFor="file";
+  /* On Android 14 and later a plain picker can leave the camera out, so a phone gets a button for each. */
+  const pick=(id,kind,key,more)=>{const f=el("input",{type:"file",id,accept:"image/*",onchange:e=>e.target.files[0]&&scan(e.target.files[0],at)}),l=el("label",{className:kind},key=="cam"?icon("camera"):null,el("span",{textContent:t(key)}));if(more)f.setAttribute("capture","environment");l.htmlFor=id;return el("div",{className:"file"},f,l)};
+  const sample=btn("alt",t("ph_sample"),async()=>{try{scan(await(await fetch(`/sample-${lang}.jpg`)).blob(),at)}catch(e){tell(t("ph_sample_fail"))}}),phone=matchMedia("(pointer:coarse)").matches;
   draw([el("h1",{textContent:t("ph_h")}),el("p",{textContent:t("ph_p",{lang:name(lang)})})],
-    [el("div",{className:"file"},file,take),btn("alt",t("ph_sample"),async()=>{try{scan(await(await fetch(`/sample-${lang}.jpg`)).blob(),at)}catch(e){tell(t("ph_sample_fail"))}}),msg(note||t("ph_priv"))])}
+    [...phone?[pick("shoot","go","cam",true),el("div",{className:"two"},pick("file","alt","ph_pick"),sample)]:[pick("file","go","ph_pick"),sample],msg(note||t("ph_priv"))])}
 const theirs=(cls="")=>el("div",{className:"pic mine"},el("img",{className:cls,src:shot,alt:t("your_photo")}));
 async function scan(blob,at){
   const again=(k,v)=>go(()=>photoPage(t(k,v)),at);

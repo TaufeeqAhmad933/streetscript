@@ -331,9 +331,9 @@
 "Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
 "{lang} ଲିପିର ବୋର୍ଡର ସ୍ପଷ୍ଟ, ସିଧା ଫଟୋ ନିଅନ୍ତୁ। ଷ୍ଟ୍ରିଟ୍‌ସ୍କ୍ରିପ୍ଟ ଏହାର ଶବ୍ଦ ଖୋଜି ସେଗୁଡ଼ିକର ଅକ୍ଷର ଶିଖାଏ।"
 ],
-"ph_take": [
-"Take or choose a photo",
-"ଏକ ଫଟୋ ନିଅନ୍ତୁ କିମ୍ବା ବାଛନ୍ତୁ"
+"ph_pick": [
+"Choose a photo",
+"ଫଟୋ ବାଛନ୍ତୁ"
 ],
 "ph_sample": [
 "Try our sample sign",

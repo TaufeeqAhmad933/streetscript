@@ -70,7 +70,7 @@ def answer(msg):
     if method == "initialize":
         wanted = params.get("protocolVersion")
         return ok({"protocolVersion": wanted if wanted in VERSIONS else VERSIONS[0], "capabilities": {"tools": {}},
-                   "serverInfo": {"name": "streetscript", "title": "Streetscript", "version": "4.9.3"}})
+                   "serverInfo": {"name": "streetscript", "title": "Streetscript", "version": "4.9.4"}})
     if method == "ping":
         return ok({})
     if method == "tools/list":

@@ -82,7 +82,7 @@
 "see_street": "See your street",
 "ph_h": "Learn a sign you pass every day",
 "ph_p": "Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
-"ph_take": "Take or choose a photo",
+"ph_pick": "Choose a photo",
 "ph_sample": "Try our sample sign",
 "ph_priv": "Your photo goes to Sarvam to be read. Sarvam may keep it for up to 45 days. Streetscript does not keep it. Please leave out faces and number plates.",
 "ph_file": "That file could not be opened. Choose a JPEG or PNG photo.",

@@ -331,9 +331,9 @@
 "Take a clear, straight photo of a {lang} sign. Streetscript finds the words and teaches you the symbols in them.",
 "ஒரு {lang} பலகையை நேராக, தெளிவாகப் படம் எடுங்கள். ஸ்ட்ரீட்ஸ்கிரிப்ட் அதில் உள்ள சொற்களைக் கண்டுபிடித்து, அவற்றின் எழுத்துகளைக் கற்றுத்தரும்."
 ],
-"ph_take": [
-"Take or choose a photo",
-"படம் எடு அல்லது தேர்ந்தெடு"
+"ph_pick": [
+"Choose a photo",
+"படத்தைத் தேர்ந்தெடு"
 ],
 "ph_sample": [
 "Try our sample sign",
