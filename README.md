@@ -523,8 +523,6 @@ Fonts are provided by Ek Type under the SIL Open Font License. See `static/fonts
 
 <p align="center">
   Streetscript
-  
   Read a new street through a language you already know.
-  
   [Try the live application](https://streetscript-oaji.onrender.com)
 </p>
