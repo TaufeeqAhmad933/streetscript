@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.9](https://img.shields.io/badge/Version-4.9.1-blue)
+![Version 4.9.2](https://img.shields.io/badge/Version-4.9.2-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-11-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -24,25 +24,30 @@ Moving to a new city should not mean being unable to read the street around you.
 
 A shop sign, a bus board or a clinic name might be written in a script you have never learned. But the word itself could already be familiar.
 
-Streetscript uses that familiarity to teach you something new.
-
 **The principle is simple: Known → Unknown.**
 
 If you can read Hindi, you can use familiar Hindi letters and sounds to start learning Telugu. Instead of memorising an unfamiliar alphabet from scratch, you build on what you already understand.
 
-## Try it
+## Try it in 60 seconds
 
-**[Open the live application](https://streetscript-oaji.onrender.com)**
+**[Open Streetscript](https://streetscript-oaji.onrender.com)** on a phone or laptop. No sign-up. If nobody has used it for a while, the first load can take about a minute.
 
-- Works on phones and laptops, in the browser.
-- No installation or sign-up required.
-- The first visit may take around a minute if the hosting service has been inactive.
+| Do this | You should see |
+|---|---|
+| Tap **English**, then the **Telugu** sign | Six Telugu signs that Streetscript will never teach you |
+| Tap **Not yet, teach me**, then **Learn 2 symbols, read a sign** | The sign టీ, with ట shown beside the "t" you already know |
+| Learn the second symbol, then tap **Now read the sign** | A button to read it aloud. No microphone, or a quiet office? Tap **I can't talk now** |
+| Read the sign and choose what it means | The shutter rolls up and the shop opens. You have read your first Telugu sign |
+
+Six more signs like this, and you come back to the six it never taught you. **Can you read Telugu already?** Choose Kannada or Hindi instead.
+
+**Tried by 15 people.** Some could not find or reach the final test, so we fixed that first. [What they told us, and what we changed](#what-15-testers-told-us)
 
 ## Watch the demo
 
 [![Streetscript demo: three shop signs turn over, a letter is learned, a slip is ringed and six unseen signs are read](docs/demo.gif)](docs/demo.mp4)
 
-**[Watch the full one-minute video, with sound](docs/demo.mp4)**
+**[15 seconds](docs/demo-15s.mp4)** | **[The full minute, with sound](docs/demo.mp4)**
 
 *A recording of the real app. The spoken answers are replayed from our tests, and the score shown is a demo run, not a tester's result.*
 
@@ -54,35 +59,18 @@ If you can read Hindi, you can use familiar Hindi letters and sounds to start le
 
 ## How it works
 
-### 1. Start with a language you already know
-
-Choose English or one of ten Indian languages (Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam, Odia, Tamil and Punjabi) as your familiar starting language. Then choose the script you want to learn: Telugu, Kannada or Hindi.
-
-### 2. Connect a new symbol to a familiar one
-
-Every new symbol is introduced through a letter or sound the learner already understands.
-
-### 3. Learn through everyday signs
-
-Lessons use familiar words such as bus, tea, hotel and metro. Each sign introduces only the symbols the learner has not encountered yet.
-
-### 4. Read, listen and practise
-
-Read signs aloud using speech recognition, or continue without a microphone. Compare the familiar word with the new script, symbol by symbol.
-
-### 5. Take learning to your own street
-
-Photograph a signboard or say a word, including your own name, to create additional learning material.
-
-### 6. Practise the symbols you missed
-
-When a reading goes wrong, Streetscript identifies the likely missed symbol when there is enough evidence. That symbol can return in another sign for further practice.
+1. **Start with what you can read.** English or one of ten Indian languages: Hindi, Telugu, Kannada, Marathi, Gujarati, Bengali, Malayalam, Odia, Tamil and Punjabi. Then choose the script to learn: Telugu, Kannada or Hindi.
+2. **Meet a new symbol beside one you know.** Each everyday sign, such as bus, tea or hotel, brings in only the symbols you have not met yet.
+3. **Read the sign.** Aloud, and Saaras checks it, or by tapping if you can't talk.
+4. **Practise what slipped.** When there is enough evidence, the symbol you missed is ringed, and it comes back in another sign.
+5. **Read six signs nobody taught you.** They use only symbols you have met. This is the test of whether you learned to read or just remembered pictures.
+6. **Take it to your own street.** Photograph a signboard, or say any word, such as your name, to get a lesson from it.
 
 ## Known → Unknown in action
 
 ![A Hindi reader's lesson: the Hindi letter joined to its Telugu twin while the shopkeeper points at the circled letter on the sign. Below it, a street where the shops with read signs are open](docs/hindi.png)
 
-A Hindi reader sees a familiar letter beside its Telugu counterpart. The connection helps the learner approach an unfamiliar script through existing knowledge.
+A Hindi reader sees the letter they know beside its Telugu twin.
 
 The application also explains when two sounds are only approximate matches. It does not present every cross-script relationship as an exact equivalence.
 
@@ -90,15 +78,11 @@ The application also explains when two sounds are only approximate matches. It d
 
 ### Learning, not memorisation
 
-Knowing the signs shown during a lesson is not enough. Streetscript includes six signs that are never taught directly.
+Remembering the signs from a lesson is not enough. Six signs are never taught, and they are the real test.
 
-After the learner has encountered the necessary symbols through other signs, they are asked to read these unseen signs.
-
-- The learner encounters the six signs in a reading challenge.
-- Their symbols are introduced through other signs first.
+- The learner sees them once at the start, then learns their symbols through other signs.
 - Wrong choices sound similar to the correct reading.
-- Answers are not revealed before the challenge ends.
-- Results remain on the street and can be reopened.
+- No answers are shown before the test ends.
 
 ### Mistake-driven practice
 
@@ -111,15 +95,9 @@ After the learner has encountered the necessary symbols through other signs, the
 
 ### A street that responds to learning
 
-The street begins with every shop closed. When a sign is read, its shutter rolls up, the lit shop appears and its board is painted. The six unseen signs are first shown before sunrise, and the result of the challenge arrives in daylight.
-
-What the word means appears too. Read "bus" and a bus pulls up. Read "park" and there is a park behind the shutter. Every one of the 25 words has its own picture. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
-
-The challenge is the last stop on the first part of the street. It is dark until the signs before it have been read, and afterwards it shows the result. The signs beyond it appear once it is done.
+The street begins with every shop closed. When a sign is read, its shutter rolls up and the thing it names appears: read "bus" and a bus pulls up. All 25 words have their own picture. A shopkeeper points at the letter to look at and is glad when you read it. Sounds can be turned off in Settings.
 
 A sign can be skipped. It comes back before the challenge, because the challenge needs its letters.
-
-Learning progress is reflected in the environment rather than only in a progress bar.
 
 ## What 15 testers told us
 
@@ -132,7 +110,8 @@ On 27 December 2026, 15 people tried version 4.2 and told us what they thought. 
 | Some were always told that 1 sign was left | If a learner opened the practice for a missed symbol and left it, the main button kept offering the same practice | The street's main button now always leads to the next sign, and then to the challenge (4.3) | Learners could not reach the six unseen signs, which are the only real test of whether they learned |
 | They did not know what "Your challenge" and "Copy my result" were, and could not find them | The challenge was named but never explained, and it was hard to find | It is now a shop at the end of the first signs, marked "? ? ?", which later shows the score. The result has a **Share my result** button (4.3 and 4.4) | A test that nobody can find cannot show anyone their progress |
 
-### Ideas we built
+<details>
+<summary><b>Ideas we built, and why</b></summary>
 
 | Tester | What they asked for | What we built | Why it was necessary |
 |---|---|---|---|
@@ -145,7 +124,10 @@ On 27 December 2026, 15 people tried version 4.2 and told us what they thought. 
 | F | Difficulty that grows step by step | Lessons already began with short signs. Each closed shop now shows how many new symbols it holds (4.3) | The learner can see how big the next step is before taking it |
 | K | The meaning beside the word, in a language they know | This was already shown after a sign is read. The picture now shows the meaning too (4.3 and 4.4) | Showing it earlier would give away the answer |
 
-### Ideas we did not build yet
+</details>
+
+<details>
+<summary><b>Ideas we did not build yet</b></summary>
 
 | Tester | What they asked for | Why not now |
 |---|---|---|
@@ -157,6 +139,8 @@ On 27 December 2026, 15 people tried version 4.2 and told us what they thought. 
 | J | Dark mode | Useful for comfort, but it does not help anyone learn to read |
 
 Tester M liked it as it was.
+
+</details>
 
 **What this feedback is, and what it is not.** These are opinions about using the app. They do not show how much people learned. For that, Streetscript compares how many of the six unseen signs a person can read before and after the lessons. Those results are being collected and will be added here, including the poor ones.
 
@@ -220,6 +204,9 @@ The connector has one tool, `plan_signs`. It puts the signs in the easiest order
 
 ### Architecture
 
+<details>
+<summary><b>Three paths: from a photo, a spoken word and a spoken reading</b></summary>
+
 **Photograph to lesson**
 
 ```text
@@ -281,6 +268,8 @@ Fixed sound comparison
       v
 Reading feedback
 ```
+
+</details>
 
 ### Why deterministic rules?
 
@@ -378,6 +367,7 @@ streetscript/
 │
 ├── docs/
 │   ├── demo.mp4
+│   ├── demo-15s.mp4
 │   ├── demo.gif
 │   ├── screens.png
 │   ├── hindi.png
@@ -503,6 +493,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.9.2 | A 60-second route to try the app, a 15-second video and a README that gets to the point sooner. The app itself has not changed |
 | 4.9.1 | A demo video, new screenshots and a clearer list of the Sarvam products in use. The app itself has not changed |
 | 4.9 | A first screen with a sign in each of the three scripts, which open and turn over to say a word everyone knows |
 | 4.8 | A logo, a way back from the street to the first screen, and clear steps for setting up the practice call |
