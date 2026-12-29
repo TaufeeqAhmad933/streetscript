@@ -21,6 +21,7 @@ LIKE = {"k": "kite", "g": "go", "c": "chai", "j": "jam", "t": "tea", "d": "day",
         "ph": "fan", "b": "bus", "m": "man", "y": "yes", "r": "run", "l": "lamp", "v": "van", "s": "sun",
         "h": "hat", "sh": "shop", "aa": "car", "a": "up", "i": "sit", "ii": "see", "u": "put", "uu": "moon",
         "e": "bed", "ee": "day", "ai": "bike", "o": "hotel", "oo": "go", "au": "cow", "z": "zoo"}
+SOFT = {0x24: "tea, but softer", 0x26: "day, but softer"}  # said with the tongue on the teeth, unlike the t and d of English
 WRITE = {"c": "ch", "ph": "f", "ii": "ee", "uu": "oo", "ee": "ay", "oo": "oh"}
 
 
@@ -221,10 +222,12 @@ def describe(sym, before=None):
     elif len(core) == 1 and off in CONSONANTS:
         s = letters[off]
         w = WRITE.get(s, s)
-        d.update(speak=sym, sound=w, like=LIKE.get(s))
+        d.update(speak=sym, sound=w, like=SOFT.get(off) or LIKE.get(s))
         d["note"] = f"With nothing added, it says \u201c{w}a\u201d."
         if hindi:
             d["note"] = f"It says \u201c{w}a\u201d, or just \u201c{w}\u201d at the end of a word."
+        if off in SOFT:
+            d["note"] = f"Touch your teeth with your tongue to say this {w}. " + d["note"]
     elif off in VOWELS:
         s = VOWELS[off]
         d.update(speak=sym, sound=WRITE.get(s, s), like="ball" if off == 0x11 else LIKE.get(s),
@@ -245,7 +248,7 @@ def describe(sym, before=None):
         else:
             s = letters[off]
             w = WRITE.get(s, s)
-            d.update(sound=w, like=LIKE.get(s), note=f"The first letter loses its \u201ca\u201d and joins the \u201c{w}\u201d."
+            d.update(sound=w, like=SOFT.get(off) or LIKE.get(s), note=f"The first letter loses its \u201ca\u201d and joins the \u201c{w}\u201d."
                      if hindi else f"A small \u201c{w}\u201d is joined underneath.")
     return d
 

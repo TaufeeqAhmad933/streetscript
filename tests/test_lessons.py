@@ -396,5 +396,22 @@ class Server(unittest.TestCase):
         for code in KNOWN:
             self.assertIn("45", app.ui(code)["ph_priv"], code)
 
+
+class SoftLetters(unittest.TestCase):
+    """త and ట are different letters, so an English reader must not get the same card for both."""
+
+    def test_soft_and_hard_letters_have_their_own_cards(self):
+        for lang, soft, hard in (("te", "తద", "టడ"), ("kn", "ತದ", "ಟಡ"), ("hi", "तद", "टड")):
+            for a, b in zip(soft, hard):
+                cards = {}
+                for sign in (a, b):
+                    describe_all(sign, cards, "en")
+                with self.subTest(lang=lang, soft=a, hard=b):
+                    self.assertIn("softer", cards[a]["knownSays"])
+                    self.assertIn("teeth", cards[a]["note"])
+                    self.assertNotIn("softer", cards[b]["knownSays"])
+                    self.assertNotEqual(cards[a]["note"], cards[b]["note"])
+
+
 if __name__ == "__main__":
     unittest.main()

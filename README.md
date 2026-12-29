@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.9.2](https://img.shields.io/badge/Version-4.9.2-blue)
+![Version 4.9.3](https://img.shields.io/badge/Version-4.9.3-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-11-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -493,6 +493,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.9.3 | English readers now see that the soft త and the hard ట are different letters. The same for ద and డ, in Kannada and Hindi too |
 | 4.9.2 | A 60-second route to try the app, a 15-second video and a README that gets to the point sooner. The app itself has not changed |
 | 4.9.1 | A demo video, new screenshots and a clearer list of the Sarvam products in use. The app itself has not changed |
 | 4.9 | A first screen with a sign in each of the three scripts, which open and turn over to say a word everyone knows |
