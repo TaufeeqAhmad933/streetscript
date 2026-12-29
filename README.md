@@ -6,7 +6,7 @@
 
 ![Streetscript project cover](static/share.jpg)
 
-![Version 4.12](https://img.shields.io/badge/Version-4.12-blue)
+![Version 4.12.1](https://img.shields.io/badge/Version-4.12.1-blue)
 ![Sarvam Hackathon](https://img.shields.io/badge/Sarvam-Year--End%20Hackathon-purple)
 ![Languages](https://img.shields.io/badge/Interface%20Languages-11-orange)
 ![AI](https://img.shields.io/badge/Powered%20by-Sarvam-green)
@@ -497,6 +497,7 @@ Streetscript is a working prototype. There are areas that need further validatio
 
 | Version | Changes |
 |---|---|
+| 4.12.1 | The "Who made this" section is centred and says which products the app was built with |
 | 4.12 | The Cowork connector says for each letter whether its sound is an exact match, an approximate one or has no equivalent, [with sources](docs/sounds.md). Words with ృ, such as కృష్ణ, no longer stop a photo lesson for Tamil and Punjabi readers |
 | 4.11 | The Cowork connector answers a request for a stream the way the protocol asks. The app itself has not changed |
 | 4.10 | On a phone, "Take a photo" opens the camera directly, with a second button for the gallery. The "You read it" screen fits smaller phones |

@@ -153,14 +153,14 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* Under the first screen and under the street. A little of it shows, so people see that there is more. */
 .more #app{min-height:calc(100vh - 44px);min-height:calc(100dvh - 44px)}#below{--pad:clamp(20px,4.4vw,64px)}#below section{padding:clamp(36px,7vh,72px) var(--pad)}#below h2{margin:0;color:var(--bur);font-size:clamp(26px,3.4vw,44px);font-weight:740;line-height:1.15;text-wrap:balance}#below p{margin:0;max-width:52ch;text-wrap:pretty}
 .talkto{display:grid;gap:14px;background:var(--ivory)}.talkto .people{margin-top:8px}
-.maker{background:var(--sage);display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:minmax(110px,190px) minmax(0,1fr);align-items:center}.maker>img{width:100%;border-radius:8px;background:var(--gold);display:block}.maker>div{display:grid;gap:14px}
+.maker{background:var(--sage);display:grid;gap:20px;justify-items:center;text-align:center}.maker>img{width:clamp(140px,16vw,190px);border-radius:8px;background:var(--gold);display:block}#below .maker p{text-wrap:balance}.maker .links{justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:8px;background:var(--bur);color:var(--ivory);font-weight:700;text-decoration:none}
 footer{background:var(--bur);color:var(--ivory);padding:0 var(--pad) max(28px,env(safe-area-inset-bottom));display:grid;gap:28px}
 .awning{height:34px;margin:0 calc(var(--pad)*-1);background:radial-gradient(circle at 50% 0,var(--c) 0 26px,transparent 27px) 0 0/104px 34px,radial-gradient(circle at 50% 0,var(--ivory) 0 26px,transparent 27px) 52px 0/104px 34px;--c:var(--gold)}
 .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.cols b{font-size:var(--t4);font-weight:760}.brand{display:flex;align-items:center;gap:14px;margin-bottom:10px}.brand img{height:60px}.cols nav{display:grid;justify-items:start;align-content:start}.cols h3{margin:0 0 4px;font-size:var(--t2);font-weight:740;color:var(--gold)}
 .cols nav a,.cols nav button{display:flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:inherit;font-weight:600;text-align:start;text-decoration:none}.last{border-top:2px solid #96343a;padding-top:20px;max-width:none!important;font-size:var(--t1)}
 @media(hover:hover){.links a:hover{background:var(--bur-deep)}.cols nav a:hover,.cols nav button:hover{text-decoration:underline;text-underline-offset:4px}}footer :focus-visible{outline-color:var(--ivory)}
-@media(max-width:639px){.maker{grid-template-columns:1fr}.maker>img{width:132px}}@media(min-width:1000px){#below .people{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1000px){#below .people{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* My street. A shop opens when its sign has been read. */
 .home{grid-template-rows:auto auto minmax(230px,1fr) auto auto!important}.home>*{min-width:0}
@@ -414,8 +414,8 @@ function people(){draw([el("h1",{textContent:t("who_h")}),el("p",{textContent:t(
 const SITE="https://github.com/TaufeeqAhmad933",link=(text,href,pic)=>el("a",{href,target:"_blank",rel:"noopener"},pic?icon(pic):null,el("span",{textContent:text}));
 function under(kind){const first=kind.includes("ask"),talk=kind=="home"&&L.calls,box=document.getElementById("below");box.replaceChildren();document.body.classList.toggle("more",Boolean(first||talk));
   if(talk)box.append(el("section",{className:"talkto"},el("h2",{textContent:t("who_h")}),el("p",{textContent:t("who_p")}),faces()));
-  if(first)box.append(el("section",{className:"maker"},el("img",{src:"/pic/maker.webp?v=1",alt:"Shaik Taufeeq Ahmad",loading:"lazy"}),el("div",{},el("h2",{textContent:t("maker_h")}),el("p",{textContent:t("maker_p")}),
-      el("div",{className:"links"},link("LinkedIn","https://www.linkedin.com/in/taufeeqahmadshaik","person"),link("GitHub",SITE,"code"),link(t("maker_site"),"https://taufeeqahmad933.github.io/My-Portfolio","globe")))),
+  if(first)box.append(el("section",{className:"maker"},el("h2",{textContent:t("maker_h")}),el("img",{src:"/pic/maker.webp?v=1",alt:"Shaik Taufeeq Ahmad",loading:"lazy"}),el("p",{textContent:t("maker_p")}),
+      el("div",{className:"links"},link("LinkedIn","https://www.linkedin.com/in/taufeeqahmadshaik","person"),link("GitHub",SITE,"code"),link(t("maker_site"),"https://taufeeqahmad933.github.io/My-Portfolio","globe"))),
     el("footer",{},el("div",{className:"awning"}),el("div",{className:"cols"},
       el("div",{},el("div",{className:"brand"},el("img",{src:"/logo.svg?v=1",alt:""}),el("b",{textContent:"Streetscript"})),el("p",{textContent:t("foot_p")})),
       el("nav",{},el("h3",{textContent:t("foot_about")}),link(t("foot_code"),SITE+"/streetscript"),link(t("foot_test"),SITE+"/streetscript#what-15-testers-told-us"))),
