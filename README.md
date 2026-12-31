@@ -31,6 +31,10 @@ A shop sign, a bus board or a clinic name might be written in a script you have 
 
 If you can read Hindi, you can use familiar Hindi letters and sounds to start learning Telugu. Instead of memorising an unfamiliar alphabet from scratch, you build on what you already understand.
 
+**Research points the same way.** In a [1975 Stanford study](https://escholarship.org/uc/item/5gb7g0zc), 52 students learned 120 Russian words. One group linked each word to an English word that sounded like part of it, then pictured the two meanings together. They got **72%** right, against **46%** for students who learned in their own way. About six weeks later, it was 43% against 28%.
+
+*Atkinson & Raugh (1975), Journal of Experimental Psychology: Human Learning and Memory, 104(2), 126–133. The study tested vocabulary, not reading a new script, and it did not test Streetscript.*
+
 ## Try it in 60 seconds
 
 **[Open Streetscript](https://streetscript-oaji.onrender.com)** on a phone or laptop. No sign-up. If nobody has used it for a while, the first load can take about a minute.
